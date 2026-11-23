@@ -825,6 +825,30 @@ async def test_sbpic(br, vp, name):
     ok(f"[{name}] 캐릭터 바꾸기 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
     await ctx.close()
 
+async def test_version(br, vp, name):
+    """버전 표시: 맨 아래에 호·버전(조립 시각), 지난 호는 화면 버전, 새 화면 버전이 올라오면 '새로고침' 단추"""
+    ver = json.load(open(os.path.join(SITE, "editions", "2026-11-20.json"), encoding="utf-8")).get("build", "")
+    ctx, pg, errs = await new_page(br, vp)
+    await pg.goto(BASE); await pg.wait_for_selector("#verBar b")
+    v = await pg.inner_text("#verBar")
+    ok(f"[{name}] 버전: 맨 아래 '제2호 · 버전'", ver and "제2호" in v and f"버전 {ver}" in v, v)
+    await pg.click('.tab[data-s="science"]'); await pg.wait_for_timeout(200)
+    vis = await pg.evaluate("(() => { const r = document.querySelector('#verBar').getBoundingClientRect(); return r.height > 10 && document.querySelector('#page').getBoundingClientRect().bottom <= r.top + 1; })()")
+    ok(f"[{name}] 버전: 기사 쪽 맨 아래에 보임", vis)
+    await pg.goto(BASE + "?d=2026-11-17"); await pg.wait_for_selector("#verBar b")
+    v1 = await pg.inner_text("#verBar")
+    ok(f"[{name}] 버전: 제1호는 화면 버전", "제1호" in v1 and f"버전 {ver}" in v1, v1)
+    ok(f"[{name}] 버전 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
+    await ctx.close()
+    ctx, pg, errs = await new_page(br, vp)
+    async def newer(route): await route.fulfill(status=200, content_type="text/html", body='<script>window.NOVA_HTML_BUILD = "2099.01.01-0000";</script>')
+    await pg.route("**/?v=*", newer)
+    await pg.goto(BASE); await pg.wait_for_selector("#verBar b")
+    try: await pg.wait_for_selector("#verNew", timeout=6000); got = await pg.inner_text("#verNew")
+    except Exception: got = ""
+    ok(f"[{name}] 버전: 새 버전이 올라오면 새로고침 단추", "2099.01.01-0000" in got, got)
+    await ctx.close()
+
 async def main():
     prepare()
     web = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"], cwd=TMP, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -852,6 +876,7 @@ async def main():
                 await test_ach_data(br, vp, name)
                 await test_stampbook(br, vp, name)
                 await test_sbpic(br, vp, name)
+                await test_version(br, vp, name)
             await test_figimg(br)
             await test_inline(br)
             await br.close()

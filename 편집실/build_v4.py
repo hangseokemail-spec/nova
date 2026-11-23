@@ -278,6 +278,9 @@ FIGS = {k: v for k, v in FIGS.items() if k in USED or not k.startswith("n2_")}
 FIGS.pop("n2_cover", None)
 def _uri(p): return "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").read()).decode()
 
+from datetime import datetime as _dtv, timezone as _tzv, timedelta as _tdv
+VER = _dtv.now(_tzv(_tdv(hours=9))).strftime("%Y.%m.%d-%H%M")   # 버전: 조립한 한국 시각(화면 맨 아래에 보여 줌)
+
 def data(embed):
     src = (lambda p: "assets/img/" + os.path.basename(p)) if embed else _uri
     arts = json.loads(json.dumps(A, ensure_ascii=False))
@@ -286,7 +289,7 @@ def data(embed):
             iid = b.pop("cover_file", None)
             b["img"] = src(IMAGES["cover_" + iid]) if iid else ""
     return {
-      "issue": ISSUE, "sections": SECTIONS, "articles": arts, "figs": FIGS, "cover": COVER, "toc": toc,
+      "issue": ISSUE, "build": VER, "sections": SECTIONS, "articles": arts, "figs": FIGS, "cover": COVER, "toc": toc,
       "editorNote": ED.get("editorNote") or "Nova는 초등학교 4학년 서아가 직접 기획한 과학 잡지예요. 일주일에 한 번, 금요일 밤 10시에 나와요. 이번 호의 주제는 '둘이 만나면'이에요. 고릴라 둘이 사다리가 되고, 별 둘이 하나로 합쳐지고, 종이는 접을 때마다 2배가 돼요. 기사를 끝까지 읽으면 '잘했어요' 도장이 찍혀요. 읽다가 궁금한 것이 생기면 오른쪽 아래 '무엇이든 물어보세요'를 눌러 물어보세요.",
       "newsQuiz": NQ, "mathQuiz": math_q["levels"],
       "quizNote": "수학 퀴즈는 이번 호 수학 기사 두 편과 4학년 2학기 범위에서 냈어요. 아빠가 문제 파일을 주시면 거기에 맞춰요.",
@@ -361,13 +364,13 @@ inline = data(False)
 js = json.dumps(inline, ensure_ascii=False).replace("</", "<\\/")
 # 한 파일 미리보기에서는 시뮬레이터 코드를 eval 없이 쓰도록 <script>로 바로 넣음(아티팩트 보안 설정 대비)
 pre = "window.__NOVA_SIMS__ = {" + ",".join(f'{json.dumps(k)}: (function(){{\n{v["js"]}\nreturn {{html: {v["html"]}, bind: {v["bind"]}}};\n}})()' for k, v in SIMS.items()) + "};\n"
-html = re.sub(r'<!-- 석스 가판대[^\n]*\n<script src="https://hangseokemail-spec\.github\.io/home\.js"[^\n]*\n', '', tpl).replace('<script src="config.js" onerror="void 0"></script>\n', '').replace("/*__BOOT__*/", pre.replace("</", "<\\/") + "window.__INLINE__ = " + js + ";")
+html = re.sub(r'<!-- 석스 가판대[^\n]*\n<script src="https://hangseokemail-spec\.github\.io/home\.js"[^\n]*\n', '', tpl).replace('<script src="config.js" onerror="void 0"></script>\n', '').replace("/*__BOOT__*/", f'window.NOVA_HTML_BUILD = "{VER}";\n' + pre.replace("</", "<\\/") + "window.__INLINE__ = " + js + ";")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
 json.dump(inline, open(os.path.join(OUT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 # 깃허브 페이지 묶음
 ed = os.path.join(SITE, "editions"); os.makedirs(ed, exist_ok=True)
-open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*__BOOT__*/", ""))
+open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(tpl.replace("/*__BOOT__*/", f'window.NOVA_HTML_BUILD = "{VER}";'))
 json.dump(data(True), open(os.path.join(ed, f"{DATE}.json"), "w", encoding="utf-8"), ensure_ascii=False)
 json.dump(idx, open(os.path.join(ed, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 if ACH_DATA is not None: shutil.copy(_ap, os.path.join(ed, "achievements.json"))

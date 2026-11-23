@@ -626,12 +626,18 @@ article.art{position:relative}
   .sb-score p{font-size:13.5px}
 }
 @media (prefers-reduced-motion: reduce){.sb-pen .ring,.sb-pen .ul{animation:none;stroke-dashoffset:0}}
+/* 버전 표시(발행·고칠 때마다 조립 시각) */
+.page{padding-bottom:24px}
+.verbar{font-family:'Noto Sans KR';font-size:11.5px;color:var(--gray);text-align:center;border-top:1px solid var(--line);padding:10px 16px 96px;line-height:1.7}
+.verbar b{font-weight:700;color:var(--ink)}
+.verbar .vnew{display:inline-block;margin-top:4px;color:var(--red);font-weight:700;border:1px solid var(--red);background:var(--paper2);padding:3px 10px;cursor:pointer;font-family:inherit;font-size:12px}
 </style>
 </head>
 <body>
 <header class="mast wrap" id="mast"></header>
 <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap page" id="page"></main>
+<footer class="wrap verbar" id="verBar"></footer>
 <button class="ask" id="askBtn" aria-label="무엇이든 물어보세요"><span id="askIc"></span><span>무엇이든<br>물어보세요</span></button>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -2086,6 +2092,28 @@ function sbGoto(d, sec, id){
 function sbScrollTo(id){
   setTimeout(() => { const el = document.querySelector(`[data-rid="${CSS && CSS.escape ? CSS.escape(id) : id}"]`); if (el) { el.scrollIntoView({block: "start"}); window.scrollBy(0, -64); } }, 60);
 }
+
+/* ---------- 버전 표시 ----------
+   조립(build_v4.py) 때마다 그 시각이 버전이 돼요. 호 원고 버전(DATA.build)과 화면 버전(window.NOVA_HTML_BUILD)을 맨 아래에 보여 주고,
+   사이트에서는 새 화면 버전이 올라왔는지 바로 확인해 '새로고침' 단추를 보여 줘요. */
+function verPaint(newer){
+  const b = DATA.build || "", h = window.NOVA_HTML_BUILD || "";
+  const parts = [`<b>Nova ${esc(DATA.issue.label || "")}</b>`];
+  if (b) parts.push(`버전 <b>${esc(b)}</b>`);
+  if (!b && h) parts.push(`버전 <b>${esc(h)}</b>`);
+  else if (h && h !== b) parts.push(`화면 ${esc(h)}`);
+  if (!b && !h) parts.push("버전 정보 없음");
+  $("#verBar").innerHTML = parts.join(" · ") + (newer ? `<br><button class="vnew" id="verNew" type="button">새 버전(${esc(newer)})이 올라왔어요 · 새로고침</button>` : "");
+  const nb = $("#verNew"); if (nb) nb.onclick = () => location.reload();
+}
+verPaint("");
+if (DATA.__issues && window.fetch) setTimeout(async () => {
+  try {
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
+    const m = t.match(/window\.NOVA_HTML_BUILD = "(\d[^"]*)"/);
+    if (m && window.NOVA_HTML_BUILD && m[1] > window.NOVA_HTML_BUILD) verPaint(m[1]);
+  } catch(e) {}
+}, 2500);
 
 markTabs();
 const start = decodeURIComponent((location.hash || "").replace("#", "")), [startS, startA] = start.split("/");
