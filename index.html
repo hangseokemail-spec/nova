@@ -578,6 +578,21 @@ article.art{position:relative}
 .sb-card .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .sb-card .mas{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:#FFF4E2;border:1.5px solid var(--ink);overflow:hidden}
 .sb-card .mas svg{width:100%;height:100%;display:block}
+.sb-card .mas{position:relative;padding:0;cursor:pointer;font:inherit;color:inherit}
+.sb-card .mas img{width:100%;height:100%;object-fit:cover;display:block}
+.sb-card .mas:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.sb-card.soon .mas img{filter:grayscale(.5);opacity:.75}
+.sb-card .mas .zz{position:absolute;right:8px;top:6px;font:900 11px 'Noto Sans KR',sans-serif;color:var(--navy);background:rgba(255,255,255,.75);padding:0 3px;border-radius:4px}
+.sb-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sbp-stage{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 10px}
+.sbp-stage canvas{width:200px;height:200px;border-radius:50%;border:2px solid var(--ink);touch-action:none;background:#FFF4E2;cursor:grab}
+.sbp-hint{font-family:'Noto Sans KR';font-size:12px;color:var(--gray)}
+.sbp-zoom{display:flex;align-items:center;gap:8px;font-family:'Noto Sans KR';font-size:13px;margin-bottom:10px}
+.sbp-zoom input{flex:1}
+.sbp-zoom[hidden]{display:none}
+.sbp-in{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.sbp .row{margin-bottom:8px;position:relative}
+.sbp label.go{display:inline-flex;align-items:center;cursor:pointer}
 .sb-card .no{font-family:'Noto Sans KR';font-weight:900;font-size:19px;line-height:1.1}
 .sb-card .no small{font-weight:700;font-size:12px;color:var(--gray);margin-left:6px}
 .sb-card .tt{font-size:13.5px;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1974,20 +1989,82 @@ function sbRender(){
     const n = I.list.filter(x => x.at).length, all = I.list.length && n === I.list.length;
     const v = (+I.no || k) % 4;
     return `<section class="sb-card" data-sbcard="${esc(I.date)}">${all ? sbDoneSeal : ""}
-      <div class="hd"><div class="mas">${sbMascot(v)}</div><div><div class="no">제${esc(I.no)}호<small>${esc(shortDate(I))}</small></div><div class="tt">${esc(issueTitle(I))}</div><div class="ct">${I.list.length}칸 중 ${n}칸 도장${all ? " · 완독!" : ""}</div></div></div>
+      <div class="hd"><button type="button" class="mas" data-sbpic aria-label="도장판 캐릭터 바꾸기">${sbMasHtml(v)}</button><div><div class="no">제${esc(I.no)}호<small>${esc(shortDate(I))}</small></div><div class="tt">${esc(issueTitle(I))}</div><div class="ct">${I.list.length}칸 중 ${n}칸 도장${all ? " · 완독!" : ""}</div></div></div>
       <div class="sb-grid">${I.list.map((x, j) => `<button type="button" class="sb-cell ${x.at ? "on" : ""}" data-sbd="${esc(I.date)}" data-sbi="${esc(x.id)}" aria-label="${esc((SB_TAB[x.s] || "") + " 기사, " + x.t + ", " + (x.at ? "읽음" : "아직 안 읽음"))}"><span class="bx"><span class="n">${j + 1}</span>${sbStamp(!!x.at, x.at)}</span><span class="sn">${esc(SB_TAB[x.s] || "기사")}</span></button>`).join("")}</div>
     </section>`;
-  }).join("") + soon.map(o => `<section class="sb-card soon"><div class="hd"><div class="mas">${sbMascot("sleep")}</div><div><div class="no">제${o.no}호<small>${+o.date.slice(5, 7)}월 ${+o.date.slice(8)}일</small></div><div class="tt">${o.today ? "오늘" : "금요일"} 밤 10시에 나와요</div><div class="ct" style="color:var(--gray)">곧 도장 칸이 생겨요</div></div></div><div class="sb-soon-grid">새 호가 나오면 기사 수만큼<br>네모 칸이 생겨요</div></section>`).join("");
+  }).join("") + soon.map(o => `<section class="sb-card soon"><div class="hd"><button type="button" class="mas" data-sbpic aria-label="도장판 캐릭터 바꾸기">${sbMasHtml("sleep")}</button><div><div class="no">제${o.no}호<small>${+o.date.slice(5, 7)}월 ${+o.date.slice(8)}일</small></div><div class="tt">${o.today ? "오늘" : "금요일"} 밤 10시에 나와요</div><div class="ct" style="color:var(--gray)">곧 도장 칸이 생겨요</div></div></div><div class="sb-soon-grid">새 호가 나오면 기사 수만큼<br>네모 칸이 생겨요</div></section>`).join("");
   box.innerHTML = `<div class="sb-top">
       <div class="sb-mnav"><button type="button" class="sb-arr" data-sbstep="-1" ${mi <= 0 ? "disabled" : ""} aria-label="이전 달">‹</button><button type="button" class="sb-month" id="sbMonth" aria-haspopup="true" aria-expanded="${sbPickOn}">${esc(sbYMText(sbM))}</button><button type="button" class="sb-arr" data-sbstep="1" ${mi >= months.length - 1 ? "disabled" : ""} aria-label="다음 달">›</button>
         <div class="sb-pick ${sbPickOn ? "on" : ""}" id="sbPick">${pick}</div></div>
-      <div class="sb-legend"><span>${sbStamp(true, 0)}읽었어요</span><span>${sbStamp(false)}아직이에요</span></div>
+      <div class="sb-tools"><div class="sb-legend"><span>${sbStamp(true, 0)}읽었어요</span><span>${sbStamp(false)}아직이에요</span></div><button type="button" class="tbtn" id="sbPicBtn">캐릭터 바꾸기</button></div>
     </div>${scoreBox}
     ${cards ? `<div class="sb-cards">${cards}</div>` : `<div class="sb-empty">이 달에는 나온 호가 없어요.</div>`}`;
   $("#sbMonth").onclick = e => { e.stopPropagation(); sbPickOn = !sbPickOn; sbRender(); };
   box.querySelectorAll("[data-sbm]").forEach(b => b.onclick = e => { e.stopPropagation(); sbM = b.dataset.sbm; sbPickOn = false; sbRender(); });
   box.querySelectorAll("[data-sbstep]").forEach(b => b.onclick = () => { const k = months[mi + (+b.dataset.sbstep)]; if (k) { sbM = k; sbPickOn = false; sbRender(); } });
   box.querySelectorAll(".sb-cell").forEach(b => b.onclick = () => sbOpen(b.dataset.sbd, b.dataset.sbi));
+  box.querySelectorAll("#sbPicBtn, [data-sbpic]").forEach(b => b.onclick = () => sbPicOpen());
+}
+/* 도장판 캐릭터 바꾸기: 사진함·카메라 사진을 동그랗게 잘라(256px JPEG) 이 기기에만 저장해요(S.sbPic). 어디에도 보내지 않아요. */
+function sbMasHtml(v){
+  const p = S.sbPic && S.sbPic.src;
+  if (p && /^data:image\/(jpeg|png|webp);base64,/.test(p)) return `<img src="${p}" alt="내가 고른 도장판 캐릭터">${v === "sleep" ? `<span class="zz">z z</span>` : ""}`;
+  return sbMascot(v);
+}
+function sbPicOpen(){
+  const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  const has = !!(S.sbPic && S.sbPic.src);
+  openModal(`<div class="sb-pop sbp"><div class="kicker">도장판 캐릭터</div><h3>캐릭터 바꾸기</h3>
+    <p class="note" style="margin:0 0 10px">사진함에서 고르거나 카메라로 찍으면 도장판 카드의 동그라미 그림이 바뀌어요. 사진은 이 기기에만 저장되고, 어디에도 보내지 않아요.</p>
+    <div class="sbp-stage"><canvas id="sbpCv" width="440" height="440" aria-label="고른 사진 미리 보기"></canvas><div class="sbp-hint" id="sbpHint">${has ? "지금 쓰는 캐릭터예요" : "아직 고른 사진이 없어요"}</div></div>
+    <label class="sbp-zoom" id="sbpZoomRow" hidden>크게 · 작게 <input type="range" id="sbpZoom" min="1" max="3" step="0.01" value="1"></label>
+    <div class="row sbp-pick">
+      <label class="go" for="sbpFile">사진함에서 고르기</label><input class="sbp-in" type="file" id="sbpFile" accept="image/*">
+      ${coarse ? `<label class="go ghost" for="sbpCam">카메라로 찍기</label><input class="sbp-in" type="file" id="sbpCam" accept="image/*" capture="environment">` : ""}
+    </div>
+    <div class="row"><button class="go" id="sbpSave" disabled>이 사진으로 바꾸기</button>${has ? `<button class="go ghost" id="sbpReset">원래 캐릭터로</button>` : ""}<button class="go ghost" id="cc">닫기</button></div></div>`);
+  $("#cc").onclick = closeModal;
+  const cv = $("#sbpCv"), cx = cv.getContext("2d"), W = cv.width;
+  const P = {img: null, z: 1, x: 0, y: 0};
+  function draw(){
+    cx.fillStyle = "#FFF4E2"; cx.fillRect(0, 0, W, W);
+    if (!P.img) {
+      if (has) { const im = new Image(); im.onload = () => cx.drawImage(im, 0, 0, W, W); im.src = S.sbPic.src; }
+      else { const im = new Image(); im.onload = () => cx.drawImage(im, 0, 0, W, W); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sbMascot(0).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="440" height="440" ')); }
+      return;
+    }
+    const iw = P.img.naturalWidth || P.img.width, ih = P.img.naturalHeight || P.img.height;
+    const s = Math.max(W / iw, W / ih) * P.z, dw = iw * s, dh = ih * s;
+    const mx = Math.max(0, (dw - W) / 2), my = Math.max(0, (dh - W) / 2);
+    P.x = Math.max(-mx, Math.min(mx, P.x)); P.y = Math.max(-my, Math.min(my, P.y));
+    cx.drawImage(P.img, (W - dw) / 2 + P.x, (W - dh) / 2 + P.y, dw, dh);
+  }
+  draw();
+  function load(f){
+    if (!f) return;
+    if (!/^image\//.test(f.type || "image/")) { toast("사진 파일만 고를 수 있어요"); return; }
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => { P.img = im; P.z = 1; P.x = 0; P.y = 0; $("#sbpZoom").value = 1; $("#sbpZoomRow").hidden = false; $("#sbpSave").disabled = false; $("#sbpHint").textContent = "손가락(마우스)으로 끌어 자리를 맞춰요"; draw(); };
+    im.onerror = () => { URL.revokeObjectURL(url); toast("사진을 열지 못했어요. 다른 사진을 골라 보세요"); };
+    im.src = url;
+  }
+  ["#sbpFile", "#sbpCam"].forEach(sel => { const el = $(sel); if (el) el.onchange = () => { load(el.files && el.files[0]); el.value = ""; }; });
+  $("#sbpZoom").oninput = e => { P.z = +e.target.value; draw(); };
+  let drag = null;
+  cv.onpointerdown = e => { if (!P.img) return; drag = {x: e.clientX, y: e.clientY, px: P.x, py: P.y}; try { cv.setPointerCapture(e.pointerId); } catch(er) {} };
+  cv.onpointermove = e => { if (!drag) return; const k = W / cv.getBoundingClientRect().width; P.x = drag.px + (e.clientX - drag.x) * k; P.y = drag.py + (e.clientY - drag.y) * k; draw(); };
+  cv.onpointerup = cv.onpointercancel = () => { drag = null; };
+  $("#sbpSave").onclick = () => {
+    if (!P.img) return;
+    const out = document.createElement("canvas"); out.width = out.height = 256;
+    out.getContext("2d").drawImage(cv, 0, 0, 256, 256);
+    S.sbPic = {src: out.toDataURL("image/jpeg", 0.86), t: Date.now()}; save();
+    let okSaved = false; try { okSaved = (localStorage.getItem(KEY) || "").includes(S.sbPic.src.slice(-40)); } catch(er) {}
+    closeModal(); sbRender();
+    toast(okSaved ? "도장판 캐릭터를 바꿨어요" : "이 기기에 저장할 자리가 모자라요. 지금 화면에서만 바뀌어요");
+  };
+  const rs = $("#sbpReset");
+  if (rs) rs.onclick = () => { delete S.sbPic; save(); closeModal(); sbRender(); toast("원래 캐릭터로 돌아왔어요"); };
 }
 document.addEventListener("click", e => { if (sbPickOn && !(e.target.closest && e.target.closest("#sbPick"))) { sbPickOn = false; const p = $("#sbPick"); if (p) p.classList.remove("on"); const m = $("#sbMonth"); if (m) m.setAttribute("aria-expanded", "false"); } });
 function sbOpen(d, id){

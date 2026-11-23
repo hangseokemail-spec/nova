@@ -33,8 +33,8 @@ D1 = json.load(open(os.path.join(SITE, "editions", "2026-11-17.json"), encoding=
 IDX = json.load(open(os.path.join(SITE, "editions", "index.json"), encoding="utf-8"))
 for x in IDX["issues"]: x["publishAt"] = "2026-11-01T00:00:00+09:00"   # 시험용: 두 호 모두 공개된 것처럼
 
-async def new_page(br, vp, ask_url=None, clock=False, idx=None, tz=None, ls=None):
-    ctx = await br.new_context(viewport=vp, device_scale_factor=2 if vp["width"] < 500 else 1, **({"timezone_id": tz} if tz else {}))
+async def new_page(br, vp, ask_url=None, clock=False, idx=None, tz=None, ls=None, touch=False):
+    ctx = await br.new_context(viewport=vp, device_scale_factor=2 if vp["width"] < 500 else 1, **({"timezone_id": tz} if tz else {}), **({"has_touch": True, "is_mobile": True} if touch else {}))
     if ls is not None:   # 시험용 기기 기록(localStorage)을 미리 넣어 둠
         await ctx.add_init_script("try { if (!sessionStorage.getItem('__ls')) { localStorage.setItem('nova-1', " + json.dumps(json.dumps(ls, ensure_ascii=False)) + "); sessionStorage.setItem('__ls', '1'); } } catch(e) {}")
     pg = await ctx.new_page()
@@ -793,6 +793,38 @@ async def test_stampbook(br, vp, name):
     ok(f"[{name}] 도장판(100점) 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
     await ctx.close()
 
+async def test_sbpic(br, vp, name):
+    """도장판 캐릭터 바꾸기: 사진함(휴대폰은 카메라 단추도) → 끌어 맞추기·크기 → 저장(이 기기) → 다시 열어도 그대로 → 원래 캐릭터로"""
+    from PIL import Image as _I
+    pth = os.path.join(SHOT, "sbpic_in.png")
+    im = _I.new("RGB", (900, 600), (31, 58, 95)); im.paste((242, 166, 94), (300, 100, 600, 500)); im.save(pth)
+    phone = vp["width"] < 500
+    ctx, pg, errs = await new_page(br, vp, touch=phone)
+    await pg.goto(BASE + "#stampbook"); await pg.wait_for_selector("#sbBox .sb-card")
+    await pg.click("#sbPicBtn"); await pg.wait_for_selector("#sbpCv")
+    cam = await pg.evaluate("(() => { const c = document.querySelector('#sbpCam'); return c ? c.getAttribute('capture') + '|' + c.accept : ''; })()")
+    ok(f"[{name}] 캐릭터: 사진함 단추" + (", 카메라 단추(capture)" if phone else ""), await pg.locator("#sbpFile").count() == 1 and (cam == "environment|image/*" if phone else cam == ""), cam)
+    await pg.set_input_files("#sbpFile", pth); await pg.wait_for_function("!document.querySelector('#sbpSave').disabled")
+    box = await pg.locator("#sbpCv").bounding_box()
+    await pg.mouse.move(box["x"] + 100, box["y"] + 100); await pg.mouse.down(); await pg.mouse.move(box["x"] + 60, box["y"] + 100); await pg.mouse.up()
+    await pg.fill("#sbpZoom", "1.5"); await pg.dispatch_event("#sbpZoom", "input")
+    await pg.screenshot(path=os.path.join(SHOT, f"{name}_sbpic_modal.png"))
+    await pg.click("#sbpSave"); await pg.wait_for_timeout(300)
+    n = await pg.eval_on_selector_all(".sb-card .mas img", "es => es.filter(i => i.src.startsWith('data:image/jpeg') && i.naturalWidth === 256).length")
+    nc = await pg.eval_on_selector_all(".sb-card", "es => es.length")
+    sz = await pg.evaluate("(JSON.parse(localStorage.getItem('nova-1')).sbPic || {src: ''}).src.length")
+    ok(f"[{name}] 캐릭터: 모든 카드에 바뀐 사진, 기기에 저장", n == nc and 1000 < sz < 80000, f"사진 {n}/{nc}, {sz}자")
+    await pg.reload(); await pg.wait_for_selector("#sbBox .sb-card")
+    n2 = await pg.eval_on_selector_all(".sb-card .mas img", "es => es.length")
+    ok(f"[{name}] 캐릭터: 다시 열어도 그대로", n2 == nc, str(n2))
+    await pg.screenshot(path=os.path.join(SHOT, f"{name}_sbpic_after.png"))
+    await pg.click(".sb-card .mas"); await pg.wait_for_selector("#sbpReset"); await pg.click("#sbpReset"); await pg.wait_for_timeout(200)
+    n3 = await pg.eval_on_selector_all(".sb-card .mas svg", "es => es.length"); has = await pg.evaluate("'sbPic' in JSON.parse(localStorage.getItem('nova-1'))")
+    ok(f"[{name}] 캐릭터: 원래 캐릭터로 되돌리기", n3 == nc and not has, f"{n3}/{nc}")
+    ov = await overflow(pg); ok(f"[{name}] 캐릭터 바꾸기 뒤 가로 넘침 없음", ov <= 1, f"{ov}px")
+    ok(f"[{name}] 캐릭터 바꾸기 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
+    await ctx.close()
+
 async def main():
     prepare()
     web = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"], cwd=TMP, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -819,6 +851,7 @@ async def main():
                 await test_ach(br, vp, name)
                 await test_ach_data(br, vp, name)
                 await test_stampbook(br, vp, name)
+                await test_sbpic(br, vp, name)
             await test_figimg(br)
             await test_inline(br)
             await br.close()
