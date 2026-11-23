@@ -64,7 +64,7 @@ async def tabs_tour(br, vp, name, date, data):
     ok(f"[{name}] {date} 열림", data["issue"]["label"] in label, label)
     body = await pg.evaluate("document.body.innerText + ' ' + document.title")
     ok(f"[{name}] {date} 제호에 '서아가 기획한 주간 과학 교양지' 없음·<title> Nova", "주간 과학 교양지" not in body.replace(" ", "") and "주 간 과 학 교 양 지" not in body and (await pg.title()) == "Nova" and "노바(Nova)" in await pg.content())
-    secs = [s["id"] for s in data["sections"]]
+    secs = [s["id"] for s in data["sections"]] + ["stampbook"]   # 도장판은 화면이 맨 뒤에 붙여요
     tabs = await pg.eval_on_selector_all(".tab", "es => es.map(e => e.dataset.s)")
     ok(f"[{name}] {date} 탭 목록", tabs == secs, ",".join(tabs))
     worst = 0
@@ -741,6 +741,58 @@ async def test_inline(br):
     await pg.click('.tab[data-s="cover"]'); await pg.wait_for_timeout(200); await pg.screenshot(path=os.path.join(SHOT, "inline_phone_cover.png"))
     await ctx.close()
 
+async def test_stampbook(br, vp, name):
+    """도장판: 맨 뒤 탭, 달 고르기, 호마다 카드와 기사 수만큼 칸, 읽음/아직 도장, 100점 환산 채점, 칸 눌러 기사로 가기"""
+    arts1 = next(x for x in IDX["issues"] if x["date"] == "2026-11-17")["arts"]; arts2 = next(x for x in IDX["issues"] if x["date"] == "2026-11-20")["arts"]
+    ok(f"[{name}] 도장판: index.json 기사 요약에 제목(t)", all(a.get("t") for a in list(arts1.values()) + list(arts2.values())))
+    t0 = kst("2026-11-21 10:00")
+    ls = {"read": {"2026-11-20:gorilla": t0, "2026-11-20:merger": t0, "2026-11-20:economy": t0, "2026-11-17:voyager": t0}}
+    ctx, pg, errs = await new_page(br, vp, ls=ls)
+    await pg.goto(BASE + "#stampbook"); await pg.wait_for_selector("#sbBox .sb-card")
+    tabs = await pg.eval_on_selector_all(".tab", "es => es.map(e => e.dataset.s)")
+    ok(f"[{name}] 도장판: 맨 뒤 탭", tabs[-1] == "stampbook" and (await pg.inner_text('.tab[data-s="stampbook"]')).strip() == "도장판", ",".join(tabs[-3:]))
+    n_card = await pg.eval_on_selector_all(".sb-card:not(.soon)", "es => es.length"); n_soon = await pg.eval_on_selector_all(".sb-card.soon", "es => es.length")
+    n_cell = await pg.eval_on_selector_all(".sb-cell", "es => es.length"); n_on = await pg.eval_on_selector_all(".sb-cell.on", "es => es.length")
+    ok(f"[{name}] 도장판: 11월 카드(호마다 한 장)와 칸 수", n_card == 2 and n_cell == len(arts1) + len(arts2) and n_on == 4, f"카드 {n_card}, 다음 호 자리 {n_soon}, 칸 {n_cell}, 도장 {n_on}")
+    first = await pg.eval_on_selector(".sb-card .no", "e => e.textContent")
+    ok(f"[{name}] 도장판: 오래된 호부터", first.startswith("제1호"), first)
+    want = round(4 / (len(arts1) + len(arts2)) * 100)
+    lab = await pg.eval_on_selector(".sb-pen", "e => e.getAttribute('aria-label')"); head = await pg.inner_text(".sb-score")
+    ok(f"[{name}] 도장판: 100점 환산 점수", lab.startswith(f"{want}점") and f"{len(arts1) + len(arts2)}편 가운데 4편" in head, lab + " | " + head[:60])
+    ok(f"[{name}] 도장판: 아직 안 읽은 칸은 '아직' 도장", await pg.eval_on_selector_all(".sb-cell:not(.on) svg text", "es => es.some(t => t.textContent === '아직')"))
+    ov = await overflow(pg); ok(f"[{name}] 도장판 가로 넘침 없음", ov <= 1, f"{ov}px")
+    await pg.wait_for_timeout(1500); await pg.screenshot(path=os.path.join(SHOT, f"{name}_stampbook.png"), full_page=True)
+    await pg.click("#sbMonth"); await pg.wait_for_timeout(150)
+    pick = await pg.eval_on_selector("#sbPick", "e => getComputedStyle(e).display !== 'none' ? e.innerText : ''")
+    ok(f"[{name}] 도장판: 달 고르기(2026.11)", "2026.11" in pick, pick.replace("\n", " ")[:40])
+    await pg.click('[data-sbm="2026-11"]'); await pg.wait_for_timeout(150)
+    await pg.click('.sb-cell[data-sbd="2026-11-20"][data-sbi="gorilla"]'); await pg.wait_for_selector("#sbGo")
+    pop = await pg.inner_text(".sb-pop")
+    ok(f"[{name}] 도장판: 칸 누르면 제목·도장 날짜", "고릴라" in pop and "도장을 받았어요" in pop, pop[:60])
+    await pg.click("#sbGo"); await pg.wait_for_timeout(300)
+    on = await pg.eval_on_selector(".tab.on", "e => e.dataset.s")
+    ok(f"[{name}] 도장판: '읽으러 가기' → 그 기사 탭", on == "science", on)
+    await pg.click('.tab[data-s="stampbook"]'); await pg.wait_for_selector(".sb-card")
+    await pg.click('.sb-cell[data-sbd="2026-11-17"][data-sbi="leonid"]'); await pg.wait_for_selector("#sbGo")
+    await pg.click("#sbGo"); await pg.wait_for_url("**?d=2026-11-17#science/leonid"); await pg.wait_for_selector(".tab.on"); await pg.wait_for_timeout(400)
+    lbl = await pg.eval_on_selector(".dateline b", "e => e.textContent"); on = await pg.eval_on_selector(".tab.on", "e => e.dataset.s")
+    ok(f"[{name}] 도장판: 지난 호 칸 → 그 호의 기사로", "제1호" in lbl and on == "science", lbl + " " + on)
+    ok(f"[{name}] 도장판 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
+    await ctx.close()
+    # 모두 읽으면 100점과 완독 도장, 지난 달로 넘기기
+    fi = fake_index(["2026-10-30", "2026-11-20"], arts2)
+    ls2 = {"read": {f"{d}:{i}": t0 for d in ("2026-10-30", "2026-11-20") for i in arts2}}
+    ctx, pg, errs = await new_page(br, vp, idx=fi, ls=ls2)
+    await pg.goto(BASE + "#stampbook"); await pg.wait_for_selector("#sbBox .sb-card")
+    lab = await pg.eval_on_selector(".sb-pen", "e => e.getAttribute('aria-label')"); seals = await pg.eval_on_selector_all(".sb-done", "es => es.length")
+    ok(f"[{name}] 도장판: 모두 읽으면 100점·완독 도장", lab.startswith("100점") and seals == 1, f"{lab}, 완독 {seals}")
+    await pg.wait_for_timeout(1500); await pg.screenshot(path=os.path.join(SHOT, f"{name}_stampbook_100.png"), full_page=False)
+    await pg.click('[data-sbstep="-1"]'); await pg.wait_for_timeout(200)
+    m = await pg.inner_text("#sbMonth"); nc = await pg.eval_on_selector_all(".sb-card:not(.soon)", "es => es.length"); ns = await pg.eval_on_selector_all(".sb-card.soon", "es => es.length")
+    ok(f"[{name}] 도장판: 이전 달(2026년 10월)", m.strip() == "2026년 10월" and nc == 1 and ns == 0, f"{m} 카드 {nc} 자리 {ns}")
+    ok(f"[{name}] 도장판(100점) 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
+    await ctx.close()
+
 async def main():
     prepare()
     web = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"], cwd=TMP, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -766,6 +818,7 @@ async def main():
                 await test_rating(br, vp, name)
                 await test_ach(br, vp, name)
                 await test_ach_data(br, vp, name)
+                await test_stampbook(br, vp, name)
             await test_figimg(br)
             await test_inline(br)
             await br.close()

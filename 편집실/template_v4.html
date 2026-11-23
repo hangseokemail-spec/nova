@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nova</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,900;1,700&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,900;1,700&family=Noto+Sans+KR:wght@500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
 *{box-sizing:border-box}
@@ -542,6 +542,75 @@ article.art{position:relative}
 @keyframes dotB{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
 .ans.err{border-color:var(--red)}
 @media (prefers-reduced-motion: reduce){.crown.drop,.rstamp.press,.cele{animation-duration:.01s}.cele{animation:none;opacity:1}}
+/* ---------- 도장판(달마다 호별 읽음 도장, 100점 채점) ---------- */
+.sb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.sb-mnav{display:flex;align-items:center;gap:6px;position:relative}
+.sb-arr{font-family:'Noto Sans KR';font-weight:900;font-size:16px;width:36px;height:40px;border:1.5px solid var(--ink);background:var(--paper2);cursor:pointer;color:var(--ink)}
+.sb-arr:disabled{opacity:.3;cursor:default}
+.sb-month{font-family:'Noto Sans KR';font-weight:900;font-size:17px;padding:8px 14px;border:1.5px solid var(--ink);background:var(--paper2);cursor:pointer;color:var(--ink);min-height:40px;box-shadow:3px 3px 0 var(--ink)}
+.sb-month:after{content:" ▾";color:var(--red)}
+.sb-pick{position:absolute;left:0;top:48px;z-index:30;background:var(--paper2);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(28,26,23,.25);padding:10px 12px;min-width:236px;display:none}
+.sb-pick.on{display:block}
+.sb-pick .yr{font-family:'Noto Sans KR';font-weight:900;font-size:12px;color:var(--gray);letter-spacing:.1em;margin:4px 0 6px}
+.sb-pick .ms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.sb-pick button{font-family:'Noto Sans KR';font-weight:700;font-size:13.5px;padding:8px 4px;border:1px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.sb-pick button.on{background:var(--red);border-color:var(--red);color:#fff}
+.sb-pick button i{display:block;font-style:normal;font-size:10.5px;font-weight:500;opacity:.75}
+.sb-legend{display:flex;gap:12px;align-items:center;font-family:'Noto Sans KR';font-size:12px;color:var(--gray)}
+.sb-legend span{display:inline-flex;align-items:center;gap:4px}
+.sb-legend svg{width:22px;height:22px}
+.sb-score{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:center;border:1.5px solid var(--ink);background:var(--paper2);padding:14px 16px;margin-bottom:18px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 27px,rgba(31,58,95,.12) 27px 28px)}
+.sb-score .lbl{font-family:'Noto Sans KR';font-weight:900;font-size:12px;letter-spacing:.12em;color:var(--red)}
+.sb-score h3{margin:4px 0 6px;font-size:21px;line-height:1.35}
+.sb-score p{margin:0;font-size:14.5px;line-height:1.6}
+.sb-score .note{font-family:'Noto Sans KR';font-size:12px;color:var(--gray);margin-top:6px}
+.sb-pen{width:210px;height:160px;display:block}
+.sb-pen .pt{font-family:'Nanum Pen Script','Gaegu','Noto Sans KR',cursive;fill:#D0302A}
+.sb-pen .ring{fill:none;stroke:#D0302A;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:sbDraw 1.1s .15s ease-out forwards}
+.sb-pen .ul{fill:none;stroke:#D0302A;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:sbDraw .6s 1.1s ease-out forwards}
+@keyframes sbDraw{to{stroke-dashoffset:0}}
+.sb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sb-card{position:relative;background:var(--paper2);border:1.5px solid var(--ink);border-radius:14px;padding:22px 14px 14px;box-shadow:3px 4px 0 rgba(28,26,23,.14)}
+.sb-card:nth-child(odd){transform:rotate(-.5deg)}.sb-card:nth-child(even){transform:rotate(.5deg)}
+.sb-card:before{content:"";position:absolute;top:-10px;left:50%;width:86px;height:20px;margin-left:-43px;background:rgba(200,55,45,.28);transform:rotate(-3deg)}
+.sb-card:nth-child(even):before{background:rgba(31,58,95,.25);transform:rotate(2deg)}
+.sb-card .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.sb-card .mas{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:#FFF4E2;border:1.5px solid var(--ink);overflow:hidden}
+.sb-card .mas svg{width:100%;height:100%;display:block}
+.sb-card .no{font-family:'Noto Sans KR';font-weight:900;font-size:19px;line-height:1.1}
+.sb-card .no small{font-weight:700;font-size:12px;color:var(--gray);margin-left:6px}
+.sb-card .tt{font-size:13.5px;line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sb-card .ct{font-family:'Noto Sans KR';font-size:12px;font-weight:700;color:var(--red);margin-top:4px}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.sb-cell{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit}
+.sb-cell .bx{position:relative;width:100%;aspect-ratio:1/1;border:1.5px dashed #B9AF9C;border-radius:9px;background:var(--paper);display:flex;align-items:center;justify-content:center}
+.sb-cell.on .bx{border-style:solid;border-color:var(--red);background:#FFF7F3}
+.sb-cell .bx svg{width:88%;height:88%}
+.sb-cell.on .bx svg{transform:rotate(-10deg)}
+.sb-cell .n{position:absolute;left:4px;top:2px;font-family:'Noto Sans KR';font-size:9.5px;font-weight:700;color:var(--gray)}
+.sb-cell .sn{font-family:'Noto Sans KR';font-size:11px;font-weight:700;line-height:1.1}
+.sb-cell.on .sn{color:var(--red)}
+.sb-cell:focus-visible .bx{outline:3px solid var(--navy);outline-offset:2px}
+.sb-done{position:absolute;right:10px;top:10px;width:64px;height:64px;transform:rotate(14deg);pointer-events:none}
+.sb-card.soon{align-self:start;background:transparent;border-style:dashed;box-shadow:none;color:var(--gray)}
+.sb-card.soon:before{background:rgba(107,101,92,.18)}
+.sb-card.soon .mas{background:#EEF1F6}
+.sb-soon-grid{border:1.5px dashed var(--line);border-radius:9px;padding:16px 10px;text-align:center;font-family:'Noto Sans KR';font-size:13px;line-height:1.6}
+.sb-empty{border:1.5px dashed var(--line);padding:26px 16px;text-align:center;font-size:15px;line-height:1.7;color:var(--gray)}
+.sb-pop h3{margin:6px 0 8px;font-size:20px;line-height:1.4}
+.sb-pop .st{font-family:'Noto Sans KR';font-weight:700;font-size:13.5px;margin-bottom:12px}
+.sb-pop .st.on{color:var(--red)}
+.sb-pop .row{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn.sbgo{margin-left:auto}
+@media (max-width:720px){
+  .sb-cards{grid-template-columns:minmax(0,1fr)}
+  .sb-score{grid-template-columns:minmax(0,1fr) 128px;padding:12px}
+  .sb-pen{width:128px;height:98px}
+  .sb-score h3{font-size:18px}
+  .sb-score p{font-size:13.5px}
+}
+@media (prefers-reduced-motion: reduce){.sb-pen .ring,.sb-pen .ul{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -570,6 +639,7 @@ function log(kind, payload){
   try { fetch(CFG.gasUrl, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(Object.assign({kind, issue: DATA.issue.no, t: new Date().toISOString()}, payload))}).catch(() => {}); } catch(e) {}
 }
 const A = DATA.articles, F = DATA.figs || {}, SECS = DATA.sections;
+if (!SECS.some(s => s.kind === "stampbook")) SECS.push({id: "stampbook", name: "도장판", en: "STAMP BOOK", desc: "달마다, 호마다 내가 읽은 기사를 도장으로 모아 봐요", kind: "stampbook"});   // 맨 뒤 탭(모든 호에 붙음)
 const IKEY = String(DATA.issue.date || DATA.issue.no);   // 호마다 따로 기억하는 열쇠
 if (!S.read || typeof S.read !== "object") S.read = {};   // 다 읽은 기사: "날짜:기사id" → 시각
 if (!S.sd || typeof S.sd !== "object") S.sd = {};         // 여러 판 스도쿠: 날짜 → [판마다 칸]
@@ -1035,6 +1105,7 @@ function go(id, push){
   if (s.id === "cover") h = coverHtml();
   else if (s.kind === "contents") h = contentsHtml(s);
   else if (s.kind === "quiz") h = secHead(s) + `<div id="quizBox"></div>`;
+  else if (s.kind === "stampbook") h = secHead(s) + `<div id="sbBox"></div>`;
   else if (s.kind === "sudoku") h = secHead(s) + sudokuHtml();
   else if (s.kind === "video") h = secHead(s) + videoHtml();
   else if (s.kind === "chiikawa") h = secHead(s) + chiikawaHtml();
@@ -1044,6 +1115,7 @@ function go(id, push){
   bindArticleBits($("#page"));
   $("#page").querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go, true));
   if (s.kind === "quiz") quizHome();
+  if (s.kind === "stampbook") sbRender();
   if (s.kind === "sudoku") bindSudoku();
   if (s.items && s.items.includes("psytest")) bindPsy();
   if (s.kind === "chiikawa") loadX();
@@ -1073,7 +1145,7 @@ function tocId(t){   // 차례 줄의 기사 id(제1호처럼 id가 없으면 �
 function contentsHtml(s){
   const all = []; SECS.forEach(x => sectionIds(x).forEach(i => all.push(i)));
   const done = all.filter(isRead).length;
-  const bar = all.length ? `<div class="readbar"><span>읽음 도장</span><span class="rb-bar"><i style="width:${Math.round(done/all.length*100)}%"></i></span><span><b>${done}</b> / ${all.length}</span></div>` : "";
+  const bar = all.length ? `<div class="readbar"><span>읽음 도장</span><span class="rb-bar"><i style="width:${Math.round(done/all.length*100)}%"></i></span><span><b>${done}</b> / ${all.length}</span><button class="tbtn sbgo" data-go="stampbook">도장판</button></div>` : "";
   return secHead(s) + bar + `<section class="toc">${DATA.toc.map(t=>{ const id = tocId(t); return `<div class="toc-row" data-go="${t.go}"><div class="ts">${esc(t.sec)}</div><div class="tt">${esc(t.t)}${(id && READABLE(id) && isRead(id))?`<span class="tread" title="다 읽었어요">읽음</span>`:""}${id?seoaBadge(id):""}</div><div class="tp">${esc(t.p)}</div></div>`; }).join("")}</section>
     <div class="howread"><b>Nova 읽는 법</b><br>· 맨 위의 이름표(과학, 수학, 경제…)를 누르면 그 쪽으로 가요.<br>· 기사 속 <span style="border-bottom:2px dotted var(--red)">밑줄 친 낱말</span>을 누르면 뜻이 나와요.<br>· 영어로 된 출처에는 '국문 요약' 단추가 있어요. 누르면 우리말 요약이 나와요.<br>· 기사를 끝까지 읽으면 제목 옆에 <b>'잘했어요' 도장</b>이 찍히고, 이 차례에도 '읽음'이 표시돼요.<br>· 궁금한 것은 오른쪽 아래 '무엇이든 물어보세요'를 눌러 물어보세요.</div>
     <div class="editor"><div class="m">${F.mascot || ""}</div><p>${esc(DATA.editorNote)}</p></div>
@@ -1783,9 +1855,165 @@ document.addEventListener("pointerdown", e => {   // 시뮬레이터를 써 본 
   S.simUsed[k] = Date.now(); save(); achCheck("sim");
 });
 
+/* ---------- 도장판 ----------
+   맨 뒤 탭. 달을 고르면 그 달에 나온 호마다 카드 한 장, 카드 안에 기사 수만큼 네모 칸.
+   읽은 기사는 빨간 '읽음' 도장, 안 읽은 기사는 '아직' 도장. 그 달에 나온 기사를 모두 읽으면 100점(빨간 색연필 채점).
+   기록은 다 읽음 도장(S.read, "날짜:기사id")을 그대로 써요. 기기마다 따로예요. */
+const SB_TAB = {science: "과학", society: "사회", math: "수학", economy: "경제", art: "예술", mind: "심리", lit: "문학", comic: "만화", video: "영상"};
+let sbM = "", sbPickOn = false;
+const sbYM = d => String(d).slice(0, 7);
+const sbYMText = ym => { const [y, m] = ym.split("-"); return y + "년 " + (+m) + "월"; };
+const sbDstr = dt => dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+function sbIssues(){   // 나온 호(오래된 순)와 기사 목록(제목·탭)
+  return achIssues().map(I => {
+    const ids = Object.keys(I.arts || {});
+    return Object.assign({}, I, {list: ids.map(id => {
+      const a = I.arts[id] || {};
+      const t = I.date === DATA.issue.date ? ((A[id] || {}).title || a.t) : a.t;
+      return {id, s: a.s, t: t || (SB_TAB[a.s] || "") + " 기사", at: +S.read[I.date + ":" + id] || 0};
+    })});
+  });
+}
+function sbMonths(L){
+  const now = sbYM(today());
+  let lo = L.length ? sbYM(L[0].date) : now, hi = L.length ? sbYM(L[L.length - 1].date) : now;
+  if (now > hi) hi = now; if (now < lo) lo = now;
+  const out = []; let [y, m] = lo.split("-").map(Number);
+  for (let g = 0; g < 600; g++){ const k = y + "-" + String(m).padStart(2, "0"); out.push(k); if (k >= hi) break; m++; if (m > 12) { m = 1; y++; } }
+  return out;
+}
+function sbSoon(L, ym){   // 이 달에 아직 나오지 않은 금요일(다음 호 자리)
+  const last = L.length ? L[L.length - 1] : null, td = today(), out = [];
+  const [y, m] = ym.split("-").map(Number);
+  for (let d = 1; d <= 31; d++){
+    const dt = new Date(y, m - 1, d); if (dt.getMonth() !== m - 1) break;
+    const ds = sbDstr(dt);
+    if (dt.getDay() === 5 && ds >= td && (!last || ds > last.date)) out.push({date: ds, no: (last ? +last.no || L.length : 0) + out.length + 1, today: ds === td});
+  }
+  return out;
+}
+/* 서아가 만든 마스코트(주황빛 작은 동물, 뾰족 귀, 큰 눈, 작은 송곳니)를 카드마다 다른 몸짓으로 */
+function sbMascot(v){
+  const ink = "#1C1A17", fur = "#F2A65E", earIn = "#FFD7AE";
+  const sleep = v === "sleep";
+  const eyes = sleep
+    ? `<path d="M33 54 q6 5 12 0 M55 54 q6 5 12 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`
+    : `<ellipse cx="39" cy="54" rx="7" ry="8.5" fill="#fff" stroke="${ink}" stroke-width="2.2"/><ellipse cx="61" cy="54" rx="7" ry="8.5" fill="#fff" stroke="${ink}" stroke-width="2.2"/>
+       <circle cx="40" cy="56" r="4.2" fill="${ink}"/><circle cx="62" cy="56" r="4.2" fill="${ink}"/><circle cx="41.6" cy="54" r="1.4" fill="#fff"/><circle cx="63.6" cy="54" r="1.4" fill="#fff"/>`;
+  const face = `<path d="M24 46 L20 14 L44 34 Z M76 46 L80 14 L56 34 Z" fill="${fur}" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M26 40 L24 22 L37 33 Z M74 40 L76 22 L63 33 Z" fill="${earIn}"/>
+    <ellipse cx="50" cy="58" rx="30" ry="26" fill="${fur}" stroke="${ink}" stroke-width="2.4"/>
+    ${eyes}
+    <ellipse cx="30" cy="66" rx="5" ry="3" fill="#F37E6B" opacity=".55"/><ellipse cx="70" cy="66" rx="5" ry="3" fill="#F37E6B" opacity=".55"/>
+    <path d="M45 67 q5 4 10 0" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M52 68.5 l1.6 4 l1.6 -3.6" fill="#fff" stroke="${ink}" stroke-width="1.4" stroke-linejoin="round"/>`;
+  let prop = "";
+  if (v === 0) prop = `<path d="M22 86 Q36 78 50 84 Q64 78 78 86 L78 100 L22 100 Z" fill="#fff" stroke="${ink}" stroke-width="2.2"/><path d="M50 84 L50 100" stroke="${ink}" stroke-width="2"/><path d="M28 88 l14 -3 M28 93 l14 -3 M58 85 l14 3 M58 90 l14 3" stroke="#1F3A5F" stroke-width="1.6"/><path d="M20 86 L22 100 M80 86 L78 100" stroke="#C8372D" stroke-width="3"/>`;
+  else if (v === 1) prop = `<circle cx="80" cy="80" r="10" fill="#DDEBF7" fill-opacity=".8" stroke="${ink}" stroke-width="2.6"/><path d="M73 87 L62 98" stroke="#C8372D" stroke-width="5" stroke-linecap="round"/><path d="M76 76 q3 -3 7 -2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+  else if (v === 2) prop = `<path d="M82 10 l3.2 7 7.6 .8 -5.7 5.1 1.7 7.5 -6.8 -3.9 -6.8 3.9 1.7 -7.5 -5.7 -5.1 7.6 -.8 Z" fill="#E3B448" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 22 v8 M10 26 h8 M88 40 v6 M85 43 h6" stroke="#C8372D" stroke-width="2" stroke-linecap="round"/>`;
+  else if (v === 3) prop = `<g transform="rotate(-38 76 82)"><rect x="70" y="66" width="11" height="34" fill="#C8372D" stroke="${ink}" stroke-width="2"/><path d="M70 100 L75.5 110 L81 100 Z" fill="#F4E3C3" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="M74 106 L75.5 110 L77 106 Z" fill="${ink}"/><rect x="70" y="62" width="11" height="5" fill="#E8B4B0" stroke="${ink}" stroke-width="2"/></g>`;
+  else if (sleep) prop = `<path d="M78 14 a10 10 0 1 0 8 16 a8 8 0 1 1 -8 -16 Z" fill="#E3B448" stroke="${ink}" stroke-width="1.8"/><text x="12" y="30" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="#1F3A5F">z</text><text x="18" y="20" font-family="Noto Sans KR" font-weight="900" font-size="9" fill="#1F3A5F">z</text>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${face}${prop}</svg>`;
+}
+function sbStamp(on, t){
+  if (on) return `<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#C8372D"><circle cx="40" cy="40" r="35" stroke-width="3.6"/><circle cx="40" cy="40" r="29" stroke-width="1.6"/></g>
+    <path d="M40 13 l2.6 5.4 5.9 .7 -4.4 4 1.2 5.8 -5.3 -3 -5.3 3 1.2 -5.8 -4.4 -4 5.9 -.7 Z" fill="#C8372D"/>
+    <text x="40" y="49" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="17" fill="#C8372D" letter-spacing="-1">읽음</text>
+    <text x="40" y="63" text-anchor="middle" font-family="Noto Sans KR" font-weight="700" font-size="9.5" fill="#C8372D">${t ? esc(mdText(t)) : ""}</text></svg>`;
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="#9AA3B2" stroke-width="2.4" stroke-dasharray="5 4"/>
+    <path d="M28 35 q4 3.5 8 0 M44 35 q4 3.5 8 0" fill="none" stroke="#7D879A" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="44" r="2.6" fill="none" stroke="#7D879A" stroke-width="2"/>
+    <text x="40" y="62" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="#7D879A">아직</text></svg>`;
+}
+const sbDoneSeal = `<svg class="sb-done" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="rgba(255,247,243,.85)" stroke="#C8372D" stroke-width="3.4"/><circle cx="40" cy="40" r="28.5" fill="none" stroke="#C8372D" stroke-width="1.4"/>
+  <path d="M27 30 l5 -9 8 7 8 -7 5 9 Z" fill="#E3B448" stroke="#C8372D" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="40" y="52" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="16" fill="#C8372D">완독</text></svg>`;
+function sbPen(score){   // 빨간 색연필 채점: 점수, 겹쳐 그린 동그라미, 밑줄, 한마디
+  let seed = 7 + score;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  const pts = [];
+  for (let i = 0; i <= 46; i++){
+    const a = -2.2 + i / 46 * Math.PI * 2.25, r = 1 + (rnd() - .5) * .05 + i / 46 * .06;
+    pts.push((105 + Math.cos(a) * 92 * r).toFixed(1) + " " + (70 + Math.sin(a) * 52 * r).toFixed(1));
+  }
+  const ring = "M" + pts.join(" L");
+  const word = score >= 100 ? "참 잘했어요!" : score >= 80 ? "아주 잘했어요" : score >= 60 ? "잘하고 있어요" : score >= 30 ? "차곡차곡 쌓는 중" : score > 0 ? "첫걸음, 좋아요" : "도장을 기다려요";
+  const flowers = score >= 100 ? `<g fill="#D0302A"><path d="M24 22 l2.4 5 5.5 .6 -4.1 3.7 1.1 5.4 -4.9 -2.8 -4.9 2.8 1.1 -5.4 -4.1 -3.7 5.5 -.6 Z"/><path d="M186 18 l2 4.2 4.6 .5 -3.4 3.1 .9 4.5 -4.1 -2.3 -4.1 2.3 .9 -4.5 -3.4 -3.1 4.6 -.5 Z"/></g>` : "";
+  return `<svg class="sb-pen" viewBox="0 0 210 160" role="img" aria-label="${score}점, ${word}">
+    <defs><filter id="sbCrayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs>
+    <g filter="url(#sbCrayon)">
+      <path class="ring" d="${ring}"/>
+      <text class="pt" x="${score >= 100 ? 96 : 100}" y="96" text-anchor="middle"><tspan font-size="${score >= 100 ? 70 : 76}">${score}</tspan><tspan font-size="36" dx="3">점</tspan></text>
+      <path class="ul" d="M44 128 q30 -7 62 -3 t62 -2"/>
+      <text class="pt" x="105" y="152" text-anchor="middle" font-size="24">${word}</text>
+      ${flowers}
+    </g></svg>`;
+}
+function sbRender(){
+  const box = $("#sbBox"); if (!box) return;
+  const L = sbIssues(), months = sbMonths(L), nowM = sbYM(today());
+  if (!sbM || !months.includes(sbM)) sbM = L.some(I => sbYM(I.date) === nowM) ? nowM : (L.length ? sbYM(L[L.length - 1].date) : nowM);
+  const mi = months.indexOf(sbM);
+  const inM = L.filter(I => sbYM(I.date) === sbM), soon = sbSoon(L, sbM);
+  const total = inM.reduce((n, I) => n + I.list.length, 0), got = inM.reduce((n, I) => n + I.list.filter(x => x.at).length, 0);
+  const score = total ? Math.round(got / total * 100) : null;
+  const mNum = +sbM.slice(5);
+  const years = [...new Set(months.map(k => k.slice(0, 4)))];
+  const pick = years.map(y => `<div class="yr">${y}년</div><div class="ms">${months.filter(k => k.startsWith(y)).map(k => {
+      const n = L.filter(I => sbYM(I.date) === k).length;
+      return `<button type="button" data-sbm="${k}" class="${k === sbM ? "on" : ""}">${y}.${k.slice(5)}<i>${n ? n + "호" : "-"}</i></button>`; }).join("")}</div>`).join("");
+  let scoreBox;
+  if (score === null) scoreBox = `<div class="sb-score"><div><div class="lbl">${esc(sbYMText(sbM))} 성적표</div><h3>${soon.length ? "이 달의 첫 호를 기다리고 있어요" : "이 달에는 나온 호가 없어요"}</h3><p>${soon.length ? "새 호가 나오면 여기에 카드가 생기고, 읽은 만큼 점수가 매겨져요." : "다른 달을 골라 보세요."}</p></div><div></div></div>`;
+  else {
+    const going = sbM === nowM || soon.length;
+    scoreBox = `<div class="sb-score"><div><div class="lbl">${esc(sbYMText(sbM))} 성적표</div>
+      <h3>${mNum}월에 나온 기사 ${total}편 가운데 ${got}편을 읽었어요</h3>
+      <p>${score >= 100 ? "이 달에 나온 기사를 하나도 빠짐없이 읽었어요." : `${total - got}편을 더 읽으면 100점이에요.`}</p>
+      <div class="note">${going ? `${mNum}월은 아직 끝나지 않았어요. 지금까지 나온 ${inM.length}개 호로 100점 만점 점수를 매겼어요.${soon.length ? " 새 호가 나오면 다시 매겨요." : ""}` : `나온 기사를 모두 읽으면 100점이에요.`}</div></div>
+      ${sbPen(score)}</div>`;
+  }
+  const cards = inM.map((I, k) => {
+    const n = I.list.filter(x => x.at).length, all = I.list.length && n === I.list.length;
+    const v = (+I.no || k) % 4;
+    return `<section class="sb-card" data-sbcard="${esc(I.date)}">${all ? sbDoneSeal : ""}
+      <div class="hd"><div class="mas">${sbMascot(v)}</div><div><div class="no">제${esc(I.no)}호<small>${esc(shortDate(I))}</small></div><div class="tt">${esc(issueTitle(I))}</div><div class="ct">${I.list.length}칸 중 ${n}칸 도장${all ? " · 완독!" : ""}</div></div></div>
+      <div class="sb-grid">${I.list.map((x, j) => `<button type="button" class="sb-cell ${x.at ? "on" : ""}" data-sbd="${esc(I.date)}" data-sbi="${esc(x.id)}" aria-label="${esc((SB_TAB[x.s] || "") + " 기사, " + x.t + ", " + (x.at ? "읽음" : "아직 안 읽음"))}"><span class="bx"><span class="n">${j + 1}</span>${sbStamp(!!x.at, x.at)}</span><span class="sn">${esc(SB_TAB[x.s] || "기사")}</span></button>`).join("")}</div>
+    </section>`;
+  }).join("") + soon.map(o => `<section class="sb-card soon"><div class="hd"><div class="mas">${sbMascot("sleep")}</div><div><div class="no">제${o.no}호<small>${+o.date.slice(5, 7)}월 ${+o.date.slice(8)}일</small></div><div class="tt">${o.today ? "오늘" : "금요일"} 밤 10시에 나와요</div><div class="ct" style="color:var(--gray)">곧 도장 칸이 생겨요</div></div></div><div class="sb-soon-grid">새 호가 나오면 기사 수만큼<br>네모 칸이 생겨요</div></section>`).join("");
+  box.innerHTML = `<div class="sb-top">
+      <div class="sb-mnav"><button type="button" class="sb-arr" data-sbstep="-1" ${mi <= 0 ? "disabled" : ""} aria-label="이전 달">‹</button><button type="button" class="sb-month" id="sbMonth" aria-haspopup="true" aria-expanded="${sbPickOn}">${esc(sbYMText(sbM))}</button><button type="button" class="sb-arr" data-sbstep="1" ${mi >= months.length - 1 ? "disabled" : ""} aria-label="다음 달">›</button>
+        <div class="sb-pick ${sbPickOn ? "on" : ""}" id="sbPick">${pick}</div></div>
+      <div class="sb-legend"><span>${sbStamp(true, 0)}읽었어요</span><span>${sbStamp(false)}아직이에요</span></div>
+    </div>${scoreBox}
+    ${cards ? `<div class="sb-cards">${cards}</div>` : `<div class="sb-empty">이 달에는 나온 호가 없어요.</div>`}`;
+  $("#sbMonth").onclick = e => { e.stopPropagation(); sbPickOn = !sbPickOn; sbRender(); };
+  box.querySelectorAll("[data-sbm]").forEach(b => b.onclick = e => { e.stopPropagation(); sbM = b.dataset.sbm; sbPickOn = false; sbRender(); });
+  box.querySelectorAll("[data-sbstep]").forEach(b => b.onclick = () => { const k = months[mi + (+b.dataset.sbstep)]; if (k) { sbM = k; sbPickOn = false; sbRender(); } });
+  box.querySelectorAll(".sb-cell").forEach(b => b.onclick = () => sbOpen(b.dataset.sbd, b.dataset.sbi));
+}
+document.addEventListener("click", e => { if (sbPickOn && !(e.target.closest && e.target.closest("#sbPick"))) { sbPickOn = false; const p = $("#sbPick"); if (p) p.classList.remove("on"); const m = $("#sbMonth"); if (m) m.setAttribute("aria-expanded", "false"); } });
+function sbOpen(d, id){
+  const I = sbIssues().find(x => x.date === d); if (!I) return;
+  const x = I.list.find(y => y.id === id); if (!x) return;
+  openModal(`<div class="sb-pop"><div class="kicker">제${esc(I.no)}호 · ${esc(SB_TAB[x.s] || "기사")}</div><h3>${esc(x.t)}</h3>
+    <div class="st ${x.at ? "on" : ""}">${x.at ? `${esc(md(x.at))}에 끝까지 읽어 도장을 받았어요` : "아직 도장이 없어요. 끝까지 읽으면 도장이 찍혀요."}</div>
+    <div class="row"><button class="go" id="sbGo">${x.at ? "다시 읽으러 가기" : "읽으러 가기"} →</button><button class="go ghost" id="cc">닫기</button></div></div>`);
+  $("#cc").onclick = closeModal;
+  $("#sbGo").onclick = () => sbGoto(d, x.s, id);
+}
+function sbGoto(d, sec, id){
+  closeModal();
+  if (d === CUR || (!DATA.__issues && d === DATA.issue.date)) { go(sec, true); sbScrollTo(id); return; }
+  const L = issueList(), latest = L[0] && d === L[0].date;
+  if (!DATA.__issues) { if (DATA.siteUrl) window.open(DATA.siteUrl + (latest ? "" : "?d=" + encodeURIComponent(d)) + "#" + sec + "/" + id, "_blank", "noopener"); return; }
+  location.href = location.pathname + (latest ? "" : "?d=" + encodeURIComponent(d)) + "#" + sec + "/" + encodeURIComponent(id);
+}
+function sbScrollTo(id){
+  setTimeout(() => { const el = document.querySelector(`[data-rid="${CSS && CSS.escape ? CSS.escape(id) : id}"]`); if (el) { el.scrollIntoView({block: "start"}); window.scrollBy(0, -64); } }, 60);
+}
+
 markTabs();
-const start = (location.hash || "").replace("#", "");
-go(SECS.some(s => s.id === start) ? start : "cover", false);
+const start = decodeURIComponent((location.hash || "").replace("#", "")), [startS, startA] = start.split("/");
+go(SECS.some(s => s.id === startS) ? startS : "cover", false);
+if (startA && SECS.some(s => s.id === startS)) sbScrollTo(startA);
 setTimeout(() => { achCheck("load"); paintAchCount(); }, 600);
 };
 (async function(){

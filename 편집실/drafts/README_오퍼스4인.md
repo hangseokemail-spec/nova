@@ -56,6 +56,7 @@
 
 ## 4. 화면 (template_v4.html, build_v4.py)
 - 스도쿠를 다 맞히면 색종이·팡파레 효과와 그 판 위 왕관, 기사를 끝까지 읽으면 '다 읽었어요' 도장(차례·탭에도 표시). 모두 기기마다 따로 기억(localStorage).
+- 도장판(맨 뒤 탭, 2026-11-23): 달을 고르면 호마다 카드 한 장, 기사 수만큼 칸에 '읽음'/'아직' 도장, 그 달 읽은 비율을 100점으로 환산해 빨간 색연필 채점. 화면이 자동으로 붙이고, 칸 제목은 index.json arts의 t.
 - 무엇이든 물어보세요: 아티팩트 판은 Claude가 바로 답하고, 정식 사이트는 config.js의 askUrl(편집실/site/ask_server, 편집인 AWS 서버)로 답해요. askUrl이 비어 있으면 '아직 연결되지 않았어요' 안내.
 - 조립: `python3 편집실/build_v4.py` → `python3 편집실/test_v4.py`(전부 통과) → out4/site/의 index.html, config.js, editions/(index.json은 덧붙인 판), assets/img/n<N>_* 를 저장소에 반영. 다음 호는 build_v4.py를 복사해 호 정보만 바꿔요.
 
