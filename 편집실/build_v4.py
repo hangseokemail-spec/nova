@@ -364,6 +364,14 @@ inline = data(False)
 js = json.dumps(inline, ensure_ascii=False).replace("</", "<\\/")
 # 한 파일 미리보기에서는 시뮬레이터 코드를 eval 없이 쓰도록 <script>로 바로 넣음(아티팩트 보안 설정 대비)
 pre = "window.__NOVA_SIMS__ = {" + ",".join(f'{json.dumps(k)}: (function(){{\n{v["js"]}\nreturn {{html: {v["html"]}, bind: {v["bind"]}}};\n}})()' for k, v in SIMS.items()) + "};\n"
+# 마스코트 GPT 그림(assets/img/mascot, mascot_slice.py가 만듦)이 있으면 한 파일 미리보기에 내장
+MASC = {}
+_mdir = os.path.join(ROOT, "assets", "img", "mascot"); _mf = os.path.join(_mdir, "manifest.json")
+if os.path.exists(_mf):
+    for _cid, _poses in (json.load(open(_mf, encoding="utf-8")).get("chars") or {}).items():
+        MASC[_cid] = {_p: "data:image/png;base64," + base64.b64encode(open(os.path.join(_mdir, _f), "rb").read()).decode() for _p, _f in _poses.items() if os.path.exists(os.path.join(_mdir, _f))}
+if MASC: pre += "window.__NOVA_MASCOT__ = " + json.dumps(MASC) + ";\n"
+print("마스코트 그림:", {k: len(v) for k, v in MASC.items()} or "없음(편집부 SVG 친구)")
 html = re.sub(r'<!-- 석스 가판대[^\n]*\n<script src="https://hangseokemail-spec\.github\.io/home\.js"[^\n]*\n', '', tpl).replace('<script src="config.js" onerror="void 0"></script>\n', '').replace("/*__BOOT__*/", f'window.NOVA_HTML_BUILD = "{VER}";\n' + pre.replace("</", "<\\/") + "window.__INLINE__ = " + js + ";")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
 json.dump(inline, open(os.path.join(OUT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

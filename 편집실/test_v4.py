@@ -913,6 +913,58 @@ async def test_mascot(br, vp, name):
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_mascot_cover.png"))
     await ctx.close()
 
+async def test_mascot_move(br, vp, name):
+    # 마스코트 움직임(2026-11-27): 잡지 위로 폴짝 → 애교 → 제자리, 바닥 산책, 애교, 읽는 중(화면 내림)엔 바로 제자리, GPT 그림이 있으면 그림으로
+    ctx, pg, errs = await new_page(br, vp, clock=True)
+    await pg.goto(BASE + "?d=2026-11-20#science"); await pg.wait_for_selector("#mascot .msc-btn svg")
+    await pg.evaluate("window.NOVA_MSC_CALM = true")   # 시험 중에는 저절로 돌아다니기를 끄고, 움직임을 하나씩 불러 확인
+    await pg.clock.run_for(12000); await pg.wait_for_timeout(400)
+    P = "JSON.parse(JSON.stringify(window.__NOVA_MSC__.pos()))"
+    p0 = await pg.evaluate(P)
+    ok(f"[{name}] 마스코트 움직임: 인사 뒤 제자리(질문 단추 옆 바닥)", abs(p0["x"] - p0["home"]["x"]) < 4 and abs(p0["y"] - p0["home"]["y"]) < 4, str(p0))
+    await pg.evaluate("void window.__NOVA_MSC__.wander('perch')"); await pg.clock.run_for(1100); await pg.wait_for_timeout(900)
+    p1 = await pg.evaluate(P)
+    ok(f"[{name}] 마스코트 움직임: 제목·그림 위로 폴짝 올라감", p1["y"] < p0["y"] - 60, f"{p0['y']:.0f} → {p1['y']:.0f}")
+    await pg.screenshot(path=os.path.join(SHOT, f"{name}_mascot_perch.png"))
+    await pg.clock.run_for(2600); await pg.wait_for_timeout(200)
+    cls = await pg.get_attribute("#mascot", "class")
+    await pg.clock.run_for(15000); await pg.wait_for_timeout(3500)
+    p2 = await pg.evaluate(P)
+    ok(f"[{name}] 마스코트 움직임: 놀다가 제자리로 돌아옴", abs(p2["x"] - p2["home"]["x"]) < 4 and abs(p2["y"] - p2["home"]["y"]) < 4 and not p2["busy"], str(p2))
+    await pg.evaluate("void window.__NOVA_MSC__.wander('walk')"); await pg.clock.run_for(150); await pg.wait_for_timeout(100)
+    _c, _p = await pg.get_attribute("#mascot", "class"), await pg.get_attribute("#mascot", "data-pose")
+    ok(f"[{name}] 마스코트 움직임: 바닥을 따라 걸음", "walk" in _c.split() and _p == "walk", f"{_c} / {_p} / {await pg.evaluate(P)}")
+    await pg.clock.run_for(15000); await pg.wait_for_timeout(3500)
+    await pg.evaluate("void window.__NOVA_MSC__.wander('aegyo')"); await pg.clock.run_for(400); await pg.wait_for_timeout(150)
+    c = await pg.get_attribute("#mascot", "class")
+    ok(f"[{name}] 마스코트 움직임: 애교 동작", any(k.startswith("a-") for k in c.split()), c)
+    await pg.screenshot(path=os.path.join(SHOT, f"{name}_mascot_aegyo.png"))
+    await pg.clock.run_for(15000); await pg.wait_for_timeout(3500)
+    await pg.evaluate("void window.__NOVA_MSC__.wander('perch')"); await pg.clock.run_for(1100); await pg.wait_for_timeout(900)
+    await pg.evaluate("window.scrollBy(0, 300)"); await pg.wait_for_timeout(100); await pg.clock.run_for(6000); await pg.wait_for_timeout(3500)
+    p3 = await pg.evaluate(P)
+    ok(f"[{name}] 마스코트 움직임: 화면을 내리면(읽는 중) 바로 제자리", abs(p3["x"] - p3["home"]["x"]) < 4 and abs(p3["y"] - p3["home"]["y"]) < 4, str(p3))
+    ok(f"[{name}] 마스코트 움직임: 가로 넘침·콘솔 오류 없음", await overflow(pg) <= 0 and not errs, "; ".join(errs[:3]))
+    await ctx.close()
+    # GPT 그림(6동작)이 있으면 그림으로 그림
+    from PIL import Image as _I, ImageDraw as _D
+    import io as _io
+    def png(col):
+        im = _I.new("RGBA", (256, 256), (0, 0, 0, 0)); _D.Draw(im).ellipse((40, 40, 216, 248), fill=col); b = _io.BytesIO(); im.save(b, "PNG"); return b.getvalue()
+    ctx, pg, errs = await new_page(br, vp, clock=True)
+    poses = ["idle", "walk", "jump", "aegyo", "sleep", "stamp"]
+    man = {"ver": "t", "chars": {"nova": {p: f"t_{p}.png" for p in poses}}}
+    async def r_man(route): await route.fulfill(status=200, content_type="application/json", body=json.dumps(man))
+    async def r_png(route): await route.fulfill(status=200, content_type="image/png", body=png((255, 160, 90, 255)))
+    await pg.route("**/assets/img/mascot/manifest.json", r_man); await pg.route("**/assets/img/mascot/t_*.png*", r_png)
+    await pg.goto(BASE + "?d=2026-11-20#science"); await pg.wait_for_selector("#mascot.img img.p-idle")
+    vis = await pg.eval_on_selector("#mascot img.p-idle", "e => getComputedStyle(e).display !== 'none' && e.naturalWidth === 256")
+    ok(f"[{name}] 마스코트: GPT 그림이 있으면 그림으로 그림(6동작)", vis and len(await pg.query_selector_all("#mascot img")) == 6)
+    await pg.evaluate("void window.__NOVA_MSC__.wander('walk')"); await pg.clock.run_for(150); await pg.wait_for_timeout(100)
+    ok(f"[{name}] 마스코트: 그림판 걷기 동작", (await pg.get_attribute("#mascot", "data-pose")) == "walk")
+    ok(f"[{name}] 마스코트: 그림판 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
+    await ctx.close()
+
 async def main():
     prepare()
     web = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--bind", "127.0.0.1"], cwd=TMP, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -942,6 +994,7 @@ async def main():
                 await test_sbpic(br, vp, name)
                 await test_version(br, vp, name)
                 await test_mascot(br, vp, name)
+                await test_mascot_move(br, vp, name)
             await test_figimg(br)
             await test_inline(br)
             await br.close()
