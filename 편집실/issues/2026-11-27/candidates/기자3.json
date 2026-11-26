@@ -1,0 +1,320 @@
+[
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_income",
+  "결": "좋아한 결",
+  "title": "우리 집 한 달 548만 원… 돈은 늘었는데 살 수 있는 건 줄었다? (3분기 가계동향)",
+  "keywords": [
+   "가계동향",
+   "가계부",
+   "소득",
+   "실질소득",
+   "소비지출",
+   "흑자",
+   "처분가능소득",
+   "물가",
+   "548만 원"
+  ],
+  "urls": [
+   "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790972"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_kimjang",
+  "결": "새로운 결",
+  "title": "배추는 3천 원 내리고 대구는 5천 원 올랐다… 김장철 시장의 저울(수요와 공급)",
+  "keywords": [
+   "수요",
+   "공급",
+   "김장",
+   "배추",
+   "무",
+   "대구",
+   "수산물",
+   "바다 수온",
+   "생산량",
+   "값"
+  ],
+  "urls": [
+   "https://www.koreancenter.or.kr/news/articleView.html?idxno=1442120",
+   "https://www.koreancenter.or.kr/news/articleView.html?idxno=1441072"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_online",
+  "결": "새로운 결",
+  "title": "100원어치 장보기 중 60원은 휴대폰 속에서… 온라인 쇼핑이 바꾼 가게 지도",
+  "keywords": [
+   "온라인 쇼핑",
+   "유통업체",
+   "매출",
+   "대형마트",
+   "편의점",
+   "백화점",
+   "배달",
+   "비중",
+   "장보기"
+  ],
+  "urls": [
+   "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790693"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_rate3",
+  "결": "좋아한 결(지난 주제와 비슷함)",
+  "title": "한국은행, 금리 손잡이를 세 번째로 올리다… 3.00%에서 3.25%로",
+  "keywords": [
+   "한국은행",
+   "기준금리",
+   "금리",
+   "인상",
+   "물가",
+   "가계대출",
+   "집값",
+   "성장률",
+   "금융통화위원회"
+  ],
+  "urls": [
+   "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?mtgSe=A&menuNo=200755"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_birth",
+  "결": "좋아한 결(예비)",
+  "title": "9월에 태어난 아기 2만 5,113명… 1년 전보다 100명당 12명 더",
+  "keywords": [
+   "인구동향",
+   "출생아",
+   "합계출산율",
+   "저출생",
+   "인구",
+   "혼인",
+   "교실"
+  ],
+  "urls": [
+   "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790706"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "새로운 결(초상)",
+  "title": "윤두서 자화상",
+  "artist": "윤두서(1668~1715)",
+  "artwork": "윤두서 자화상",
+  "keywords": [
+   "자화상",
+   "초상",
+   "윤두서",
+   "공재",
+   "국보",
+   "조선",
+   "수염",
+   "눈빛",
+   "X선"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:Yun_Du-seo.jpg",
+   "https://encykorea.aks.ac.kr/Article/E0042298"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "새로운 결(도자기·공예)",
+  "title": "백자 달항아리 (Moon Jar)",
+  "artist": "조선 도공(이름 모름, 18세기 후반)",
+  "artwork": "백자 달항아리",
+  "keywords": [
+   "달항아리",
+   "백자",
+   "도자기",
+   "조선",
+   "공예",
+   "둥근",
+   "비대칭",
+   "흰빛"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9E%90_%EB%8B%AC%ED%95%AD%EC%95%84%EB%A6%AC_%EC%A1%B0%EC%84%A0-%E7%99%BD%E7%A3%81%E5%A3%BA_%E6%9C%9D%E9%AE%AE-Moon_Jar_MET_DP231897.jpg",
+   "https://www.metmuseum.org/art/collection/search/45432"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "새로운 결(동양 판화)",
+  "title": "가나가와 앞바다 파도 아래 (《후가쿠 36경》 중)",
+  "artist": "가쓰시카 호쿠사이(1760~1849)",
+  "artwork": "가나가와 앞바다 파도 아래",
+  "keywords": [
+   "호쿠사이",
+   "파도",
+   "판화",
+   "목판화",
+   "후지산",
+   "우키요에",
+   "일본",
+   "배"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:%E3%80%8C%E5%AF%8C%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F%E3%80%8D-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_or_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141042.jpg",
+   "https://www.metmuseum.org/art/collection/search/36491"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "좋아한 결(서양 풍경화, 새벽 하늘)",
+  "title": "별이 빛나는 밤 (The Starry Night)",
+  "artist": "빈센트 반 고흐(1853~1890)",
+  "artwork": "별이 빛나는 밤",
+  "keywords": [
+   "고흐",
+   "별",
+   "밤하늘",
+   "사이프러스",
+   "소용돌이",
+   "샛별",
+   "금성",
+   "붓질"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "문학(국내 창작동화)",
+  "title": "푸른 사자 와니니",
+  "book_title": "푸른 사자 와니니",
+  "keywords": [
+   "사자",
+   "초원",
+   "무리",
+   "함께",
+   "우정",
+   "동물 동화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=62323112"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "문학(외국 창작동화)·말과 사회",
+  "title": "프린들 주세요",
+  "book_title": "프린들 주세요",
+  "keywords": [
+   "낱말",
+   "언어",
+   "학교",
+   "선생님",
+   "새 말",
+   "사전"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=381567866"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "문학(저학년 동물 판타지)",
+  "title": "화요일의 두꺼비",
+  "book_title": "화요일의 두꺼비",
+  "keywords": [
+   "두꺼비",
+   "올빼미",
+   "우정",
+   "겨울",
+   "동물 동화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=39811151"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "사회/경제(생활 동화)",
+  "title": "우리 반 채무 관계",
+  "book_title": "우리 반 채무 관계",
+  "keywords": [
+   "돈",
+   "빌리기",
+   "친구",
+   "학급 회의",
+   "경제",
+   "채무"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=267303176"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "사회/경제(경제 동화)",
+  "title": "열두 살에 부자가 된 키라 1",
+  "book_title": "열두 살에 부자가 된 키라 1",
+  "keywords": [
+   "경제",
+   "저축",
+   "부자",
+   "습관",
+   "용돈",
+   "경제 동화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=360014526"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "과학(동물 지식책)",
+  "title": "고양이는 고양이가 알려 드림",
+  "book_title": "고양이는 고양이가 알려 드림",
+  "keywords": [
+   "고양이",
+   "반려동물",
+   "동물",
+   "몸",
+   "생명 존중",
+   "과학"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=398737853"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "과학(종합 연감)",
+  "title": "사이언스 2027",
+  "book_title": "사이언스 2027",
+  "keywords": [
+   "과학",
+   "동물",
+   "우주",
+   "지구",
+   "내셔널지오그래픽",
+   "연감"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=402737971"
+  ]
+ }
+]

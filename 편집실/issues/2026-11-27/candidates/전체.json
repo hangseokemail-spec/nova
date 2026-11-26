@@ -1,0 +1,651 @@
+[
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "4년 전 우주선에 '쾅'… 헤라가 찾아가 본 소행성 디모르포스는 한쪽이 납작해졌다",
+  "keywords": [
+   "소행성",
+   "디모르포스",
+   "헤라",
+   "다트",
+   "충돌구",
+   "행성 방어"
+  ],
+  "urls": [
+   "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+   "https://www.dongascience.com/ko/news/81081"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "달 흙에서 감자가 자랄까?… 지렁이 퇴비를 섞었더니 알이 굵었다",
+  "keywords": [
+   "감자",
+   "달 흙",
+   "레골리스",
+   "퇴비",
+   "우주 농업",
+   "딸기"
+  ],
+  "urls": [
+   "https://www.sci.news/biology/moon-potatoes-15211.html",
+   "https://doi.org/10.1038/s41526-026-00668-z",
+   "https://science.nasa.gov/directorates/smd/nasa-eyes-crop-candidates-for-future-menus/"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "194살 거북 조너선, 유전자 '스위치'는 아직 젊었다",
+  "keywords": [
+   "거북",
+   "조너선",
+   "알다브라코끼리거북",
+   "나이 듦",
+   "유전자",
+   "후성유전체"
+  ],
+  "urls": [
+   "https://www.sciencedaily.com/releases/2026/11/261121221130.htm",
+   "https://doi.org/10.1126/sciadv.adw8887"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "2200년 전 로마 배의 방수 비법은 송진과 밀랍… 그 속에 갇힌 꽃가루가 배의 여행을 말해 줬다",
+  "keywords": [
+   "난파선",
+   "로마",
+   "송진",
+   "밀랍",
+   "꽃가루",
+   "방수"
+  ],
+  "urls": [
+   "https://www.sciencedaily.com/releases/2026/11/261123232342.htm",
+   "https://doi.org/10.3389/fmats.2026.1758862"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "다음 빙하기는 2000년 전에 이미 시작됐다?… 얼음 밑에서 나온 옛 풀이 알려 준 것",
+  "keywords": [
+   "빙하기",
+   "빙하",
+   "얼음",
+   "방사성 탄소",
+   "기후",
+   "지구 온난화"
+  ],
+  "urls": [
+   "https://www.sciencedaily.com/releases/2026/11/261123005350.htm",
+   "https://doi.org/10.1126/science.aed3379"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "100년 만에 새 고양이 종… 새끼 고양이만 한 남아메리카 '호랑이고양이'",
+  "keywords": [
+   "고양이",
+   "새 종",
+   "호랑이고양이",
+   "볼리비아",
+   "DNA",
+   "고양잇과"
+  ],
+  "urls": [
+   "https://www.snexplores.org/article/new-living-cat-species",
+   "https://doi.org/10.1016/j.cub.2026.08.059"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "네 가지 색이면 어떤 지도든 칠할 수 있을까? 174년 수수께끼 4색 정리",
+  "keywords": [
+   "4색 정리",
+   "지도 칠하기",
+   "이웃",
+   "색",
+   "규칙 찾기",
+   "점과 선"
+  ],
+  "urls": [
+   "https://www.popsci.com/science/four-color-problem-math-breakthrough/",
+   "https://www.quantamagazine.org/the-four-color-theorem-gets-a-rare-new-proof-20260910/",
+   "https://arxiv.org/abs/2603.24880",
+   "https://focs.computer.org/"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "수능 한파, 꺾은선그래프로 다시 보기",
+  "keywords": [
+   "꺾은선그래프",
+   "기온",
+   "물결선",
+   "수능 한파",
+   "소수의 뺄셈",
+   "기울기"
+  ],
+  "urls": [
+   "https://www.segye.com/newsView/20261119502600",
+   "https://www.weather.go.kr/w/obs-climate/land/past-obs/obs-by-day.do?stn=108&yy=2026&mm=11&obs=1"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "빈틈없이 바닥 채우기… 에셔의 타일 수학",
+  "keywords": [
+   "테셀레이션",
+   "타일",
+   "정다각형",
+   "360°",
+   "밀기",
+   "에셔"
+  ],
+  "urls": [
+   "https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "올해 금요일 크리스마스, 내년엔 토요일인 까닭",
+  "keywords": [
+   "달력",
+   "요일",
+   "365일",
+   "나머지",
+   "윤년",
+   "대체공휴일"
+  ],
+  "urls": [
+   "https://www.kbmaeil.com/article/20261115500287",
+   "https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_income",
+  "결": "좋아한 결",
+  "title": "우리 집 한 달 548만 원… 돈은 늘었는데 살 수 있는 건 줄었다? (3분기 가계동향)",
+  "keywords": [
+   "가계동향",
+   "가계부",
+   "소득",
+   "실질소득",
+   "소비지출",
+   "흑자",
+   "처분가능소득",
+   "물가",
+   "548만 원"
+  ],
+  "urls": [
+   "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790972"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_kimjang",
+  "결": "새로운 결",
+  "title": "배추는 3천 원 내리고 대구는 5천 원 올랐다… 김장철 시장의 저울(수요와 공급)",
+  "keywords": [
+   "수요",
+   "공급",
+   "김장",
+   "배추",
+   "무",
+   "대구",
+   "수산물",
+   "바다 수온",
+   "생산량",
+   "값"
+  ],
+  "urls": [
+   "https://www.koreancenter.or.kr/news/articleView.html?idxno=1442120",
+   "https://www.koreancenter.or.kr/news/articleView.html?idxno=1441072"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_online",
+  "결": "새로운 결",
+  "title": "100원어치 장보기 중 60원은 휴대폰 속에서… 온라인 쇼핑이 바꾼 가게 지도",
+  "keywords": [
+   "온라인 쇼핑",
+   "유통업체",
+   "매출",
+   "대형마트",
+   "편의점",
+   "백화점",
+   "배달",
+   "비중",
+   "장보기"
+  ],
+  "urls": [
+   "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790693"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_rate3",
+  "결": "좋아한 결(지난 주제와 비슷함)",
+  "title": "한국은행, 금리 손잡이를 세 번째로 올리다… 3.00%에서 3.25%로",
+  "keywords": [
+   "한국은행",
+   "기준금리",
+   "금리",
+   "인상",
+   "물가",
+   "가계대출",
+   "집값",
+   "성장률",
+   "금융통화위원회"
+  ],
+  "urls": [
+   "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?mtgSe=A&menuNo=200755"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "id_hint": "economy_birth",
+  "결": "좋아한 결(예비)",
+  "title": "9월에 태어난 아기 2만 5,113명… 1년 전보다 100명당 12명 더",
+  "keywords": [
+   "인구동향",
+   "출생아",
+   "합계출산율",
+   "저출생",
+   "인구",
+   "혼인",
+   "교실"
+  ],
+  "urls": [
+   "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790706"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "새로운 결(초상)",
+  "title": "윤두서 자화상",
+  "artist": "윤두서(1668~1715)",
+  "artwork": "윤두서 자화상",
+  "keywords": [
+   "자화상",
+   "초상",
+   "윤두서",
+   "공재",
+   "국보",
+   "조선",
+   "수염",
+   "눈빛",
+   "X선"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:Yun_Du-seo.jpg",
+   "https://encykorea.aks.ac.kr/Article/E0042298"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "새로운 결(도자기·공예)",
+  "title": "백자 달항아리 (Moon Jar)",
+  "artist": "조선 도공(이름 모름, 18세기 후반)",
+  "artwork": "백자 달항아리",
+  "keywords": [
+   "달항아리",
+   "백자",
+   "도자기",
+   "조선",
+   "공예",
+   "둥근",
+   "비대칭",
+   "흰빛"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9E%90_%EB%8B%AC%ED%95%AD%EC%95%84%EB%A6%AC_%EC%A1%B0%EC%84%A0-%E7%99%BD%E7%A3%81%E5%A3%BA_%E6%9C%9D%E9%AE%AE-Moon_Jar_MET_DP231897.jpg",
+   "https://www.metmuseum.org/art/collection/search/45432"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "새로운 결(동양 판화)",
+  "title": "가나가와 앞바다 파도 아래 (《후가쿠 36경》 중)",
+  "artist": "가쓰시카 호쿠사이(1760~1849)",
+  "artwork": "가나가와 앞바다 파도 아래",
+  "keywords": [
+   "호쿠사이",
+   "파도",
+   "판화",
+   "목판화",
+   "후지산",
+   "우키요에",
+   "일본",
+   "배"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:%E3%80%8C%E5%AF%8C%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F%E3%80%8D-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_or_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141042.jpg",
+   "https://www.metmuseum.org/art/collection/search/36491"
+  ]
+ },
+ {
+  "kind": "art",
+  "section": "예술",
+  "결": "좋아한 결(서양 풍경화, 새벽 하늘)",
+  "title": "별이 빛나는 밤 (The Starry Night)",
+  "artist": "빈센트 반 고흐(1853~1890)",
+  "artwork": "별이 빛나는 밤",
+  "keywords": [
+   "고흐",
+   "별",
+   "밤하늘",
+   "사이프러스",
+   "소용돌이",
+   "샛별",
+   "금성",
+   "붓질"
+  ],
+  "urls": [
+   "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "문학(국내 창작동화)",
+  "title": "푸른 사자 와니니",
+  "book_title": "푸른 사자 와니니",
+  "keywords": [
+   "사자",
+   "초원",
+   "무리",
+   "함께",
+   "우정",
+   "동물 동화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=62323112"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "문학(외국 창작동화)·말과 사회",
+  "title": "프린들 주세요",
+  "book_title": "프린들 주세요",
+  "keywords": [
+   "낱말",
+   "언어",
+   "학교",
+   "선생님",
+   "새 말",
+   "사전"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=381567866"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "문학(저학년 동물 판타지)",
+  "title": "화요일의 두꺼비",
+  "book_title": "화요일의 두꺼비",
+  "keywords": [
+   "두꺼비",
+   "올빼미",
+   "우정",
+   "겨울",
+   "동물 동화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=39811151"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "사회/경제(생활 동화)",
+  "title": "우리 반 채무 관계",
+  "book_title": "우리 반 채무 관계",
+  "keywords": [
+   "돈",
+   "빌리기",
+   "친구",
+   "학급 회의",
+   "경제",
+   "채무"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=267303176"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "사회/경제(경제 동화)",
+  "title": "열두 살에 부자가 된 키라 1",
+  "book_title": "열두 살에 부자가 된 키라 1",
+  "keywords": [
+   "경제",
+   "저축",
+   "부자",
+   "습관",
+   "용돈",
+   "경제 동화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=360014526"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "과학(동물 지식책)",
+  "title": "고양이는 고양이가 알려 드림",
+  "book_title": "고양이는 고양이가 알려 드림",
+  "keywords": [
+   "고양이",
+   "반려동물",
+   "동물",
+   "몸",
+   "생명 존중",
+   "과학"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=398737853"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "문학",
+  "field": "과학(종합 연감)",
+  "title": "사이언스 2027",
+  "book_title": "사이언스 2027",
+  "keywords": [
+   "과학",
+   "동물",
+   "우주",
+   "지구",
+   "내셔널지오그래픽",
+   "연감"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=402737971"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "오토바이는 멈추고 음식은 걸어서?… 아파트 단지 '배달 출입' 갈등",
+  "keywords": [
+   "배달",
+   "배달 기사",
+   "오토바이",
+   "아파트 단지",
+   "출입 제한",
+   "보행 안전",
+   "노동조합",
+   "배달 플랫폼",
+   "지하 주차장",
+   "갈등"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/056/0012299736",
+   "https://n.news.naver.com/article/052/0002437666",
+   "https://n.news.naver.com/article/005/0001887634",
+   "https://news.nate.com/view/20261124n19332",
+   "https://news.nate.com/rank/interest?sc=soc&p=day&date=20261124"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "아침 7시 52분, 울릉도에 울린 경계경보… 재난문자는 왜 틀렸을까",
+  "keywords": [
+   "재난문자",
+   "경계경보",
+   "울릉도",
+   "방공식별구역",
+   "영공",
+   "군용기",
+   "훈련 문구",
+   "정정",
+   "민방위",
+   "정확성"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/366/0001207054",
+   "https://n.news.naver.com/article/005/0001887051",
+   "https://n.news.naver.com/article/056/0012299764",
+   "https://news.nate.com/view/20261124n06042",
+   "https://news.nate.com/rank/interest?sc=soc&p=day&date=20261124"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "60세에서 65세로?… '정년 연장'을 두고 할머니·할아버지 세대와 언니·오빠 세대의 고민",
+  "keywords": [
+   "정년",
+   "정년 연장",
+   "65세",
+   "국민연금",
+   "청년 일자리",
+   "재고용",
+   "임금피크제",
+   "노동계",
+   "경영계",
+   "세대"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/661/0000086951",
+   "https://n.news.naver.com/article/417/0001165762",
+   "https://n.news.naver.com/article/005/0001887282",
+   "https://news.nate.com/view/20261125n00074"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "은행잎 하트를 그린 환경미화원… 낙엽은 쓸어야 할까, 남겨야 할까",
+  "keywords": [
+   "낙엽",
+   "은행잎",
+   "환경미화원",
+   "하트",
+   "미끄럼",
+   "배수구",
+   "민원",
+   "재활용",
+   "남이섬",
+   "거름"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/057/0001979766",
+   "https://news.nate.com/view/20261124n13482",
+   "https://mbiz.heraldcorp.com/article/10915685",
+   "https://mbiz.heraldcorp.com/article/10927759",
+   "https://mbiz.heraldcorp.com/article/10932998"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "심리검사",
+  "title": "까마귀는 네 얼굴을 기억해… 가면 실험과 서울 까치 실험",
+  "keywords": [
+   "까마귀",
+   "까치",
+   "얼굴 기억",
+   "가면",
+   "둥지",
+   "도시 새",
+   "동물 인지",
+   "경계",
+   "무리"
+  ],
+  "urls": [
+   "https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces",
+   "https://www.washington.edu/news/2012/09/10/crows-react-to-threats-in-human-like-way/",
+   "https://pubmed.ncbi.nlm.nih.gov/21614521/"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "심리검사",
+  "title": "뾰족한 건 '키키', 동글동글한 건 '부바'… 말소리에도 모양이 있을까",
+  "keywords": [
+   "부바",
+   "키키",
+   "말소리",
+   "모양",
+   "소리 상징",
+   "언어",
+   "글자",
+   "25개 언어",
+   "의성어",
+   "의태어"
+  ],
+  "urls": [
+   "https://pubmed.ncbi.nlm.nih.gov/34775818/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8591387/",
+   "https://www.birmingham.ac.uk/news-archive/2021/which-shape-is-the-bouba-and-which-is-the-kiki"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "심리검사",
+  "title": "찐 고구마는 왜 생고구마보다 달까… 열이 깨우는 '녹말 가위'",
+  "keywords": [
+   "고구마",
+   "군고구마",
+   "단맛",
+   "녹말",
+   "엿당",
+   "효소",
+   "베타 아밀레이스",
+   "온도",
+   "품종",
+   "겨울 간식"
+  ],
+  "urls": [
+   "https://www.jircas.go.jp/sites/default/files/publication/jarq/52-01-02_007-016_NAKAMURA.pdf",
+   "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789030"
+  ]
+ }
+]

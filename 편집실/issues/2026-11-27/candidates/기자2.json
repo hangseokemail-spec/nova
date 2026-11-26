@@ -1,0 +1,71 @@
+[
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "네 가지 색이면 어떤 지도든 칠할 수 있을까? 174년 수수께끼 4색 정리",
+  "keywords": [
+   "4색 정리",
+   "지도 칠하기",
+   "이웃",
+   "색",
+   "규칙 찾기",
+   "점과 선"
+  ],
+  "urls": [
+   "https://www.popsci.com/science/four-color-problem-math-breakthrough/",
+   "https://www.quantamagazine.org/the-four-color-theorem-gets-a-rare-new-proof-20260910/",
+   "https://arxiv.org/abs/2603.24880",
+   "https://focs.computer.org/"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "수능 한파, 꺾은선그래프로 다시 보기",
+  "keywords": [
+   "꺾은선그래프",
+   "기온",
+   "물결선",
+   "수능 한파",
+   "소수의 뺄셈",
+   "기울기"
+  ],
+  "urls": [
+   "https://www.segye.com/newsView/20261119502600",
+   "https://www.weather.go.kr/w/obs-climate/land/past-obs/obs-by-day.do?stn=108&yy=2026&mm=11&obs=1"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "빈틈없이 바닥 채우기… 에셔의 타일 수학",
+  "keywords": [
+   "테셀레이션",
+   "타일",
+   "정다각형",
+   "360°",
+   "밀기",
+   "에셔"
+  ],
+  "urls": [
+   "https://www.quantamagazine.org/how-m-c-eschers-art-creates-bizarre-mathematical-worlds-20261118/"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "올해 금요일 크리스마스, 내년엔 토요일인 까닭",
+  "keywords": [
+   "달력",
+   "요일",
+   "365일",
+   "나머지",
+   "윤년",
+   "대체공휴일"
+  ],
+  "urls": [
+   "https://www.kbmaeil.com/article/20261115500287",
+   "https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027"
+  ]
+ }
+]
