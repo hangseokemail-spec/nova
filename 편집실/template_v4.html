@@ -631,6 +631,95 @@ article.art{position:relative}
 .verbar{font-family:'Noto Sans KR';font-size:11.5px;color:var(--gray);text-align:center;border-top:1px solid var(--line);padding:10px 16px 96px;line-height:1.7}
 .verbar b{font-weight:700;color:var(--ink)}
 .verbar .vnew{display:inline-block;margin-top:4px;color:var(--red);font-weight:700;border:1px solid var(--red);background:var(--paper2);padding:3px 10px;cursor:pointer;font-family:inherit;font-size:12px}
+/* 마스코트(2026-11-27 편집인 요청, 제3호부터): 다섯 친구 고르기 · 누르면 길 안내 메뉴 · 잠깐 숨기기 · 다 읽으면 날아가 도장 쾅 */
+.msc{position:fixed;right:14px;bottom:102px;z-index:31;width:76px;height:80px;--fx:0px;--fy:0px;transition:transform .62s cubic-bezier(.45,-.25,.3,1.3),opacity .35s;touch-action:manipulation}
+.msc.fly{transform:translate(var(--fx),var(--fy))}
+.msc.off{opacity:0;pointer-events:none;transform:translateY(150px)}
+.msc-btn{display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.msc-btn:focus-visible{outline:2px dashed var(--red);outline-offset:3px;border-radius:14px}
+.msc-fig{display:block;width:100%;height:100%;filter:drop-shadow(2px 3px 0 rgba(28,26,23,.2))}
+.msc-fig svg,.mp-fig svg{width:100%;height:100%;overflow:visible;display:block}
+.msc-fig svg{animation:mBob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.m-shut,.m-mo{display:none}
+.m-eyes{transform-box:fill-box;transform-origin:center;transition:transform .08s}
+.msc.blink .m-eyes{transform:scaleY(.12)}
+.msc.sleep .m-eyes{display:none}.msc.sleep .m-shut{display:inline}
+.msc.cheer .m-mc{display:none}.msc.cheer .m-mo{display:inline}
+@keyframes mBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2px) scale(1.02,.98)}}
+.msc.sleep .msc-fig svg{animation:mBreath 4s ease-in-out infinite}
+@keyframes mBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.95)}}
+.msc.hop .msc-fig svg{animation:mHop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mHop{0%{transform:translateY(0) scale(1.1,.9)}40%{transform:translateY(-16px) scale(.95,1.06)}75%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+.msc.cheer .msc-fig svg{animation:mCheer .5s ease-in-out 3}
+@keyframes mCheer{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-10px) rotate(-8deg)}70%{transform:translateY(-10px) rotate(8deg)}}
+.m-tail{transform-box:fill-box;transform-origin:0% 100%;animation:mWag 1.6s ease-in-out infinite}
+@keyframes mWag{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+.m-ear{transform-box:fill-box;transform-origin:50% 100%;animation:mEar 5s ease-in-out infinite}
+.m-ear.r{animation-delay:-2.5s}
+@keyframes mEar{0%,86%,100%{transform:rotate(0)}91%{transform:rotate(-9deg)}96%{transform:rotate(5deg)}}
+.m-arm{transform-box:fill-box;transform-origin:50% 0%;animation:mFlap 2.6s ease-in-out infinite}
+.m-arm.r{animation-delay:-1.3s}
+@keyframes mFlap{0%,78%,100%{transform:rotate(0)}86%{transform:rotate(16deg)}93%{transform:rotate(-6deg)}}
+.m-leg{transform-box:fill-box;transform-origin:50% 0%;animation:mLeg 1.8s ease-in-out infinite}
+.m-leg:nth-child(2){animation-delay:-.4s}.m-leg:nth-child(3){animation-delay:-.8s}.m-leg:nth-child(4){animation-delay:-1.2s}.m-leg:nth-child(5){animation-delay:-1.6s}
+@keyframes mLeg{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.msc.sleep .m-tail,.msc.sleep .m-ear,.msc.sleep .m-arm,.msc.sleep .m-leg{animation-play-state:paused}
+.msc-z{position:absolute;right:2px;top:-6px;display:none;font-family:'Noto Sans KR';font-weight:900;color:var(--navy);pointer-events:none}
+.msc.sleep .msc-z{display:block}
+.msc-z i{position:absolute;font-style:normal;opacity:0;animation:mZ 3s linear infinite}
+.msc-z i:nth-child(1){font-size:11px}.msc-z i:nth-child(2){font-size:14px;animation-delay:1s}.msc-z i:nth-child(3){font-size:17px;animation-delay:2s}
+@keyframes mZ{0%{opacity:0;transform:translate(0,10px)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-24px)}}
+.msc-bub{position:absolute;right:calc(100% + 10px);bottom:40px;width:max-content;max-width:min(250px,calc(100vw - 110px));background:var(--paper2);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:7px 11px;font-family:'Noto Sans KR';font-size:13px;font-weight:700;line-height:1.45;word-break:keep-all;color:var(--ink);opacity:0;transform:translateY(6px) scale(.96);transform-origin:100% 100%;transition:opacity .2s,transform .2s;pointer-events:none}
+.msc-bub.on{opacity:1;transform:none}
+.msc-bub::after{content:"";position:absolute;right:-8px;bottom:12px;width:11px;height:11px;background:var(--paper2);border-right:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+.msc-prop{position:absolute;left:-22px;bottom:2px;width:30px;height:39px;opacity:0;transform:translateY(-6px) rotate(-14deg);transform-origin:50% 100%;pointer-events:none}
+.msc-prop svg{width:100%;height:100%;display:block}
+.msc.fly .msc-prop{opacity:1;transition:opacity .2s .3s}
+.msc.stamping .msc-prop{animation:mSlam .8s cubic-bezier(.5,0,.4,1) both}
+@keyframes mSlam{0%{transform:translateY(-6px) rotate(-14deg)}45%{transform:translateY(-26px) rotate(-24deg)}56%{transform:translateY(10px) rotate(0) scale(1.06,.88)}76%{transform:translateY(10px) rotate(0)}100%{transform:translateY(-8px) rotate(-10deg)}}
+.msc.stamping .msc-fig svg{animation:mLean .8s ease both}
+@keyframes mLean{0%{transform:none}45%{transform:translateY(-7px) rotate(7deg)}56%{transform:translateY(2px) rotate(-7deg) scale(1.07,.9)}100%{transform:none}}
+.rstamp.mwait{visibility:hidden;animation:none}
+.msc-peek{position:fixed;right:0;bottom:102px;z-index:31;display:none;align-items:center;gap:3px;border:2px solid var(--ink);border-right:0;background:var(--paper2);box-shadow:-2px 2px 0 var(--ink);padding:3px 7px 3px 5px;cursor:pointer;font-family:'Noto Sans KR';font-size:11px;font-weight:900;color:var(--red);border-radius:16px 0 0 16px}
+.msc-peek.on{display:flex}
+.msc-peek svg{width:28px;height:24px;display:block}
+.msc-menu{position:fixed;right:12px;bottom:192px;z-index:33;width:min(336px,calc(100vw - 24px));max-height:calc(100vh - 210px);overflow-y:auto;background:var(--paper);border:3px double var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px;font-family:'Noto Sans KR';display:none;word-break:keep-all;color:var(--ink)}
+.msc-menu.on{display:block;animation:mPop .22s ease-out}
+@keyframes mPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.mm-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;line-height:1.45;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.mm-head small{color:var(--gray);font-size:11.5px}
+.mm-face svg{width:36px;height:32px;display:block}
+.mm-x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;padding:0 4px;color:var(--ink);font-family:inherit}
+.mm-next{display:block;width:100%;text-align:left;border:1.5px solid var(--red);background:var(--paper2);color:var(--ink);font:inherit;font-size:13px;padding:8px 10px;margin-bottom:8px;cursor:pointer;line-height:1.45}
+.mm-next b{color:var(--red)}
+.mm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mm-go{border:1.5px solid var(--ink);background:var(--paper2);font:inherit;padding:7px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--ink);min-height:44px;justify-content:center}
+.mm-go b{font-size:13.5px}
+.mm-go i{font-style:normal;font-size:11px;color:var(--gray)}
+.mm-go.done i{color:var(--red);font-weight:700}
+.mm-go.here{background:var(--ink);color:var(--paper)}.mm-go.here i{color:var(--paper)}
+.mm-row,.mm-hide{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.mm-row button,.mm-hide button{border:1.5px solid var(--ink);background:var(--paper);font:inherit;font-size:13px;font-weight:700;padding:9px 6px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+.mm-hide{margin-top:0}
+.mm-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mp{border:1.5px solid var(--ink);background:var(--paper2);font:inherit;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;color:var(--ink)}
+.mp:last-child:nth-child(odd){grid-column:1 / -1}
+.mp.on{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.mp-fig{width:64px;height:66px;display:block}
+.mp:hover .mp-fig svg,.mp.on .mp-fig svg{animation:mBob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.mp b{font-size:14px}.mp small{font-size:11px;color:var(--gray);line-height:1.35}
+.mp .on-tag{font-size:10.5px;color:var(--red);font-weight:900}
+.mm-note{font-size:12px;color:var(--gray);margin:8px 0 0;line-height:1.5}
+@media (max-width:720px){
+  .msc{width:62px;height:66px;right:10px;bottom:80px}
+  .msc-peek{bottom:80px}
+  .msc-menu{bottom:154px;max-height:calc(100vh - 170px)}
+  .msc-bub{bottom:34px;font-size:12.5px}
+}
+@media(max-width:899px){body.cover-mode .msc{top:96px;bottom:auto;width:56px;height:60px} body.cover-mode .msc-peek{top:110px;bottom:auto} body.cover-mode .msc-menu{top:166px;bottom:auto;max-height:calc(100vh - 180px)} body.cover-mode .msc-bub{bottom:auto;top:6px}}
+.msc.bub-r .msc-bub{right:auto;left:calc(100% + 10px);transform-origin:0 100%}
+.msc.bub-r .msc-bub::after{right:auto;left:-8px;transform:rotate(-135deg)}
+@media (prefers-reduced-motion: reduce){.msc,.msc *,.mp *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -936,12 +1025,15 @@ function stampNow(id){
     em.classList.add("done");
     const st = document.createElement("div"); st.className = "rstamp on press"; st.innerHTML = `<b>잘했어요</b><small>다 읽음</small><i>${mdText(t)}</i>`;
     em.querySelector(".em").prepend(st);
-    const r = st.getBoundingClientRect(); FX.burst(r.left + r.width/2, r.top + r.height/2, "mini");
+    const boom = () => { const r = st.getBoundingClientRect(); FX.burst(r.left + r.width/2, r.top + r.height/2, "mini"); };
+    let flew = false; try { flew = MSC.stamp(st, boom); } catch(e) {}   // 마스코트가 날아가 쾅(숨었거나 움직임 줄이기면 바로)
+    if (!flew) boom();
   }
   toast("끝까지 읽었어요! 읽음 도장 쾅");
   markDay(); save();
   markTabs();
   achCheck("stamp");
+  try { MSC.after(id); } catch(e) {}
 }
 function sectionIds(s){ return (s.items || []).filter(READABLE); }
 function markTabs(){
@@ -1143,6 +1235,7 @@ function go(id, push){
   Object.keys(SIMS).forEach(k => { try { SIMS[k][1](); } catch(e) { console.warn("시뮬레이터 오류:", k, e); } });
   try { paintAchCount(); } catch(e) {}
   readSetup();
+  try { MSC.onGo(s); } catch(e) {}
   if (s.id === "cover") { const sv = document.querySelector(".c-art svg"); if (sv) sv.setAttribute("preserveAspectRatio", (DATA.cover && DATA.cover.fit) || "xMidYMid meet"); }
   if (push) { try { history.replaceState(null, "", "#" + s.id); } catch(e) { location.hash = s.id; } window.scrollTo(0, 0); }
 }
@@ -2114,6 +2207,220 @@ if (DATA.__issues && window.fetch) setTimeout(async () => {
     if (m && window.NOVA_HTML_BUILD && m[1] > window.NOVA_HTML_BUILD) verPaint(m[1]);
   } catch(e) {}
 }, 2500);
+
+/* ---------- 마스코트(2026-11-27 편집인 요청, 제3호부터) ----------
+   오른쪽 아래(질문 단추 위)에 사는 작은 친구. 다섯 친구 가운데 고르고(S.msc.ch), 누르면 '어디로 갈까요?' 메뉴가 탭과 이어져요.
+   '잠깐 숨기기'(10분·30분·1시간·오늘은 그만, S.msc.hideUntil) 동안에는 오른쪽 끝 '부르기' 단추만 남아요.
+   기사를 끝까지 읽으면 기사 끝으로 날아가 '읽음' 도장을 쾅 찍어요(stampNow → MSC.stamp). 기록은 이 기기에만.
+   움직임 아이디어는 깃허브의 oneko.js(MIT, 가만히 두면 졸다 잠듦)와 page-mascot(눈이 손가락을 따라봄)에서 얻었고,
+   그림은 편집부가 새로 그린 SVG예요(다른 작품의 캐릭터·그림 파일은 쓰지 않아요). */
+const MSC = (() => {
+  const ink = "#1C1A17", SW = `stroke="${ink}" stroke-width="2.3" stroke-linejoin="round"`;
+  const eyes = (a, b, y, rx, ry, pr) => `<g class="m-eyes">${[a, b].map(x => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${ink}" stroke-width="2.2"/>`).join("")}`
+    + `<g class="m-pu">${[a, b].map(x => `<circle cx="${x + 1}" cy="${y + 1.6}" r="${pr}" fill="${ink}"/><circle cx="${x + 2.5}" cy="${y - .4}" r="${(pr * .34).toFixed(2)}" fill="#fff"/>`).join("")}</g></g>`
+    + `<path class="m-shut" d="M${a - 6} ${y + 1} q6 5 12 0 M${b - 6} ${y + 1} q6 5 12 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
+  const cheeks = (a, b, y, c) => `<ellipse cx="${a}" cy="${y}" rx="5" ry="3" fill="${c || "#F37E6B"}" opacity=".55"/><ellipse cx="${b}" cy="${y}" rx="5" ry="3" fill="${c || "#F37E6B"}" opacity=".55"/>`;
+  const mo = (x, y) => `<ellipse class="m-mo" cx="${x}" cy="${y}" rx="4.4" ry="5.2" fill="#8C2F2A" stroke="${ink}" stroke-width="1.8"/>`;
+  const feet = (c, y) => `<ellipse cx="41" cy="${y}" rx="6.4" ry="3.4" fill="${c}" ${SW}/><ellipse cx="59" cy="${y}" rx="6.4" ry="3.4" fill="${c}" ${SW}/>`;
+  const fox = "#F2A65E", bun = "#FFF7EE", pen = "#2E4A6B", oct = "#F6A5B8", din = "#8FD3B6";
+  const CH = [
+    {id: "nova", name: "노바", ga: "가", ye: "예요", desc: "서아가 그린 Nova의 첫 마스코트. 궁금한 게 많은 주황 친구",
+     svg: `<path class="m-tail" d="M64 92 Q91 93 88 64 Q81 77 67 80 Z" fill="${fox}" ${SW}/><path d="M88 64 Q87 72 82 75 Q85 69 88 64 Z" fill="#fff"/>
+       ${feet(fox, 98)}<ellipse cx="50" cy="88" rx="18" ry="10.5" fill="${fox}" ${SW}/><ellipse cx="50" cy="90" rx="9" ry="6" fill="#FFE9D2"/>
+       <path class="m-ear" d="M25 44 L20 12 L44 32 Z" fill="${fox}" ${SW}/><path class="m-ear r" d="M75 44 L80 12 L56 32 Z" fill="${fox}" ${SW}/>
+       <path d="M27 38 L24 20 L37 31 Z M73 38 L76 20 L63 31 Z" fill="#FFD7AE"/>
+       <ellipse cx="50" cy="56" rx="30" ry="26" fill="${fox}" ${SW}/>${eyes(39, 61, 52, 7, 8.5, 4.2)}${cheeks(30, 70, 64)}
+       <path class="m-mc" d="M45 65 q5 4 10 0" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/><path class="m-mc" d="M52 66.5 l1.6 4 l1.6 -3.6" fill="#fff" stroke="${ink}" stroke-width="1.4" stroke-linejoin="round"/>${mo(50, 68)}`},
+    {id: "tori", name: "토리", ga: "가", ye: "예요", desc: "작은 소리도 놓치지 않는 귀 밝은 토끼",
+     svg: `<circle cx="68" cy="91" r="5.5" fill="#fff" ${SW}/>${feet(bun, 98)}<ellipse cx="50" cy="89" rx="17" ry="10" fill="${bun}" ${SW}/>
+       <g class="m-ear"><ellipse cx="38" cy="22" rx="7.5" ry="19" transform="rotate(-10 38 22)" fill="${bun}" ${SW}/><ellipse cx="38" cy="24" rx="3.6" ry="13" transform="rotate(-10 38 24)" fill="#F8C3CC"/></g>
+       <g class="m-ear r"><ellipse cx="62" cy="22" rx="7.5" ry="19" transform="rotate(10 62 22)" fill="${bun}" ${SW}/><ellipse cx="62" cy="24" rx="3.6" ry="13" transform="rotate(10 62 24)" fill="#F8C3CC"/></g>
+       <ellipse cx="50" cy="60" rx="28" ry="25" fill="${bun}" ${SW}/>${eyes(40, 60, 56, 6.5, 7.5, 4.6)}${cheeks(29, 71, 66, "#F7A1B0")}
+       <path d="M47.5 64.5 h5 l-2.5 3 Z" fill="#F07C93" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/>
+       <path class="m-mc" d="M50 67.6 q-2.5 3.6 -5.2 1.6 M50 67.6 q2.5 3.6 5.2 1.6" fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round"/>${mo(50, 71)}`},
+    {id: "peng", name: "펭", ga: "이", ye: "이에요", desc: "추운 날에도 끄떡없는 꼬마 펭귄",
+     svg: `<ellipse cx="40" cy="98" rx="7" ry="3.4" fill="#F2A03D" ${SW}/><ellipse cx="60" cy="98" rx="7" ry="3.4" fill="#F2A03D" ${SW}/>
+       <path class="m-arm" d="M24 58 Q11 75 19 88 Q29 79 29 63 Z" fill="${pen}" ${SW}/><path class="m-arm r" d="M76 58 Q89 75 81 88 Q71 79 71 63 Z" fill="${pen}" ${SW}/>
+       <ellipse cx="50" cy="62" rx="29" ry="35" fill="${pen}" ${SW}/><ellipse cx="50" cy="75" rx="19" ry="20" fill="#FFFDF7"/>
+       <circle cx="41" cy="54" r="12" fill="#FFFDF7"/><circle cx="59" cy="54" r="12" fill="#FFFDF7"/><rect x="37" y="56" width="26" height="16" fill="#FFFDF7"/>
+       <path d="M47 28 q2 -9 7 -7 q-4 2 -3 7" fill="${pen}" ${SW}/>${eyes(42, 58, 52, 5.5, 6.5, 3.7)}${cheeks(32, 68, 62, "#F7A1B0")}
+       <path class="m-mc" d="M44.5 59.5 L50 56 L55.5 59.5 L50 63.5 Z" fill="#F2A03D" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round"/>
+       <path class="m-mo" d="M44 58 L50 54.5 L56 58 Z M45 61 L50 67 L55 61 Z" fill="#F2A03D" stroke="${ink}" stroke-width="1.7" stroke-linejoin="round"/>`},
+    {id: "kkomul", name: "꼬물", ga: "이", ye: "이에요", desc: "다리가 많아 책장을 휙휙 넘기는 문어",
+     svg: `<g>${[[28, 70, 16, 84, 24, 97], [39, 73, 33, 88, 37, 99], [50, 74, 50, 88, 50, 100], [61, 73, 67, 88, 63, 99], [72, 70, 84, 84, 76, 97]]
+         .map(([a, b, c, d, e, f]) => `<g class="m-leg"><path d="M${a} ${b} Q${c} ${d} ${e} ${f}" fill="none" stroke="${ink}" stroke-width="11.5" stroke-linecap="round"/><path d="M${a} ${b} Q${c} ${d} ${e} ${f}" fill="none" stroke="${oct}" stroke-width="7" stroke-linecap="round"/></g>`).join("")}</g>
+       <path d="M18 66 Q15 19 50 17 Q85 19 82 66 Q66 77 50 75 Q34 77 18 66 Z" fill="${oct}" ${SW}/>
+       <circle cx="30" cy="35" r="3.6" fill="#FBD0DA"/><circle cx="69" cy="30" r="2.7" fill="#FBD0DA"/><circle cx="63" cy="41" r="2" fill="#FBD0DA"/>
+       ${eyes(40, 60, 49, 7, 8, 4.4)}${cheeks(29, 71, 60, "#E4687F")}
+       <path class="m-mc" d="M45 61 q5 4 10 0" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>${mo(50, 63)}`},
+    {id: "mong", name: "몽", ga: "이", ye: "이에요", desc: "책 냄새를 좋아하는 꼬마 공룡",
+     svg: `<path class="m-tail" d="M64 86 Q87 89 95 71 Q85 80 66 78 Z" fill="${din}" ${SW}/>${feet(din, 98)}
+       <ellipse cx="50" cy="88" rx="19" ry="11" fill="${din}" ${SW}/><ellipse cx="50" cy="90" rx="10" ry="7" fill="#E8F7EE"/>
+       <path d="M29 36 l4 -13 l8 9 Z M43 28 l7 -13 l7 13 Z M59 32 l8 -9 l4 13 Z" fill="#F2C14E" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+       <ellipse cx="50" cy="55" rx="28" ry="26" fill="${din}" ${SW}/>${eyes(40, 60, 51, 6.5, 7.5, 4.2)}${cheeks(29, 71, 63)}
+       <circle cx="46" cy="61" r="1.1" fill="${ink}"/><circle cx="54" cy="61" r="1.1" fill="${ink}"/>
+       <path class="m-mc" d="M42 66 q8 6 16 0" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/><path class="m-mc" d="M46 67.8 l1.4 3 l1.4 -2.4" fill="#fff" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round"/>${mo(50, 69)}`},
+  ];
+  const PROP = `<svg viewBox="0 0 40 52"><rect x="14" y="3" width="12" height="23" rx="6" fill="#B07A4A" ${SW}/><circle cx="20" cy="7" r="5.5" fill="#8A5A33" ${SW}/>
+    <rect x="4" y="25" width="32" height="14" rx="3" fill="#C8372D" ${SW}/><rect x="6" y="39" width="28" height="7" fill="#8E1F18" ${SW}/></svg>`;
+  if (!S.msc || typeof S.msc !== "object") S.msc = {};
+  const M = S.msc;
+  const ch = () => CH.find(c => c.id === M.ch) || CH[0];
+  const fig = (c, vb) => `<svg viewBox="${vb || "0 0 100 104"}" aria-hidden="true">${c.svg}</svg>`;
+  const reduce = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const hidden = () => (+M.hideUntil || 0) > Date.now();
+  const root = document.createElement("div"); root.className = "msc"; root.id = "mascot";
+  root.innerHTML = `<div class="msc-bub" id="mscBub" role="status" aria-live="polite"></div>
+    <button type="button" class="msc-btn" id="mscBtn" aria-haspopup="dialog" aria-label="마스코트: 어디로 갈지 골라요"><span class="msc-fig" id="mscFig"></span><span class="msc-z" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span></button>
+    <span class="msc-prop" aria-hidden="true">${PROP}</span>`;
+  const peek = document.createElement("button"); peek.type = "button"; peek.className = "msc-peek"; peek.id = "mscPeek"; peek.setAttribute("aria-label", "숨어 있는 마스코트 부르기");
+  const menu = document.createElement("div"); menu.className = "msc-menu"; menu.id = "mscMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "마스코트 메뉴");
+  document.body.append(root, peek, menu);
+  const bub = root.querySelector("#mscBub");
+  let cur = "cover";
+  function paint(){
+    root.dataset.ch = ch().id;
+    root.querySelector("#mscFig").innerHTML = fig(ch());
+    peek.innerHTML = fig(ch(), "12 14 76 62") + "부르기";
+    root.querySelector("#mscBtn").setAttribute("aria-label", `마스코트 ${ch().name}: 어디로 갈지 골라요`);
+  }
+  function say(t, ms){
+    bub.textContent = t; bub.classList.add("on");
+    clearTimeout(say.t); say.t = setTimeout(() => bub.classList.remove("on"), ms || 3200);
+  }
+  function hop(){ root.classList.remove("hop"); void root.offsetWidth; root.classList.add("hop"); clearTimeout(hop.t); hop.t = setTimeout(() => root.classList.remove("hop"), 650); }
+  function applyHide(){
+    const h = hidden();
+    root.classList.toggle("off", h); peek.classList.toggle("on", h);
+    if (h) closeMenu();
+    clearTimeout(applyHide.t);
+    if (h) applyHide.t = setTimeout(() => { applyHide(); if (!hidden()) { hop(); say("다시 왔어요. 이어서 읽어 볼까요?"); } }, Math.min(M.hideUntil - Date.now() + 300, 2147483000));
+  }
+  // 눈 깜빡임, 손가락·마우스 따라보기, 가만히 두면 잠들기(1분)
+  (function blink(){ setTimeout(() => { if (!root.classList.contains("sleep")) { root.classList.add("blink"); setTimeout(() => root.classList.remove("blink"), 160); } blink(); }, 2600 + Math.random() * 3600); })();
+  let px = 0, py = 0, raf = 0, idle = 0;
+  function look(){
+    raf = 0; const pu = root.querySelector(".m-pu"); if (!pu || hidden()) return;
+    const r = root.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height * .45);
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 2.4;
+    pu.setAttribute("transform", `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k).toFixed(2)})`);
+  }
+  function wake(){
+    if (root.classList.contains("sleep")) { root.classList.remove("sleep"); hop(); }
+    clearTimeout(idle); idle = setTimeout(() => { if (!menu.classList.contains("on") && !root.classList.contains("fly")) root.classList.add("sleep"); }, 60000);
+  }
+  addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); wake(); }, {passive: true});
+  ["pointerdown", "keydown", "scroll", "touchstart"].forEach(t => addEventListener(t, wake, {passive: true}));
+  // 메뉴
+  const short = t => { t = String(t || ""); return t.length > 26 ? t.slice(0, 25) + "…" : t; };
+  function nextUnread(){
+    const order = SECS.filter(s => s.id !== "cover"), i0 = Math.max(0, order.findIndex(s => s.id === cur));
+    for (let k = 0; k < order.length; k++){ const s = order[(i0 + k) % order.length], id = sectionIds(s).find(x => !isRead(x)); if (id) return {s, id}; }
+    return null;
+  }
+  const head = (t, sub) => `<div class="mm-head"><span class="mm-face">${fig(ch(), "12 14 76 62")}</span><div>${t}${sub ? `<br><small>${sub}</small>` : ""}</div><button type="button" class="mm-x" data-mx="1" aria-label="닫기">×</button></div>`;
+  function mainHtml(){
+    const nx = nextUnread();
+    const btn = s => { const ids = sectionIds(s), r = ids.filter(isRead).length;
+      return `<button type="button" class="mm-go ${s.id === cur ? "here" : ""} ${ids.length && r === ids.length ? "done" : ""}" data-mgo="${esc(s.id)}"><b>${esc(s.name)}</b>${ids.length ? `<i>${r === ids.length ? "다 읽음" : r + "/" + ids.length}</i>` : ""}</button>`; };
+    return head(`<b>${esc(ch().name)}</b> · 어디로 갈까요?`, nx ? "칸을 누르면 그 탭으로 데려다줄게요" : "이번 호 기사를 모두 읽었어요. 정말 멋져요!")
+      + (nx ? `<button type="button" class="mm-next" data-mnext="1">안 읽은 기사로 가기 → <b>${esc(nx.s.name)}</b> ${esc(short((A[nx.id] || {}).title))}</button>` : "")
+      + `<div class="mm-grid">${SECS.map(btn).join("")}</div>`
+      + `<div class="mm-row"><button type="button" data-mpast="1">지난 호 보기</button><button type="button" data-mach="1">업적</button></div>`
+      + `<div class="mm-row"><button type="button" data-mpick="1">친구 바꾸기</button><button type="button" data-mhide="1">잠깐 숨기기</button></div>`;
+  }
+  function pickHtml(){
+    return head("<b>함께 읽을 친구를 골라요</b>", "고른 친구는 이 기기에서만 기억해요")
+      + `<div class="mm-pick">${CH.map(c => `<button type="button" class="mp ${c.id === ch().id ? "on" : ""}" data-mch="${c.id}" aria-pressed="${c.id === ch().id}"><span class="mp-fig">${fig(c)}</span><b>${esc(c.name)}</b><small>${esc(c.desc)}</small>${c.id === ch().id ? `<span class="on-tag">지금 함께해요</span>` : ""}</button>`).join("")}</div>`
+      + `<div class="mm-row"><button type="button" data-mback="1">← 메뉴로</button><button type="button" data-mx="1">다 골랐어요</button></div>`;
+  }
+  function hideHtml(){
+    return head("<b>얼마 동안 숨어 있을까요?</b>", "시간이 지나면 저절로 다시 나와요")
+      + `<div class="mm-hide"><button type="button" data-mh="10">10분</button><button type="button" data-mh="30">30분</button><button type="button" data-mh="60">1시간</button><button type="button" data-mh="day">오늘은 그만</button></div>`
+      + `<p class="mm-note">숨어 있는 동안에도 오른쪽 끝의 작은 '부르기' 단추를 누르면 바로 돌아와요.</p>`
+      + `<div class="mm-row"><button type="button" data-mback="1">← 메뉴로</button><span></span></div>`;
+  }
+  function openMenu(h){
+    menu.innerHTML = h || mainHtml(); menu.classList.add("on"); root.classList.remove("sleep"); bub.classList.remove("on");
+    const f = menu.querySelector(".mm-next, .mm-go, .mp"); if (f && f.focus) try { f.focus({preventScroll: true}); } catch(e) {}
+  }
+  function closeMenu(){ menu.classList.remove("on"); }
+  function hideFor(v){
+    let until, txt;
+    if (v === "day") { const d = new Date(); d.setHours(24, 0, 0, 0); until = d.getTime(); txt = "내일 다시 만나요!"; }
+    else { until = Date.now() + (+v) * 60000; txt = (+v >= 60 ? "1시간" : v + "분") + " 뒤에 다시 올게요!"; }
+    M.hideUntil = until; save(); closeMenu();
+    say(txt, 1100); setTimeout(applyHide, reduce() ? 0 : 900);
+    try { log("mascot", {act: "hide", v}); } catch(e) {}
+  }
+  root.querySelector("#mscBtn").onclick = e => { e.stopPropagation(); if (menu.classList.contains("on")) closeMenu(); else { hop(); openMenu(); } };
+  peek.onclick = () => { M.hideUntil = 0; save(); applyHide(); hop(); say("짠, 돌아왔어요!"); };
+  menu.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = b.dataset;
+    if (d.mx) closeMenu();
+    else if (d.mgo) { closeMenu(); go(d.mgo, true); }
+    else if (d.mnext) { const nx = nextUnread(); closeMenu(); if (nx) { go(nx.s.id, true); sbScrollTo(nx.id); } }
+    else if (d.mpast) { closeMenu(); openPast(); }
+    else if (d.mach) { closeMenu(); openAch(); }
+    else if (d.mpick) menu.innerHTML = pickHtml();
+    else if (d.mhide) menu.innerHTML = hideHtml();
+    else if (d.mback) menu.innerHTML = mainHtml();
+    else if (d.mh) hideFor(d.mh);
+    else if (d.mch) { M.ch = d.mch; save(); paint(); hop(); menu.innerHTML = pickHtml(); say(`이제 ${ch().name}${ch().ga} 함께 읽을게요!`); try { log("mascot", {act: "pick", ch: M.ch}); } catch(e) {} }
+  });
+  document.addEventListener("pointerdown", e => { if (menu.classList.contains("on") && !menu.contains(e.target) && !root.contains(e.target)) closeMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && menu.classList.contains("on")) { closeMenu(); root.querySelector("#mscBtn").focus(); } });
+  // 탭을 옮길 때 한마디(한 번 열 때 탭마다 한 번만)
+  const seen = new Set();
+  function onGo(s){
+    cur = s.id; closeMenu();
+    if (hidden() || root.classList.contains("fly")) return;
+    if (!M.intro) { M.intro = 1; save(); setTimeout(() => { hop(); say(`안녕하세요, ${ch().name}${ch().ye}! 저를 누르면 가고 싶은 곳으로 데려다주고, 다른 친구로 바꿀 수도 있어요.`, 6000); }, 900); seen.add(s.id); return; }
+    if (seen.has(s.id)) return; seen.add(s.id);
+    const ids = sectionIds(s), r = ids.filter(isRead).length;
+    let t = "";
+    if (ids.length) t = r === ids.length ? `${s.name} 탭은 벌써 다 읽었어요!` : r ? `${s.name} 탭 ${ids.length}편 가운데 ${r}편 읽었어요. 조금만 더!` : `${s.name} 탭이에요. 끝까지 읽으면 제가 도장을 찍어 줄게요.`;
+    else if (s.kind === "quiz") t = "틀려도 괜찮아요. 천천히 생각해 봐요.";
+    else if (s.kind === "sudoku") t = "가로줄, 세로줄, 굵은 칸마다 같은 숫자는 한 번만!";
+    else if (s.kind === "stampbook") t = "모은 도장을 구경해 볼까요?";
+    if (t) { hop(); say(t); }
+  }
+  // 다 읽으면 날아가서 도장 쾅. 숨어 있거나 '움직임 줄이기' 설정이면 false(도장은 바로 찍혀요)
+  function stamp(el, done){
+    if (!el || hidden() || reduce() || root.classList.contains("fly")) return false;
+    const t = el.getBoundingClientRect(), r = root.getBoundingClientRect();
+    if (!t.width || t.bottom < 0 || t.top > innerHeight) return false;
+    closeMenu(); root.classList.remove("sleep"); el.classList.add("mwait");
+    // 도장(.msc-prop) 바닥 가운데가 마스코트 왼쪽 아래(-7px, 높이-2px)에 있고, 쾅 할 때 10px 내려가요
+    const tx = t.left + t.width / 2, ty = t.top + t.height / 2;
+    const x = Math.max(30, Math.min(innerWidth - r.width - 6, tx + 7)), y = Math.max(8, Math.min(innerHeight - r.height - 6, ty - r.height - 8));
+    root.style.setProperty("--fx", Math.round(x - r.left) + "px"); root.style.setProperty("--fy", Math.round(y - r.top) + "px");
+    root.classList.toggle("bub-r", x + r.width / 2 < innerWidth * .55);   // 왼쪽으로 날아가면 말풍선은 오른쪽에
+    root.classList.add("fly");
+    let shown = false; const reveal = () => { if (shown) return; shown = true; el.classList.remove("mwait"); try { done(); } catch(e) {} };
+    setTimeout(() => root.classList.add("stamping"), 650);
+    setTimeout(() => { reveal(); say("쾅! 참 잘했어요", 2000); }, 1100);
+    setTimeout(() => { root.classList.remove("stamping"); root.classList.add("cheer"); }, 1500);
+    setTimeout(() => { root.classList.remove("fly", "cheer"); setTimeout(() => root.classList.remove("bub-r"), 700); }, 2500);
+    setTimeout(reveal, 3200);
+    return true;
+  }
+  // 도장을 찍은 뒤: 그 탭을 다 읽었는지, 이번 호를 다 읽었는지 알려 줘요
+  function after(id){
+    if (hidden()) return;
+    const s = SECS.find(x => sectionIds(x).includes(id)); if (!s) return;
+    const all = SECS.every(x => sectionIds(x).every(isRead)), secDone = sectionIds(s).every(isRead);
+    if (!all && !secDone) return;
+    setTimeout(() => {
+      root.classList.add("cheer"); setTimeout(() => root.classList.remove("cheer"), 1600);
+      if (all) say("이번 호 기사를 모두 읽었어요! 도장판에서 모은 도장을 볼까요?", 4500);
+      else { const nx = nextUnread(); say(`${s.name} 탭을 다 읽었어요!` + (nx ? ` 다음은 ${nx.s.name} 탭 어때요?` : ""), 4000); }
+    }, reduce() ? 300 : 2700);
+  }
+  paint(); applyHide(); wake();
+  return {onGo, stamp, after, say, el: root};
+})();
 
 markTabs();
 const start = decodeURIComponent((location.hash || "").replace("#", "")), [startS, startA] = start.split("/");
