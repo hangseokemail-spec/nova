@@ -1,0 +1,89 @@
+{
+ "푸른 사자 와니니": {
+  "aladin": {
+   "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=62323112",
+   "star": 9.7,
+   "reviews": 75,
+   "oneLine": 24,
+   "myReview": 51,
+   "salesPoint": 56008
+  },
+  "yes24": {
+   "url": "https://www.yes24.com/product/goods/18841857",
+   "star": 9.7,
+   "reviews": 474,
+   "salesIndex": 56976,
+   "reviewsLabel": "리뷰+한줄평"
+  },
+  "checked": "2026-11-26",
+  "checkedText": "2026년 11월 26일 조사"
+ },
+ "우리 반 채무 관계": {
+  "aladin": {
+   "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=267303176",
+   "star": 9.7,
+   "reviews": 51,
+   "oneLine": 3,
+   "myReview": 48,
+   "salesPoint": 5227
+  },
+  "yes24": {
+   "url": "https://www.yes24.com/product/goods/98475665",
+   "star": 9.7,
+   "reviews": 79,
+   "salesIndex": 8475,
+   "reviewsLabel": "리뷰+한줄평"
+  },
+  "checked": "2026-11-26",
+  "checkedText": "2026년 11월 26일 조사"
+ },
+ "프린들 주세요": {
+  "aladin": {
+   "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=381567866",
+   "star": 10.0,
+   "reviews": 8,
+   "oneLine": 1,
+   "myReview": 7,
+   "salesPoint": 6169
+  },
+  "yes24": {
+   "url": "https://www.yes24.com/product/goods/169743381",
+   "star": 9.7,
+   "reviews": 188,
+   "salesIndex": 21288,
+   "reviewsLabel": "리뷰+한줄평"
+  },
+  "checked": "2026-11-26",
+  "note": "알라딘은 2025년 12월 개정판(지금 파는 판) 기준. 2001년 구판(ItemId 308267)은 구판절판이라 참고로만 적었어요. 예스24 상품 169743381은 개정판 쪽인데 지난 판 리뷰가 이어져 쌓여 있어요.",
+  "oldEdition": {
+   "aladinItemId": "308267",
+   "year": 2001,
+   "star": 9.7,
+   "oneLine": 27,
+   "myReview": 43,
+   "salesPoint": 31219,
+   "note": "구판절판(지금은 팔지 않음)"
+  },
+  "checkedText": "2026년 11월 26일 조사"
+ },
+ "_예비_화요일의 두꺼비": {
+  "aladin": {
+   "url": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=39811151",
+   "star": 9.7,
+   "reviews": 19,
+   "oneLine": 11,
+   "myReview": 8,
+   "salesPoint": 21103
+  },
+  "yes24": {
+   "url": "https://www.yes24.com/product/goods/12767325",
+   "star": 9.7,
+   "reviews": 198,
+   "salesIndex": 18072,
+   "reviewsLabel": "리뷰+한줄평"
+  },
+  "checked": "2026-11-26",
+  "checkedText": "2026년 11월 26일 조사",
+  "note": "예비. 『푸른 사자 와니니』를 빼기로 하면 이 책으로 바꿔요(notes/기자3.md에 소개글 초안). 표지 covers/sm_39811151.jpg"
+ }
+}
