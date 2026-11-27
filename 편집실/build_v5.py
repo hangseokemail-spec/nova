@@ -19,7 +19,7 @@ B = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, B)
 ROOT = os.path.dirname(B)                      # 저장소 맨 위
 DATE = "2026-11-27"
 ISSUE = {"no": 3, "label": "제3호", "date": DATE, "dateText": "2026년 11월 27일 금요일", "dateShort": "2026. 11. 27",
-         "publishAt": "2026-11-27T22:00:00+09:00"}
+         "publishAt": "2026-11-28T06:00:00+09:00"}   # 2026-11-27 20:57 편집인 결정: 그림을 더 넣느라 공개를 11/28 아침 6시로 미룸
 PFX = "n3_"                                    # 이번 호 그림 파일 이름 앞머리(지난 호와 겹치지 않게)
 ID = os.path.join(B, "issues", DATE)
 FINAL, DRAFTS = os.path.join(ID, "final"), os.path.join(ID, "drafts")

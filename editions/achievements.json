@@ -8,7 +8,7 @@
    "desc": "퀴즈 정답 20개 맞히기(쉬움·보통·어려움, 뉴스·수학 모두 더해요)",
    "type": "quizCorrect",
    "goal": 20,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -19,7 +19,7 @@
    "desc": "퀴즈 정답 50개",
    "type": "quizCorrect",
    "goal": 50,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -30,7 +30,7 @@
    "desc": "퀴즈 정답 100개",
    "type": "quizCorrect",
    "goal": 100,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": true,
    "hidden": false
   },
@@ -41,7 +41,7 @@
    "desc": "퀴즈 정답 200개",
    "type": "quizCorrect",
    "goal": 200,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": true,
    "hidden": false
   },
@@ -52,7 +52,7 @@
    "desc": "퀴즈 만점 3번(난이도·종류 상관없이 더해요)",
    "type": "quizPerfectTotal",
    "goal": 3,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "百"
@@ -64,7 +64,7 @@
    "desc": "퀴즈 만점 10번",
    "type": "quizPerfectTotal",
    "goal": 10,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": true,
    "hidden": false,
    "icon": "百"
@@ -76,7 +76,7 @@
    "desc": "쉬움·보통·어려움 세 난이도에서 모두 만점",
    "type": "quizPerfectLevels",
    "goal": 3,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "계단"
@@ -88,7 +88,7 @@
    "desc": "수학 퀴즈 '보통' 만점",
    "type": "mathPerfect:보통",
    "goal": 1,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "∑"
@@ -100,7 +100,7 @@
    "desc": "서로 다른 7일에 Nova 읽기",
    "type": "readDays",
    "goal": 7,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -111,7 +111,7 @@
    "desc": "서로 다른 30일에 Nova 읽기",
    "type": "readDays",
    "goal": 30,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": true,
    "hidden": false
   },
@@ -122,7 +122,7 @@
    "desc": "일주일의 일곱 요일에 한 번씩 Nova 읽기(날이 달라도 돼요)",
    "type": "readWeekdays",
    "goal": 7,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "요일"
@@ -134,7 +134,7 @@
    "desc": "제때 완독 3번(연속이 아니어도 돼요)",
    "type": "onTimeTotal",
    "goal": 3,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "7"
@@ -146,7 +146,7 @@
    "desc": "사회 탭 기사 5편 끝까지",
    "type": "tabCount:society",
    "goal": 5,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -157,7 +157,7 @@
    "desc": "사회 탭 기사 10편 끝까지",
    "type": "tabCount:society",
    "goal": 10,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -168,7 +168,7 @@
    "desc": "과학 탭 기사 10편 끝까지",
    "type": "tabCount:science",
    "goal": 10,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -179,7 +179,7 @@
    "desc": "수학 탭 기사 5편 끝까지",
    "type": "tabCount:math",
    "goal": 5,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -190,7 +190,7 @@
    "desc": "경제 탭 기사 5편 끝까지",
    "type": "tabCount:economy",
    "goal": 5,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false
   },
@@ -201,7 +201,7 @@
    "desc": "제2호 「둘이 만나면 생기는 일」의 기사를 모두 끝까지",
    "type": "issueComplete:2026-11-20",
    "goal": 1,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "2호"
@@ -213,7 +213,7 @@
    "desc": "제3호 기사 한 편 끝까지",
    "type": "stampsInIssue:2026-11-27",
    "goal": 1,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "3호"
@@ -225,7 +225,7 @@
    "desc": "제3호 스도쿠 두 판 모두 다 맞히기",
    "type": "sudokuCrownsInIssue:2026-11-27",
    "goal": 2,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "왕"
@@ -237,7 +237,7 @@
    "desc": "제3호 「다시 보면 보이는 것」의 기사를 모두 끝까지",
    "type": "issueComplete:2026-11-27",
    "goal": 1,
-   "since": "2026-11-27T22:00:00+09:00",
+   "since": "2026-11-28T06:00:00+09:00",
    "big": false,
    "hidden": false,
    "icon": "3호"
