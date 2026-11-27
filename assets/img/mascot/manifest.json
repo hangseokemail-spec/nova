@@ -1,5 +1,15 @@
 {
- "about": "마스코트 GPT 그림(6동작). 편집실/mascot_slice.py가 채워요. 비어 있으면 화면은 편집부 SVG 친구를 그려요.",
- "ver": "",
- "chars": {}
+ "about": "마스코트 그림 목록. 편집실/mascot_slice.py가 채워요(8동작 시트 또는 --single 한 장). 목록에 없는 친구는 편집부 SVG로 그려요.",
+ "ver": "202611271145",
+ "chars": {
+  "tang": {
+   "idle": "tang_idle.png"
+  },
+  "molli": {
+   "idle": "molli_idle.png"
+  },
+  "mongle": {
+   "idle": "mongle_idle.png"
+  }
+ }
 }

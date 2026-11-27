@@ -1,6 +1,8 @@
 # 마스코트 GPT 그림 자르기(2026-11-27)
 #   python3 편집실/mascot_slice.py <그림.png> <친구 id> [열=4] [줄=2]
 #   python3 편집실/mascot_slice.py --editor <그림.png>      (차례의 편집장 글 상자 그림: 바탕만 지워 editor.png로)
+#   python3 편집실/mascot_slice.py --single <그림.png> <id>  (동작 한 장짜리 친구 그림: 바탕을 지워 <id>_idle.png로. 움직임은 화면이 몸짓으로 만들어요)
+#     바탕 지우기는 rembg(isnet-general-use, pip install "rembg[cpu]")가 있으면 그걸 쓰고, 없으면 흰 바탕 지우기로 해요.
 #   친구 id: nova(노바) · tori(토리) · peng(펭) · kkomul(꼬물) · mong(몽) · bori(보리) · kong(콩이) · hamzzi(햄찌) · piyak(삐약) · somi(솜이)
 # 그림 한 장 = 4칸 × 2줄 = 8동작. 순서(왼→오, 위→아래): 서기, 걷기, 점프, 애교, 졸기, 도장, 앉기, 책 읽기
 #   (예전 6동작 시트는 열 3 줄 2를 주면 앞의 6동작만 잘라요)
@@ -14,7 +16,7 @@ from PIL import Image
 from scipy import ndimage
 
 POSES = ["idle", "walk", "jump", "aegyo", "sleep", "stamp", "sit", "read"]
-IDS = ["nova", "tori", "peng", "kkomul", "mong", "bori", "kong", "hamzzi", "piyak", "somi"]
+IDS = ["nova", "tori", "peng", "kkomul", "mong", "bori", "kong", "hamzzi", "piyak", "somi", "tang", "molli", "mongle"]
 B = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(B)
 OUT = os.path.join(ROOT, "assets", "img", "mascot")
 SIZE, PAD, FOOT = 256, 10, 248   # 캔버스, 옆 여백, 발끝 높이
@@ -56,8 +58,26 @@ def editor(src):
     keep = os.path.join(B, "mascot_src"); os.makedirs(keep, exist_ok=True); shutil.copy(src, keep)
     print("편집장 글 그림 →", os.path.join(OUT, "editor.png"), im.size)
 
+def single(src, cid):
+    if cid not in IDS: raise SystemExit(f"친구 id는 {', '.join(IDS)} 가운데 하나예요.")
+    try:
+        from rembg import remove, new_session
+        im = remove(Image.open(src), session=new_session("isnet-general-use"), post_process_mask=True)
+    except Exception as e:
+        print("rembg를 쓸 수 없어 흰 바탕 지우기로 해요:", e); im = cut_background(Image.open(src))
+    os.makedirs(OUT, exist_ok=True); name = f"{cid}_idle.png"
+    fit(im.convert("RGBA")).save(os.path.join(OUT, name), optimize=True)
+    mf = os.path.join(OUT, "manifest.json"); m = json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else {}
+    m.setdefault("chars", {})[cid] = {"idle": name}
+    m["ver"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y%m%d%H%M")
+    json.dump(m, open(mf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    keep = os.path.join(B, "mascot_src"); os.makedirs(keep, exist_ok=True)
+    if os.path.abspath(src) != os.path.abspath(os.path.join(keep, os.path.basename(src))): shutil.copy(src, keep)
+    print(f"{cid}: 한 장 그림 → {name}")
+
 def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--editor": return editor(sys.argv[2])
+    if len(sys.argv) > 3 and sys.argv[1] == "--single": return single(sys.argv[2], sys.argv[3])
     if len(sys.argv) < 3: raise SystemExit(__doc__ or "사용법: python3 편집실/mascot_slice.py <그림.png> <친구 id> [열] [줄]")
     src, cid = sys.argv[1], sys.argv[2]
     cols = int(sys.argv[3]) if len(sys.argv) > 3 else 4
