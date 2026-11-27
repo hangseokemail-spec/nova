@@ -1,7 +1,9 @@
 # 마스코트 GPT 그림 자르기(2026-11-27)
-#   python3 편집실/mascot_slice.py <그림.png> <친구 id> [열=3] [줄=2]
-#   친구 id: nova(노바) · tori(토리) · peng(펭) · kkomul(꼬물) · mong(몽)
-# 그림 한 장 = 3칸 × 2줄 = 6동작. 순서(왼→오, 위→아래): 서기, 걷기, 점프, 애교, 졸기, 도장
+#   python3 편집실/mascot_slice.py <그림.png> <친구 id> [열=4] [줄=2]
+#   python3 편집실/mascot_slice.py --editor <그림.png>      (차례의 편집장 글 상자 그림: 바탕만 지워 editor.png로)
+#   친구 id: nova(노바) · tori(토리) · peng(펭) · kkomul(꼬물) · mong(몽) · bori(보리) · kong(콩이) · hamzzi(햄찌) · piyak(삐약) · somi(솜이)
+# 그림 한 장 = 4칸 × 2줄 = 8동작. 순서(왼→오, 위→아래): 서기, 걷기, 점프, 애교, 졸기, 도장, 앉기, 책 읽기
+#   (예전 6동작 시트는 열 3 줄 2를 주면 앞의 6동작만 잘라요)
 #   - 바탕이 투명이 아니면, 가장자리에서 이어진 흰(밝은) 바탕만 지워요(캐릭터 안의 흰 곳은 남김).
 #   - 칸마다 캐릭터만 잘라 256×256 투명 그림에 발끝을 아래 가운데로 맞춰 놓아요(동작이 바뀌어도 서 있는 자리가 같게).
 #   - 결과: assets/img/mascot/<id>_<동작>.png 와 manifest.json(화면이 이 목록을 읽어 그 친구를 그림으로 그려요).
@@ -11,8 +13,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-POSES = ["idle", "walk", "jump", "aegyo", "sleep", "stamp"]
-IDS = ["nova", "tori", "peng", "kkomul", "mong"]
+POSES = ["idle", "walk", "jump", "aegyo", "sleep", "stamp", "sit", "read"]
+IDS = ["nova", "tori", "peng", "kkomul", "mong", "bori", "kong", "hamzzi", "piyak", "somi"]
 B = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(B)
 OUT = os.path.join(ROOT, "assets", "img", "mascot")
 SIZE, PAD, FOOT = 256, 10, 248   # 캔버스, 옆 여백, 발끝 높이
@@ -44,10 +46,21 @@ def fit(cell):
     cv.paste(box, ((SIZE - box.width) // 2, FOOT - box.height), box)
     return cv
 
+def editor(src):
+    im = cut_background(Image.open(src)); al = np.array(im)[..., 3]; ys, xs = np.where(al > 24)
+    im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); im.thumbnail((480, 480), Image.LANCZOS)
+    os.makedirs(OUT, exist_ok=True); im.save(os.path.join(OUT, "editor.png"), optimize=True)
+    mf = os.path.join(OUT, "manifest.json"); m = json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else {}
+    m["editor"] = "editor.png"; m["ver"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y%m%d%H%M")
+    json.dump(m, open(mf, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    keep = os.path.join(B, "mascot_src"); os.makedirs(keep, exist_ok=True); shutil.copy(src, keep)
+    print("편집장 글 그림 →", os.path.join(OUT, "editor.png"), im.size)
+
 def main():
+    if len(sys.argv) > 2 and sys.argv[1] == "--editor": return editor(sys.argv[2])
     if len(sys.argv) < 3: raise SystemExit(__doc__ or "사용법: python3 편집실/mascot_slice.py <그림.png> <친구 id> [열] [줄]")
     src, cid = sys.argv[1], sys.argv[2]
-    cols = int(sys.argv[3]) if len(sys.argv) > 3 else 3
+    cols = int(sys.argv[3]) if len(sys.argv) > 3 else 4
     rows = int(sys.argv[4]) if len(sys.argv) > 4 else 2
     if cid not in IDS: raise SystemExit(f"친구 id는 {', '.join(IDS)} 가운데 하나예요.")
     im = cut_background(Image.open(src))

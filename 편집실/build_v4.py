@@ -371,6 +371,10 @@ if os.path.exists(_mf):
     for _cid, _poses in (json.load(open(_mf, encoding="utf-8")).get("chars") or {}).items():
         MASC[_cid] = {_p: "data:image/png;base64," + base64.b64encode(open(os.path.join(_mdir, _f), "rb").read()).decode() for _p, _f in _poses.items() if os.path.exists(os.path.join(_mdir, _f))}
 if MASC: pre += "window.__NOVA_MASCOT__ = " + json.dumps(MASC) + ";\n"
+if os.path.exists(_mf):
+    _ed = json.load(open(_mf, encoding="utf-8")).get("editor")
+    if _ed and os.path.exists(os.path.join(_mdir, _ed)):
+        pre += "window.__NOVA_EDITOR__ = " + json.dumps("data:image/png;base64," + base64.b64encode(open(os.path.join(_mdir, _ed), "rb").read()).decode()) + ";\n"
 print("마스코트 그림:", {k: len(v) for k, v in MASC.items()} or "없음(편집부 SVG 친구)")
 html = re.sub(r'<!-- 석스 가판대[^\n]*\n<script src="https://hangseokemail-spec\.github\.io/home\.js"[^\n]*\n', '', tpl).replace('<script src="config.js" onerror="void 0"></script>\n', '').replace("/*__BOOT__*/", f'window.NOVA_HTML_BUILD = "{VER}";\n' + pre.replace("</", "<\\/") + "window.__INLINE__ = " + js + ";")
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
