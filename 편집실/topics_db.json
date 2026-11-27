@@ -1573,6 +1573,68 @@
    "date": "2026-11-27",
    "status": "실림",
    "kind": "article",
+   "section": "사람",
+   "id": "people_a",
+   "title": "내 것이 되는 순간 더 귀해 보인다… 머그컵 실험과 '보유 효과'",
+   "deck": "똑같은 머그컵인데, 받은 사람은 비싸게 팔려 하고 못 받은 사람은 싸게 사려 했어요. 1990년 대학생 44명이 참여한 실험으로 '내 것'을 쉽게 내놓지 못하는 마음을 들여다봐요.",
+   "keywords": [
+    "귀해",
+    "노벨 경제학상",
+    "머그컵",
+    "보유",
+    "보유 효과",
+    "보인다",
+    "손실 회피",
+    "순간",
+    "시장",
+    "실험",
+    "중간값",
+    "행동경제학"
+   ],
+   "urls": [
+    "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf",
+    "https://econpapers.repec.org/RePEc:ucp:jpolec:v:98:y:1990:i:6:p:1325-48",
+    "https://www.nobelprize.org/prizes/economic-sciences/2017/press-release/",
+    "https://www.kva.se/app/uploads/2017/10/popeken17.pdf",
+    "https://doi.org/10.1037/dec0000143"
+   ]
+  },
+  {
+   "issue": 3,
+   "date": "2026-11-27",
+   "status": "실림",
+   "kind": "article",
+   "section": "사람",
+   "id": "people_b",
+   "title": "창밖에 나무가 보이는 병실… 환자들은 18시간 일찍 집에 갔다",
+   "deck": "똑같은 병실인데 창밖 풍경만 달랐어요. 한쪽은 나무, 한쪽은 벽돌 벽이었지요. 10년 동안의 병원 기록 46명을 견준 연구로, 우리가 머무는 공간이 마음과 몸에 어떤 영향을 주는지 알아봐요.",
+   "keywords": [
+    "18시간",
+    "갔다",
+    "건축심리학",
+    "나무",
+    "병실",
+    "보이",
+    "쓸개",
+    "일찍",
+    "진통제",
+    "짝 비교",
+    "창밖",
+    "평균",
+    "학술지",
+    "환경심리학",
+    "환자들"
+   ],
+   "urls": [
+    "https://www.wrrc.arizona.edu/sites/default/files/ulrich-view%20through%20a%20window.pdf",
+    "https://doi.org/10.1126/science.6143402"
+   ]
+  },
+  {
+   "issue": 3,
+   "date": "2026-11-27",
+   "status": "실림",
+   "kind": "article",
    "section": "심리검사",
    "id": "bouba",
    "title": "뾰족한 건 '키키', 동글동글한 건 '부바'… 말소리에도 모양이 있을까",
@@ -1632,61 +1694,41 @@
    "date": "2026-11-27",
    "status": "실림",
    "kind": "book",
-   "section": "문학",
-   "id": "book",
-   "title": "푸른 사자 와니니",
+   "section": "추천 만화",
+   "id": "comicrec",
+   "title": "엘 데포 (슈퍼 파워 에디션)",
    "keywords": [
-    "푸른",
-    "사자",
-    "와니니",
-    "동물",
-    "동화"
+    "데포",
+    "슈퍼",
+    "파워",
+    "에디션",
+    "자기",
+    "만화"
    ],
    "urls": [
-    "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=62323112"
+    "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=258172501"
    ],
-   "book_title": "푸른 사자 와니니",
-   "by": "글 이현 · 그림 오윤화"
+   "book_title": "엘 데포 (슈퍼 파워 에디션)",
+   "by": "글·그림 시시 벨 · 옮김 고정아"
   },
   {
    "issue": 3,
    "date": "2026-11-27",
    "status": "실림",
    "kind": "book",
-   "section": "문학",
-   "id": "book",
-   "title": "우리 반 채무 관계",
+   "section": "추천 만화",
+   "id": "comicrec",
+   "title": "뉴 키드",
    "keywords": [
-    "채무",
-    "관계",
-    "교실",
-    "동화"
+    "키드",
+    "학교생활",
+    "만화"
    ],
    "urls": [
-    "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=267303176"
+    "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=224569041"
    ],
-   "book_title": "우리 반 채무 관계",
-   "by": "글 김선정 · 그림 우지현"
-  },
-  {
-   "issue": 3,
-   "date": "2026-11-27",
-   "status": "실림",
-   "kind": "book",
-   "section": "문학",
-   "id": "book",
-   "title": "프린들 주세요",
-   "keywords": [
-    "프린들",
-    "주세요",
-    "낱말",
-    "동화"
-   ],
-   "urls": [
-    "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=381567866"
-   ],
-   "book_title": "프린들 주세요",
-   "by": "글 앤드루 클레먼츠 · 그림 이영림 · 옮김 햇살과나무꾼"
+   "book_title": "뉴 키드",
+   "by": "글·그림 제리 크래프트 · 옮김 조고은"
   },
   {
    "issue": null,

@@ -56,9 +56,9 @@ def from_issue(d, status="실림"):
             secname[i] = s.get("name", "")
     out = []
     for aid, a in (d.get("articles") or {}).items():
-        if aid == "books":
+        if aid in ("books", "comicrec"):   # 2026-11-27: 만화 탭 아래 추천 만화도 같은 모양(kind=book, 분류 '추천 만화')으로 기록
             for b in a.get("books", []):
-                out.append(entry(issue=no, date=date, status=status, kind="book", section="문학", id="book",
+                out.append(entry(issue=no, date=date, status=status, kind="book", section="문학" if aid == "books" else "추천 만화", id="book" if aid == "books" else "comicrec",
                                  title=b.get("title", ""), keywords=words(b.get("title", "")) + words(b.get("field", "")),
                                  urls=[u for u in [b.get("url")] if u], book_title=b.get("title", ""), by=b.get("by", "")))
             continue

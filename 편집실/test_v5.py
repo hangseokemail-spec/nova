@@ -85,10 +85,13 @@ async def tabs_tour(br, vp, name, date, data):
         n_art = await pg.eval_on_selector_all(".artimg img", "es => es.filter(i => i.naturalWidth > 0).length")
         n_dt = await pg.eval_on_selector_all(".dt img", "es => es.filter(i => i.naturalWidth > 0).length")
         ok(f"[{name}] 예술 2편 작품 그림·가까이 보기", n_art == 2 and n_dt == len(data["articles"]["art"]["details"]) + len(data["articles"]["art2"]["details"]), f"작품 {n_art}, 조각 {n_dt}")
-        await pg.click('.tab[data-s="lit"]'); await pg.wait_for_timeout(300)
+        await pg.click('.tab[data-s="comic"]'); await pg.wait_for_timeout(300)   # 2026-11-27: 문학(책) 대신 만화 탭 아래 추천 만화 2편
         for _ in range(3): await pg.evaluate("document.querySelectorAll('.book img').forEach(i => i.scrollIntoView())"); await pg.wait_for_timeout(300)
-        nb = await pg.eval_on_selector_all(".book img", "es => es.filter(i => i.complete && i.naturalWidth > 0).length")
-        ok(f"[{name}] 책 표지 3장", nb == 3, str(nb))
+        nb = await pg.eval_on_selector_all("#a-comicrec .book img", "es => es.filter(i => i.complete && i.naturalWidth > 0).length")
+        ok(f"[{name}] 추천 만화 표지 2장", nb == 2, str(nb))
+        await pg.click('.tab[data-s="people"]'); await pg.wait_for_timeout(300)
+        n_pp = await pg.eval_on_selector_all("article.art", "es => es.length"); n_pf = await pg.eval_on_selector_all("article.art figure.infig svg", "es => es.length")
+        ok(f"[{name}] 사람 탭 기사 2편·도판 2장, 문학 탭 없음", n_pp == 2 and n_pf == 2 and not await pg.query_selector('.tab[data-s="lit"]'), f"기사 {n_pp}, 도판 {n_pf}")
         arts = await pg.eval_on_selector_all("article.art", "es => es.length")
         await pg.click('.tab[data-s="science"]'); await pg.wait_for_timeout(300)
         n_sci = await pg.eval_on_selector_all("article.art", "es => es.length")
@@ -352,10 +355,10 @@ async def test_final(br, vp, name):
     an = await pg.query_selector("#a-economy .anote"); nf = await pg.eval_on_selector_all("#a-economy figure.infig, #a-economy2 figure.infig", "es => es.length")
     wf = sum(1 for i in ("economy", "economy2") for f in D3["articles"][i].get("figs") or [] if f.get("svg") or f.get("img"))
     ok(f"[{name}] 경제: 꾸민 대화 알림·도판", bool(an) and nf == wf, f"도판 {nf}/{wf}")
-    # 책
-    await pg.click('.tab[data-s="lit"]'); await pg.wait_for_selector(".bmethod")
-    t = await pg.inner_text("#a-books")
-    ok(f"[{name}] 책: 어떻게 골랐나요·판매 지표 설명·책 3권", "어떻게 골랐나요?" in t and "판매 지표" in t and len(D3["articles"]["books"]["books"]) == 3)
+    # 추천 만화(만화 탭 아래 2편: 줄거리·추천 이유·읽기 전에·알라딘 지표)
+    await pg.click('.tab[data-s="comic"]'); await pg.wait_for_selector("#a-comicrec .bmethod")
+    t = await pg.inner_text("#a-comicrec")
+    ok(f"[{name}] 추천 만화: 2편·추천 이유·읽기 전에·어떻게 골랐나요·알라딘 지표", len(D3["articles"]["comicrec"]["books"]) == 2 and t.count("추천 이유") == 2 and t.count("읽기 전에") == 2 and "어떻게 골랐나요?" in t and t.count("알라딘 ★") == 2, t[:60].replace("\n", " "))
     # 만화: 그림이 아직 없으면 '그림 준비 중'과 대사
     await pg.click('.tab[data-s="comic"]'); await pg.wait_for_selector("#a-comic")
     t = await pg.inner_text("#a-comic"); has_img = bool(await pg.query_selector("#a-comic .pnl img"))
@@ -535,16 +538,16 @@ async def test_rating(br, vp, name):
     await star(pg, G, 2); await pg.wait_for_function("document.querySelector('.rate[data-rid2=\"hera\"] .rs').textContent.includes('★2') && document.querySelector('.rate[data-rid2=\"hera\"] .rs').textContent.includes('보냈어요')")
     srv = server_ratings(); badge = await pg.inner_text("#a-hera > .title .seoa-b")
     ok(f"[{name}] 다시 누르면 새 값(★2)으로 바뀜", srv[CUR]["hera"]["stars"] == 2 and "★2" in badge)
-    # 책(책마다)·만화·사회
-    await pg.click('.tab[data-s="lit"]'); await pg.wait_for_selector(".book .rate")
+    # 추천 만화(한 편마다)·만화·사회
+    await pg.click('.tab[data-s="comic"]'); await pg.wait_for_selector(".book .rate")
     bid = await pg.eval_on_selector(".book .rate", "e => e.dataset.rid2")
     await star(pg, f'.rate[data-rid2="{bid}"]', 5); await pg.wait_for_function(f"document.querySelector('.rate[data-rid2=\"{bid}\"] .rs').textContent.includes('보냈어요')")
     nb = await pg.eval_on_selector_all(".book .rate", "es => es.length")
     await pg.click('.tab[data-s="comic"]'); await pg.wait_for_selector('.rate[data-rid2="comic"]')
     await star(pg, '.rate[data-rid2="comic"]', 4); await pg.wait_for_function("document.querySelector('.rate[data-rid2=\"comic\"] .rs').textContent.includes('보냈어요')")
     srv = server_ratings()[CUR]
-    ok(f"[{name}] 책마다·만화 별점 전송", nb == 3 and srv.get(bid, {}).get("stars") == 5 and srv.get("comic", {}).get("stars") == 4, f"책 칸 {nb}, {bid}")
-    secs = {"society": ["society_a", "society_b"], "math": ["mapcolor", "tempgraph"], "economy": ["economy", "economy2"], "art": ["art", "art2"], "mind": ["bouba"]}
+    ok(f"[{name}] 추천 만화마다·만화 별점 전송", nb == 2 and srv.get(bid, {}).get("stars") == 5 and srv.get("comic", {}).get("stars") == 4, f"추천 만화 칸 {nb}, {bid}")
+    secs = {"society": ["society_a", "society_b"], "math": ["mapcolor", "tempgraph"], "economy": ["economy", "economy2"], "art": ["art", "art2"], "people": ["people_a", "people_b"], "mind": ["bouba"]}
     miss = []
     for sid, ids in secs.items():
         if not any(x["id"] == sid for x in D3["sections"]): continue
@@ -619,7 +622,7 @@ async def test_ach(br, vp, name):
     ng = await pg.eval_on_selector_all("#achv .badge", "es => es.length"); lock_in_hall = await pg.eval_on_selector_all("#achv .badge.lock", "es => es.length")
     n = n_todo + ng
     await pg.click('[data-achview="todo"]'); await pg.wait_for_selector("#achv .badge.lock")
-    ok(f"[{name}] 업적 화면: {n}개 = 도전 중 {n_todo} + 명예의 전당 {ng}, 숨은 업적 ???, 진행 막대, 요약", n == 59 and ng >= 3 and got_in_todo == 0 and lock_in_hall == 0 and hid >= 4 and bars > 20 and "모은 도장" in sm and "꾸준히" in sm, f"숨은 {hid}, 막대 {bars}, 넘침 {ov}px")
+    ok(f"[{name}] 업적 화면: {n}개 = 도전 중 {n_todo} + 명예의 전당 {ng}, 숨은 업적 ???, 진행 막대, 요약", n == 60 and ng >= 3 and got_in_todo == 0 and lock_in_hall == 0 and hid >= 4 and bars > 20 and "모은 도장" in sm and "꾸준히" in sm, f"숨은 {hid}, 막대 {bars}, 넘침 {ov}px")
     ok(f"[{name}] 데이터 업적은 since(11/27 22:00) 전에는 안 보임", not data_vis)
     ok(f"[{name}] 업적 화면 가로 넘침 없음", ov <= 1, f"{ov}px")
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_ach_screen.png"))
@@ -698,7 +701,7 @@ async def test_ach_data(br, vp, name):
     vis = await pg.eval_on_selector_all("#achv .badge[data-aid]", "es => es.map(e => e.dataset.aid)")
     newtag = await pg.eval_on_selector_all("#achv .badge .newach", "es => es.length")
     total = len(vis) + len(await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('nova-1')).ach || {})"))
-    ok(f"[{name}] since가 지나면 데이터 업적 {len(AD)}개가 보이고 '새 업적' 띠지", all(a["id"] in vis for a in AD) and newtag >= len(AD) and total == 59 + len(AD), f"보이는 것 {len(vis)}, 띠지 {newtag}, 전체 {total}")
+    ok(f"[{name}] since가 지나면 데이터 업적 {len(AD)}개가 보이고 '새 업적' 띠지", all(a["id"] in vis for a in AD) and newtag >= len(AD) and total == 60 + len(AD), f"보이는 것 {len(vis)}, 띠지 {newtag}, 전체 {total}")
     await pg.evaluate("document.querySelector('[data-aid=\"quiz_correct_20\"]').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(100)
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_ach_new.png"))
     prog = await pg.inner_text('[data-aid="quiz_correct_20"] .bnum')
@@ -1067,7 +1070,12 @@ async def test_mascot_trait(br, vp, name):
     await pick("tang")
     await pg.evaluate("void window.__NOVA_MSC__.wander('aegyo', {home: true})"); await pg.clock.run_for(300); await pg.wait_for_timeout(80)
     c = await pg.get_attribute("#mascot", "class")
-    ok(f"[{name}] 마스코트 성격: 탕탕은 팔 번쩍·빙그르르·춤·실룩", any(k in c.split() for k in ["a-pump", "a-spin", "a-dance", "a-wiggle"]), c)
+    ok(f"[{name}] 마스코트 성격: 탕탕은 팔 번쩍·빙그르르·춤·실룩·마법", any(k in c.split() for k in ["a-pump", "a-spin", "a-dance", "a-wiggle", "a-magic"]), c)
+    # 2026-11-27 동작 그림 12장: 지금 동작에 맞는 그림이 보여요(춤=춤, 빙그르르·팔 번쩍=빙그르르 발차기, 마법=마법 빔)
+    want = {"a-dance": "dance", "a-spin": "spin", "a-pump": "spin", "a-magic": "magic"}
+    ks = await pg.eval_on_selector_all("#mascot .msc-fig img.on", "es => es.map(e => e.dataset.k)")
+    exp = next((v for k, v in want.items() if k in c.split()), None)
+    ok(f"[{name}] 마스코트 그림: 동작에 맞는 그림({exp or '그 밖의 애교=손 흔들기 그림'})", (exp in ks) if exp else bool(ks), f"{c} → {ks}")
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_mascot_tang.png"))
     ok(f"[{name}] 마스코트 성격: 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
     await ctx.close()

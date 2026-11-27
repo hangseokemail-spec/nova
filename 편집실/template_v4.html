@@ -158,6 +158,9 @@ figcaption b{color:var(--ink);margin-right:6px}
 .book .bm{font-family:'Noto Sans KR';font-size:12px;color:var(--gray);margin-bottom:8px}
 .book p{font-size:16px;line-height:1.75;margin:0 0 8px;word-break:keep-all}
 .book .why{border-left:3px solid var(--red);padding-left:10px;font-size:15px}
+.book .bcaution{font-size:13.5px;line-height:1.6;background:var(--paper2);border:1px dashed var(--ink);padding:7px 10px;margin:8px 0}
+.recs{border-top:3px double var(--ink);margin-top:26px;padding-top:6px}
+.book .why b{color:var(--red);margin-right:4px}
 /* 영상 */
 .vwrap{position:relative;padding-top:56.25%;border:1.5px solid var(--ink);background:#000;margin:10px 0}
 .vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -713,6 +716,9 @@ article.art{position:relative}
 .msc.a-pump .msc-fig{animation:mPump .55s cubic-bezier(.3,1.5,.5,1) infinite}
 .msc.a-pump .m-arm.l{transform:rotate(80deg)}.msc.a-pump .m-arm.r{transform:rotate(-80deg)}
 @keyframes mPump{0%,100%{transform:translateY(0) scale(1.08,.92)}45%{transform:translateY(-22px) scale(.9,1.14)}}
+.msc.a-magic .msc-fig{animation:mMagic .9s ease-in-out infinite}
+@keyframes mMagic{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-4deg) scale(1.04)}}
+.msc.a-peekin .msc-fig{animation:none;transform:scaleX(-1)}
 /* 앉기 · 같이 책 읽기 · 기지개 */
 .m-flop{transform-box:fill-box;transform-origin:55% 5%;animation:mFlop 3.4s ease-in-out infinite}.m-flop.r{animation-delay:-1.7s}
 @keyframes mFlop{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
@@ -745,10 +751,11 @@ article.art{position:relative}
 @keyframes mZ{0%{opacity:0;transform:translate(0,10px)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-24px)}}
 /* GPT 그림(6동작)으로 그릴 때 */
 .msc.img .msc-fig{animation-duration:3.2s}
-.msc.img[data-pose="idle"] img.p-idle,.msc.img[data-pose="jump"] img.p-jump,.msc.img[data-pose="aegyo"] img.p-aegyo,.msc.img[data-pose="sleep"] img.p-sleep,.msc.img[data-pose="stamp"] img.p-stamp,.msc.img[data-pose="sit"] img.p-sit,.msc.img[data-pose="read"] img.p-read{display:block}
+.msc.img .msc-fig img.on{display:block}
 .msc.img8 .msc-book{display:none!important}
-.msc.img[data-pose="walk"] img.p-walk{display:block;animation:mFr .6s steps(1) infinite}
-.msc.img[data-pose="walk"] img.p-idle{display:block;animation:mFr .6s steps(1) infinite;animation-delay:-.3s}
+.msc.img[data-pose="walk"] .msc-fig img.on{animation:mFr .6s steps(1) infinite}
+.msc.img[data-pose="walk"] .msc-fig img.on2{display:block;animation:mFr .6s steps(1) infinite;animation-delay:-.3s}
+.msc.img .msc-fig img{transform-origin:50% 100%}
 @keyframes mFr{0%{visibility:visible}50%{visibility:hidden}}
 /* 말풍선(머리 위) */
 .msc-bub{position:absolute;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:min(240px,calc(100vw - 24px));transform:translateX(calc(-50% + var(--bx,0px))) translateY(6px) scale(.96);background:#FFFDF8;border:2px solid #4A3B36;border-radius:14px;box-shadow:2px 3px 0 rgba(74,59,54,.25);padding:7px 12px;font-family:'Noto Sans KR';font-size:13px;font-weight:700;line-height:1.45;word-break:keep-all;color:#3A2E2A;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:3}
@@ -1314,7 +1321,7 @@ function go(id, push){
   else if (s.kind === "sudoku") h = secHead(s) + sudokuHtml();
   else if (s.kind === "video") h = secHead(s) + videoHtml();
   else if (s.kind === "chiikawa") h = secHead(s) + chiikawaHtml();
-  else h = secHead(s) + s.items.map(it => it === "psytest" ? psyHtml() : it === "comic" ? comicHtml() : it === "books" ? booksHtml() : articleHtml(it)).join("");
+  else h = secHead(s) + s.items.map(it => it === "psytest" ? psyHtml() : it === "comic" ? comicHtml() : it === "books" ? booksHtml() : it === "comicrec" ? booksHtml("comicrec") : articleHtml(it)).join("");
   if (s.id !== "cover") h += nextHtml(s.id);
   $("#page").innerHTML = h;
   bindArticleBits($("#page"));
@@ -1361,18 +1368,18 @@ function contentsHtml(s){
 }
 
 /* ---------- 책 ---------- */
-function booksHtml(){
-  const B = A.books;
-  return `<article class="art" id="a-books" ${readAttrs("books")}><div class="kicker">${esc(B.kicker||"이번 주 책")}</div>${stampHtml("books")}<h3 class="title">${esc(B.title)}</h3><p class="deck">${esc(B.deck||"")}</p>
+function booksHtml(bid){
+  bid = bid || "books"; const B = A[bid], isC = bid !== "books";
+  return `<article class="art${isC ? " recs" : ""}" id="a-${bid}" ${readAttrs(bid)}><div class="kicker">${esc(B.kicker||"이번 주 책")}</div>${stampHtml(bid)}<h3 class="title">${esc(B.title)}</h3><p class="deck">${esc(B.deck||"")}</p>
     <div class="byline"><span>글 Nova 편집부</span><span>${esc(DATA.issue.dateShort)}</span></div>
     ${(B.intro||[]).map(x=>`<p class="bintro">${esc(x.x)}</p>`).join("")}
     ${B.books.map(b=>`<div class="book"><div>${b.img?`<img src="${b.img}" alt="${esc(b.title)} 표지" loading="lazy">`:""}</div><div>
-      <h4>${esc(b.title)}${seoaBadge(bookId(b))}</h4><div class="bm">${esc(b.field)} · ${esc(b.by)} · ${esc(b.pub)}</div><p>${esc(b.about)}</p><p class="why">${esc(b.why)}</p>
-      ${b.metrics?`<div class="bscore"><a href="${esc(b.metrics.aladin.url)}" target="_blank" rel="noopener">알라딘 <b>★ ${b.metrics.aladin.star.toFixed(1)}</b> <span class="nw">리뷰 ${b.metrics.aladin.reviews.toLocaleString()}개</span> · <span class="nw">세일즈포인트 ${b.metrics.aladin.salesPoint.toLocaleString()}</span></a><a href="${esc(b.metrics.yes24.url)}" target="_blank" rel="noopener">예스24 <b>★ ${b.metrics.yes24.star.toFixed(1)}</b> <span class="nw">${esc(b.metrics.yes24.reviewsLabel || "리뷰")} ${b.metrics.yes24.reviews.toLocaleString()}개</span> · <span class="nw">판매지수 ${b.metrics.yes24.salesIndex.toLocaleString()}</span></a></div>`:""}
+      <h4>${esc(b.title)}${seoaBadge(bookId(b))}</h4><div class="bm">${esc(b.field)} · ${esc(b.by)} · ${esc(b.pub)}</div>${b.caution && !String(b.about||"").startsWith(String(b.caution).slice(0, 12)) ? `<p class="bcaution">${esc(b.caution)}</p>` : ""}<p>${esc(b.about)}</p><p class="why">${isC ? "<b>추천 이유</b> " : ""}${esc(b.why)}</p>
+      ${b.metrics?`<div class="bscore">${b.metrics.aladin?`<a href="${esc(b.metrics.aladin.url)}" target="_blank" rel="noopener">알라딘 <b>★ ${b.metrics.aladin.star.toFixed(1)}</b> <span class="nw">리뷰 ${b.metrics.aladin.reviews.toLocaleString()}개</span> · <span class="nw">세일즈포인트 ${b.metrics.aladin.salesPoint.toLocaleString()}</span></a>`:""}${b.metrics.yes24?`<a href="${esc(b.metrics.yes24.url)}" target="_blank" rel="noopener">예스24 <b>★ ${b.metrics.yes24.star.toFixed(1)}</b> <span class="nw">${esc(b.metrics.yes24.reviewsLabel || "리뷰")} ${b.metrics.yes24.reviews.toLocaleString()}개</span> · <span class="nw">판매지수 ${b.metrics.yes24.salesIndex.toLocaleString()}</span></a>`:""}</div>`:""}
       ${b.metricsNote?`<div class="bmnote">${esc(b.metricsNote)}</div>`:""}
-      <a class="sbtn" href="${esc(b.url)}" target="_blank" rel="noopener">책 정보 보기 ↗</a>${rateHtml(bookId(b), "이 책 별점")}</div></div>`).join("")}
+      <a class="sbtn" href="${esc(b.url)}" target="_blank" rel="noopener">${isC ? "만화책 정보 보기" : "책 정보 보기"} ↗</a>${rateHtml(bookId(b), isC ? "이 만화 별점" : "이 책 별점")}</div></div>`).join("")}
     ${(B.method&&B.method.length)?`<div class="box bmethod"><div class="bt">어떻게 골랐나요?</div><div class="bb">${B.method.map((x,i)=>`<p>${esc(i===0?String(x.x||x).replace(/^어떻게 골랐나요\?\s*/,""):(x.x||x))}</p>`).join("")}</div></div>`:""}
-    <div class="note">표지 이미지: 알라딘 상품 정보 · 평점과 리뷰 수는 ${esc((B.books[0].metrics||{}).checkedText || ((B.books[0].metrics||{}).checked||"") + " 기준")}(10점 만점), 이후 달라질 수 있어요.</div>${endHtml("books")}${reactHtml("books")}</article>`;
+    <div class="note">표지 이미지: 알라딘 상품 정보 · 평점과 리뷰 수는 ${esc((B.books[0].metrics||{}).checkedText || ((B.books[0].metrics||{}).checked||"") + " 기준")}(10점 만점), 이후 달라질 수 있어요.</div>${endHtml(bid)}${reactHtml(bid)}</article>`;
 }
 
 /* ---------- 만화 ---------- */
@@ -1869,7 +1876,7 @@ function achStats(){
   st.perfectTotal = S.quizLog.filter(q => q.total > 0 && q.score === q.total).length;
   return st;
 }
-const TABS8 = [["science", "과학"], ["society", "사회"], ["math", "수학"], ["economy", "경제"], ["art", "예술"], ["mind", "심리"], ["lit", "문학"], ["comic", "만화"]];
+const TABS8 = [["science", "과학"], ["society", "사회"], ["math", "수학"], ["economy", "경제"], ["art", "예술"], ["mind", "심리"], ["lit", "문학"], ["comic", "만화"], ["people", "사람"]];   // 2026-11-27 '사람' 탭(문학 대신, 제3호부터). 문학은 지난 호를 위해 남겨요
 const ACH_CATS = [["many", "많이 읽기", "도장을 모아요"], ["deep", "깊이 읽기", "길고 어려운 글도 끝까지"], ["wide", "다양하게 읽기", "여러 분야를 골고루"], ["steady", "꾸준히 읽기", "매주 빠짐없이"], ["brain", "두뇌 놀이", "스도쿠·퀴즈·시뮬레이터"], ["join", "생각하기·참여", "별점, 질문, 검사"], ["secret", "숨은 업적", "어떻게 얻는지는 비밀"]];
 const A_ = (cat, id, name, desc, g, goal, val, o) => Object.assign({cat, id, name, desc, g, goal, val}, o || {});
 const ACH = [
@@ -1893,7 +1900,7 @@ const ACH = [
   A_("deep", "th20", "질문을 품은 사람", "'생각해 보기'가 있는 기사 20편을 끝까지", "?", 20, s => s.think),
   ...TABS8.map(([sid, nm]) => A_("wide", "tab_" + sid, nm + " 첫걸음", nm + " 탭 기사 처음 끝까지 읽기", nm.slice(0, 1), 1, s => s.tab[sid] || 0)),
   A_("wide", "alltab1", "한 호 한 바퀴", "한 호에서 모든 탭의 기사를 하나 이상 읽기", "◎", 1, s => s.allTabs),
-  A_("wide", "explorer", "모든 분야 탐험가", "여덟 탭(과학·사회·수학·경제·예술·심리·문학·만화)에서 5편씩", "★", 8, s => TABS8.filter(([sid]) => (s.tab[sid] || 0) >= 5).length, {big: 1}),
+  A_("wide", "explorer", "모든 분야 탐험가", "여러 탭(과학·사회·수학·경제·예술·심리·사람·만화·문학) 가운데 여덟 탭에서 5편씩", "★", 8, s => TABS8.filter(([sid]) => (s.tab[sid] || 0) >= 5).length, {big: 1}),
   A_("wide", "past1", "지난 호 여행자", "새 호가 나온 뒤에 지난 호를 열어 한 편 끝까지", "←", 1, s => s.past),
   A_("wide", "iss3", "세 호를 거닐다", "세 호 이상에서 도장 받기", "3", 3, s => s.issuesRead.size),
   A_("steady", "ot1", "제때 완독", "공개 뒤 7일 안에 그 호를 모두 읽기", "7", 1, s => s.onTime),
@@ -2447,8 +2454,9 @@ const MSC = (() => {
     root.dataset.ch = c.id; root.dataset.trait = c.trait || ""; root.classList.toggle("img", !!im); root.classList.toggle("img8", !!(im && im.read));
     window.__NOVA_MSC_CUR_IMG = im ? im.idle : "";
     const ed = document.getElementById("edArt"); if (ed && !window.__NOVA_EDITOR_IMG__) ed.innerHTML = im ? `<img src="${esc(im.idle)}" alt="">` : sbMascot(0);
-    root.querySelector("#mscFig").innerHTML = im ? POSES.map(p => `<img class="p-${p}" src="${esc(im[p] || im.idle)}" alt="" draggable="false">`).join("") : c.art("all");
-    peek.innerHTML = (im ? `<img src="${esc(im.idle)}" alt="">` : c.art("open", "12 2 76 70")) + "부르기";
+    root.querySelector("#mscFig").innerHTML = im ? Array.from(new Set(POSES.filter(p => im[p]).concat(Object.keys(im)))).map(p => `<img class="p-${esc(p)}" data-k="${esc(p)}" src="${esc(im[p])}" alt="" draggable="false">`).join("") : c.art("all");
+    peek.innerHTML = (im ? `<img src="${esc(im.peek || im.idle)}" alt=""${im.peek ? ' style="transform:scaleX(-1)"' : ""}>` : c.art("open", "12 2 76 70")) + "부르기";
+    imgPose();
     btn.setAttribute("aria-label", `마스코트 ${c.name}: 어디로 갈지 골라요`);
   }
   function pose(){
@@ -2458,11 +2466,37 @@ const MSC = (() => {
     if (k.contains("sleep")) return "sleep";
     if (k.contains("read")) return "read";
     if (k.contains("sit")) return "sit";
-    if (k.contains("happy") || Array.from(k).some(x => x.indexOf("a-") === 0)) return "aegyo";
+    if (k.contains("happy") || Array.from(k).some(x => x.indexOf("a-") === 0 && x !== "a-stretch")) return "aegyo";
     if (k.contains("walk")) return "walk";
     return "idle";
   }
-  new MutationObserver(() => { const p = pose(); if (root.dataset.pose !== p) root.dataset.pose = p; }).observe(root, {attributes: true, attributeFilter: ["class"]});
+  /* 그림 친구: 지금 동작(pose)과 애교에 맞는 그림을 골라요. 없는 동작은 비슷한 그림으로, 그것도 없으면 서기 그림으로 */
+  function imgKey(){
+    const im = IMGS && IMGS[ch().id]; if (!im) return "";
+    const k = root.classList, has = x => !!im[x], pk = (...xs) => xs.find(has) || "idle", p = root.dataset.pose;
+    if (k.contains("a-peekin")) return pk("peek");
+    if (p === "stamp") return pk("stamp", "magic", "jump");
+    if (p === "jump") return k.contains("soar") ? pk("fly", "jump") : pk("jump", "fly");
+    if (p === "sleep") return pk("sleep", "sit");
+    if (p === "read") return pk("read", "sit");
+    if (p === "sit") return pk("sit");
+    if (p === "walk") return (tr() && tr().speed > 70) || k.contains("hurry") ? pk("run", "walk") : pk("walk", "run");
+    if (p === "aegyo") {
+      if (k.contains("a-wave") || k.contains("a-nod")) return pk("wave", "aegyo");
+      if (k.contains("a-dance")) return pk("dance", "aegyo");
+      if (k.contains("a-spin") || k.contains("a-pump")) return pk("spin", "dance", "aegyo");
+      if (k.contains("a-magic")) return pk("magic", "aegyo");
+      if (k.contains("a-shy") || k.contains("a-fidget") || k.contains("a-startle")) return pk("peek", "aegyo", "wave");
+      return pk("aegyo", "wave", "dance");
+    }
+    return "idle";
+  }
+  function imgPose(){
+    const key = imgKey(); if (!key) return;
+    const walk = root.dataset.pose === "walk" && key !== "idle";
+    root.querySelectorAll("#mscFig img").forEach(i => { i.classList.toggle("on", i.dataset.k === key); i.classList.toggle("on2", walk && i.dataset.k === "idle"); });
+  }
+  new MutationObserver(() => { const p = pose(); if (root.dataset.pose !== p) root.dataset.pose = p; imgPose(); }).observe(root, {attributes: true, attributeFilter: ["class"]});
   if (!IMGS && !window.__INLINE__ && window.fetch) fetch("assets/img/mascot/manifest.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(m => {
     if (m && m.editor) edImg("assets/img/mascot/" + m.editor + (m.ver ? "?v=" + encodeURIComponent(m.ver) : ""));
     if (!m || !m.chars || !Object.keys(m.chars).length) return;
@@ -2524,12 +2558,12 @@ const MSC = (() => {
     ms = ms || Math.min(1700, 760 + Math.hypot(x - X, y - Y) * .7) * ((tr() && tr().hop) || 1);   // 천천히 폴짝(너무 빠르면 귀엽지 않아요). 성격마다 빠르기가 달라요
     if (Math.abs(x - X) > 3) face(x - X);
     root.classList.add("squash"); await wait(ms < 600 ? 110 : 200); if (my !== tok) return;
-    root.classList.remove("squash"); root.classList.add("air");
+    root.classList.remove("squash"); root.classList.add("air"); root.classList.toggle("soar", Math.hypot(x - X, y - Y) > 180);
     const x0 = X, y0 = Y, top = Math.min(y0, y) - (34 + Math.abs(y - y0) * .22 + Math.abs(x - x0) * .07), cy = 2 * top - (y0 + y) / 2, fr = [];
     for (let i = 0; i <= 14; i++){ const t = i / 14; fr.push({transform: `translate3d(${(x0 + (x - x0) * t).toFixed(1)}px,${((1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y).toFixed(1)}px,0)`}); }
     try { root.animate(fr, {duration: ms, easing: "linear"}); } catch(e) {}
     place(x, y); await wait(ms); if (my !== tok) return;
-    root.classList.remove("air"); root.classList.add("squash"); await wait(ms < 600 ? 150 : 240);
+    root.classList.remove("air", "soar"); root.classList.add("squash"); await wait(ms < 600 ? 150 : 240);
     root.classList.remove("squash");
   }
   async function fallTo(y, my){
@@ -2548,7 +2582,7 @@ const MSC = (() => {
     }, i * (gap || 130));
   }
   const AEG = ["wave", "heart", "spin", "wiggle", "dance", "shy"];
-  const ACTS = AEG.concat(["fidget", "startle", "nod", "pump"]);
+  const ACTS = AEG.concat(["fidget", "startle", "nod", "pump", "magic"]);
   const AEG_LINE = {wave: "안녕! 잘 읽고 있어요?", heart: "같이 읽으니까 좋아요", spin: "빙그르르 한 바퀴!", wiggle: "실룩실룩, 다음 기사도 궁금해요", dance: "신난다, 새 이야기가 가득해요", shy: "헤헤, 자꾸 보면 부끄러워요"};
   async function act(name, ms, my){
     root.classList.add("a-" + name);
@@ -2557,6 +2591,7 @@ const MSC = (() => {
     if (name === "heart" || name === "shy") hearts(8, 110);
     else if (name === "dance" || name === "spin" || name === "pump") hearts(tr() && tr().speed > 70 ? 7 : 4, 160);
     else if (name === "fidget" || name === "nod") hearts(2, 400);
+    else if (name === "magic") hearts(6, 140);
     await wait(ms);
     if (my === tok) root.classList.remove("a-" + name, "happy");
   }
@@ -2565,10 +2600,10 @@ const MSC = (() => {
     shy: {speed: 32, hop: 1.3, w: {mid: .04, perch: .14, walk: .12, hesitate: .27, read: .25, nap: .06, aegyo: .12}, aeg: ["fidget", "startle", "shy"],
       lines: ["저… 같이 읽어도 돼요?", "깜짝이야! 아, 괜찮아요…", "조금 떨리지만 끝까지 읽어 볼래요", "헤헤… 이 부분 좋아요", "천천히, 천천히 읽어요"],
       stamp: "와… 저도 같이 해냈어요!", hi: n => `저, 저는 ${n}예요… 같이 읽어 줄래요? 누르면 가고 싶은 곳으로 데려다줄게요.`},
-    cheer: {speed: 46, hop: 1.05, w: {mid: .12, perch: .2, walk: .1, approach: .28, read: .15, nap: .05, aegyo: .1}, aeg: ["wave", "nod", "heart"],
+    cheer: {speed: 46, hop: 1.05, w: {mid: .12, perch: .2, walk: .1, approach: .28, read: .15, nap: .05, aegyo: .1}, aeg: ["wave", "nod", "heart", "magic"],
       lines: ["잘하고 있어요!", "천천히 읽어도 괜찮아요", "어려운 낱말은 점선을 눌러 봐요", "벌써 여기까지 읽었어요? 대단해요", "궁금한 건 옆의 선생님께 물어봐요"],
       stamp: "역시! 해낼 줄 알았어요", hi: n => `반가워요, 저는 ${n}이에요! 읽는 동안 옆에서 응원할게요. 저를 누르면 길도 알려 줘요.`},
-    energy: {speed: 85, hop: .78, w: {mid: .3, perch: .2, walk: .2, read: .05, nap: .02, aegyo: .23}, aeg: ["pump", "spin", "dance", "wiggle"],
+    energy: {speed: 85, hop: .78, w: {mid: .3, perch: .2, walk: .2, read: .05, nap: .02, aegyo: .23}, aeg: ["pump", "spin", "dance", "wiggle", "magic"],
       lines: ["야호!", "우와, 이거 진짜 재밌다!", "다음은 뭐 읽어요?!", "한 편 더, 한 편 더!", "폴짝! 신난다!"],
       stamp: "야호! 도장 쾅쾅!", hi: n => `야호! 저는 ${n}이에요! 같이 신나게 읽어요. 저를 누르면 어디든 데려다줄게요!`},
   };
@@ -2595,7 +2630,7 @@ const MSC = (() => {
   }
   function interrupt(){
     ++tok; freeze(); returning = false;
-    root.classList.remove("walk", "air", "squash", "happy", "stamping", "sit", "read", "a-stretch", ...ACTS.map(a => "a-" + a));
+    root.classList.remove("walk", "air", "soar", "squash", "happy", "stamping", "sit", "read", "a-stretch", "a-peekin", ...ACTS.map(a => "a-" + a));
     if (root.classList.contains("sleep") && root.classList.contains("nap")) root.classList.remove("sleep", "nap");
     busy = false; return tok;
   }
@@ -2754,7 +2789,10 @@ const MSC = (() => {
     applyHide();
     run(async my => {
       const h = homeXY();
-      if (!reduce()) { place(innerWidth + 6, h.y); await hopTo(h.x, h.y, my); if (my !== tok) return; }
+      if (!reduce()) {
+        place(innerWidth - W() * .55, h.y); root.classList.add("a-peekin"); await wait(900); if (my !== tok) return;   // 오른쪽 끝에서 빼꼼
+        root.classList.remove("a-peekin"); await hopTo(h.x, h.y, my); if (my !== tok) return;
+      }
       else place(h.x, h.y);
       face(1); hearts(2); if (line) say(line);
     });

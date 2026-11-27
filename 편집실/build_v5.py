@@ -62,7 +62,7 @@ if "cover" not in FIGS:   # 임시 표지: 남색 하늘, 한쪽이 납작한 �
                      f'<path d="M585 160 Q540 190 500 215" fill="none" stroke="#F4EFE4" stroke-width="2" stroke-dasharray="5 7" opacity=".8"/></svg>')
 
 # ---------------- 원고 ----------------
-IDS = ["hera", "potato", "society_a", "society_b", "mapcolor", "tempgraph", "economy", "economy2", "art", "art2", "bouba", "psytest", "comic"]
+IDS = ["hera", "potato", "society_a", "society_b", "mapcolor", "tempgraph", "economy", "economy2", "art", "art2", "people_a", "people_b", "bouba", "psytest", "comic"]   # 2026-11-27 편집인 결정: 문학(책) 대신 '사람' 탭 2편
 A, missing, MISS, FIG_MISSING = {}, [], [], []
 _stp = os.path.join(ID, "source_titles.json")
 SRC_TITLES = json.load(open(_stp, encoding="utf-8")) if os.path.exists(_stp) else {}
@@ -119,9 +119,19 @@ if "comic" in A:
         for l in p_.get("lines", []):
             if (k, l.get("say")) in COMIC_POS: l["pos"] = list(COMIC_POS[(k, l["say"])])
 
-# 책
-books = L("books.json"); METRICS = L("books_metrics.json") or {}
+# 추천 만화(2026-11-27 편집인 결정: 만화 탭 아래 2편, 책 꼭지와 같은 모양. 지표는 원고 안 metrics)
 COV = {}
+crec = L("comicrec.json")
+if crec:
+    crec.update({"kicker": crec.get("corner", "추천 만화"), "deck": crec.get("sub", "")})
+    crec.pop("facts", None)
+    for b in crec["books"]:
+        iid = b["url"].split("ItemId=")[-1]
+        f = os.path.join(ID, "covers", f"sm_{iid}.jpg")
+        if os.path.exists(f): COV[iid] = f; b["cover_file"] = iid
+    A["comicrec"] = crec
+# 책(제3호부터 문학 탭을 빼서 싣지 않아요. 원고 books.json은 기록으로 남겨요)
+books = L("books.json") if os.environ.get("NOVA_WITH_BOOKS") else None; METRICS = L("books_metrics.json") or {}
 if books:
     books.update({"kicker": books.get("corner", "이번 주 책"), "deck": books.get("sub", "")})
     books.pop("facts", None)
@@ -132,7 +142,7 @@ if books:
         m = METRICS.get(b["title"])
         if m: b["metrics"] = m
     A["books"] = books
-else: missing.append("books")
+
 
 # ---------------- 쪽 구성 ----------------
 SECTIONS = [
@@ -143,9 +153,9 @@ SECTIONS = [
   {"id": "math", "name": "수학", "en": "MATHEMATICS", "desc": "깊이 읽기 두 편", "items": ["mapcolor", "tempgraph"]},
   {"id": "economy", "name": "경제", "en": "ECONOMY", "desc": "경제 깊이 읽기와 뉴스 읽기", "items": ["economy", "economy2"]},
   {"id": "art", "name": "예술", "en": "ART", "desc": "그림 읽기 두 편", "items": ["art", "art2"]},
-  {"id": "lit", "name": "문학", "en": "BOOKS", "desc": "이번 주 책", "items": ["books"]},
+  {"id": "people", "name": "사람", "en": "PEOPLE", "desc": "사람의 마음과 행동 읽기", "items": ["people_a", "people_b"]},   # 2026-11-27 편집인 결정: 문학 대신 사람 탭
   {"id": "mind", "name": "심리검사", "en": "MIND", "desc": "재미로 보는 검사와 좋아하는 것", "items": ["psytest", "bouba"]},
-  {"id": "comic", "name": "만화", "en": "COMICS", "desc": "Nova 만화", "items": ["comic"]},
+  {"id": "comic", "name": "만화", "en": "COMICS", "desc": "Nova 만화와 추천 만화", "items": ["comic", "comicrec"]},
   {"id": "sudoku", "name": "스도쿠", "en": "PUZZLE", "desc": "두뇌 놀이", "kind": "sudoku"},
   {"id": "quiz", "name": "퀴즈", "en": "QUIZ", "desc": "기사 퀴즈와 수학 퀴즈", "kind": "quiz"},
 ]
@@ -155,7 +165,7 @@ sud = L("sudoku.json")
 KIND_T = {"sudoku": (f"9×9 스도쿠 {len(sud['puzzles'])}판" if sud and "puzzles" in sud else "스도쿠"), "quiz": "기사 퀴즈·수학 퀴즈", "video": "이번 주 영상"}
 def plen(i):
     a = A.get(i, {}); n = sum(len(b.get("x", "")) for b in a.get("body", []))
-    return max(2, round(n / 550)) if i not in ("books", "comic", "psytest") else 4
+    return max(2, round(n / 550)) if i not in ("books", "comic", "comicrec", "psytest") else 4
 page, toc, figc = 4, [], 0
 for s in SECTIONS[1:]:
     if s.get("kind") == "contents": continue
@@ -177,7 +187,7 @@ def cover_line(x):
         if i in A: return {"sec": x.get("sec") or SEC_OF.get(i, ("",))[0], "t": x.get("t") or A[i]["title"], "go": x.get("go") or SEC_OF.get(i, ("", "contents"))[1]}
         if x.get("t"): return {"sec": x.get("sec", ""), "t": x["t"], "go": x.get("go", "contents")}
     return None
-LINE_IDS = ["potato", "society_a", "mapcolor", "economy", "art", "bouba", "books"]   # 탭마다 한 줄씩
+LINE_IDS = ["potato", "society_a", "mapcolor", "economy", "art", "people_a", "bouba"]   # 탭마다 한 줄씩
 COVER = {"kicker": "이번 호 주제", "headline": ED.get("coverTitle") or "다시 보면 보이는 것",
          "lead": [ED.get("coverLead") or head.get("deck", "")], "go": "science",
          "caption": ED.get("coverCaption") or "한쪽이 납작해진 작은 소행성을 탐사선이 조금 떨어져서 다시 들여다봐요. 4년 전 우주선이 부딪친 자리예요.",
@@ -302,8 +312,9 @@ VER = _dtv.now(_tzv(_tdv(hours=9))).strftime("%Y.%m.%d-%H%M")   # 버전: 조립
 def data(embed):
     src = (lambda p: "assets/img/" + os.path.basename(p)) if embed else _uri
     arts = json.loads(json.dumps(A, ensure_ascii=False))
-    if "books" in arts:
-        for b in arts["books"]["books"]:
+    for _bk in ("books", "comicrec"):
+      if _bk in arts:
+        for b in arts[_bk]["books"]:
             iid = b.pop("cover_file", None)
             b["img"] = src(IMAGES["cover_" + iid]) if iid else ""
     return {

@@ -1,15 +1,48 @@
 {
  "about": "마스코트 그림 목록. 편집실/mascot_slice.py가 채워요(8동작 시트 또는 --single 한 장). 목록에 없는 친구는 편집부 SVG로 그려요.",
- "ver": "202611271145",
+ "ver": "202611271633",
  "chars": {
   "tang": {
-   "idle": "tang_idle.png"
+   "sit": "tang_sit.png",
+   "idle": "tang_idle.png",
+   "walk": "tang_walk.png",
+   "run": "tang_run.png",
+   "jump": "tang_jump.png",
+   "fly": "tang_fly.png",
+   "spin": "tang_spin.png",
+   "magic": "tang_magic.png",
+   "peek": "tang_peek.png",
+   "wave": "tang_wave.png",
+   "sleep": "tang_sleep.png",
+   "dance": "tang_dance.png"
   },
   "molli": {
-   "idle": "molli_idle.png"
+   "sit": "molli_sit.png",
+   "idle": "molli_idle.png",
+   "walk": "molli_walk.png",
+   "run": "molli_run.png",
+   "jump": "molli_jump.png",
+   "fly": "molli_fly.png",
+   "spin": "molli_spin.png",
+   "magic": "molli_magic.png",
+   "peek": "molli_peek.png",
+   "wave": "molli_wave.png",
+   "sleep": "molli_sleep.png",
+   "dance": "molli_dance.png"
   },
   "mongle": {
-   "idle": "mongle_idle.png"
+   "sit": "mongle_sit.png",
+   "idle": "mongle_idle.png",
+   "walk": "mongle_walk.png",
+   "run": "mongle_run.png",
+   "jump": "mongle_jump.png",
+   "fly": "mongle_fly.png",
+   "spin": "mongle_spin.png",
+   "magic": "mongle_magic.png",
+   "peek": "mongle_peek.png",
+   "wave": "mongle_wave.png",
+   "sleep": "mongle_sleep.png",
+   "dance": "mongle_dance.png"
   }
  }
 }
