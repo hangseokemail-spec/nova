@@ -229,6 +229,18 @@
    "big": false,
    "hidden": false,
    "icon": "왕"
+  },
+  {
+   "id": "issue3_complete",
+   "cat": "특별 업적",
+   "name": "다시 보면, 다 보인다",
+   "desc": "제3호 「다시 보면 보이는 것」의 기사를 모두 끝까지",
+   "type": "issueComplete:2026-11-27",
+   "goal": 1,
+   "since": "2026-11-27T22:00:00+09:00",
+   "big": false,
+   "hidden": false,
+   "icon": "3호"
   }
  ]
 }

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지도 칠하기 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .mc- 부분만 템플릿에 실림(build_v4.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.mc-part{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:15px;margin:14px 14px 6px;padding-top:10px;border-top:1px solid var(--line)}
+.mc-btns{display:flex;gap:7px;margin:0 14px 8px;flex-wrap:wrap}
+.mc-btns button{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:14.5px;border:1.5px solid var(--ink);background:var(--paper);padding:8px 11px;cursor:pointer;color:var(--ink);border-radius:0}
+.mc-btns button.on{background:var(--ink);color:var(--paper)}
+.mc-pens button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px}
+.mc-pens button i{display:inline-block;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:50%}
+.mc-pens button.on{background:#fff;color:var(--ink);outline:3px solid var(--ink);outline-offset:2px;transform:scale(1.08)}
+.mc-pen{font-family:'Noto Sans KR',sans-serif;font-size:14px;margin:0 14px 8px;color:var(--ink)}
+.mc-svgbox{margin:0 auto;width:calc(100% - 28px);max-width:440px;border:1px solid var(--line);background:#E3E7E2}
+.mc-svgbox svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mc-svgbox svg path.mc-r{cursor:pointer}
+.mc-blink{animation:mcBlink .8s steps(2,end) infinite}
+@media (prefers-reduced-motion: reduce){.mc-blink{animation:none}}
+@keyframes mcBlink{50%{opacity:.15}}
+.mc-stat{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:15px;margin:8px 14px 0;color:var(--navy);text-align:center}
+.mc-stat b{color:var(--red)}
+.mc-msg{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:8px 14px 8px;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:24px}
+.mc-count{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:0 14px 8px;padding:8px 10px;border:1.5px dashed var(--navy);background:#fff;display:none}
+.mc-tabwrap{margin:0 14px;overflow-x:auto}
+.mc-tab{border-collapse:collapse;width:100%;font-family:'Noto Sans KR',sans-serif;font-size:13.5px;background:#fff}
+.mc-tab th,.mc-tab td{border:1px solid var(--line);padding:6px 4px;text-align:center}
+.mc-tab th{background:var(--paper);font-weight:900}
+.mc-tab td.mc-new{background:#FFF3D6;font-weight:900}
+.mc-guess{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:10px 14px 4px}
+.mc-sim p.mc-note{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);margin:6px 14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제3호 수학 「색연필 네 자루면 어떤 지도든 칠할 수 있을까」 시뮬레이터 시험판(기자2, 최종). 편찬 때 template_v4.html의 SIMS 방식(build_v4.py load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 지도 칠하기 (mapSimHtml / bindMapSim, id 접두사 mc) ---------- */
+function mapSimHtml(){
+  return `<div class="sim mc-sim" id="mapSim">
+    <div class="sim-head">직접 해 보기 · 색연필로 지도 칠하기</div>
+    <p class="sim-goal">색연필을 고르고 나라를 눌러 칠해요. <b>국경선을 맞댄 이웃끼리는 다른 색</b>이어야 해요. 지도를 바꿔 가며 색이 몇 가지 있어야 하는지 찾아보세요.</p>
+    <div class="mc-btns" id="mcMaps">
+      <button data-m="w4" class="on">넷이 둘러싼 섬</button>
+      <button data-m="w5">다섯이 둘러싼 섬</button>
+      <button data-m="w6">여섯이 둘러싼 섬</button>
+      <button data-m="nova">Nova 섬(도전)</button>
+    </div>
+    <div class="mc-btns mc-pens" id="mcPens">
+      <button data-c="0" class="on"><i style="background:#C8372D"></i>빨강</button>
+      <button data-c="1"><i style="background:#1F3A5F"></i>남색</button>
+      <button data-c="2"><i style="background:#E7B53B"></i>노랑</button>
+      <button data-c="3"><i style="background:#4F8A5B"></i>초록</button>
+      <button data-c="-1"><i style="background:#fff;border-style:dashed"></i>지우개(색 지우기)</button>
+    </div>
+    <div class="mc-pen" id="mcPen">지금 고른 색: <b>빨강</b></div>
+    <div class="mc-svgbox"><svg id="mcSvg" viewBox="0 0 360 360" role="img" aria-label="색칠하는 지도"></svg></div>
+    <div class="mc-stat" id="mcStat"></div>
+    <div class="mc-msg" id="mcMsg"></div>
+    <div class="mc-btns">
+      <button id="mcDots">점과 선으로 보기</button>
+      <button id="mcCount">세 가지 색으로 되는 방법 세기</button>
+      <button id="mcClear">모두 지우기</button>
+    </div>
+    <div class="mc-count" id="mcCountBox"></div>
+    <div class="mc-part">규칙 찾기 표</div>
+    <div class="mc-tabwrap"><table class="mc-tab" id="mcTab">
+      <tr><th>둘러싼 나라</th><th>짝수·홀수</th><th>내가 쓴 가장 적은 색</th><th>세 가지로 될까?</th></tr>
+      <tr data-row="w4"><td>4개</td><td>짝수</td><td>?</td><td>?</td></tr>
+      <tr data-row="w5"><td>5개</td><td>홀수</td><td>?</td><td>?</td></tr>
+      <tr data-row="w6"><td>6개</td><td>짝수</td><td>?</td><td>?</td></tr>
+    </table></div>
+    <div class="mc-guess" id="mcGuess"><b>예상해 보기:</b> 가운데 나라를 <b>일곱</b> 나라가 둘러싸면 색이 적어도 몇 가지 있어야 할까요?
+      <div class="mc-btns" style="margin:6px 0 0"><button data-g="3">3가지</button><button data-g="4">4가지</button></div>
+      <div id="mcGuessMsg" style="margin-top:4px"></div>
+    </div>
+    <p class="mc-note">'내가 쓴 가장 적은 색'에는 이웃끼리 모두 다르게 다 칠했을 때 쓴 색의 수 가운데 가장 적은 수가 적혀요.</p>
+  </div>`;
+}
+function bindMapSim(){
+  const root = document.getElementById("mapSim"); if (!root || root.dataset.bound) return;
+  root.dataset.bound = "1";
+  const $m = id => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg", CX = 180, CY = 180;
+  const COLORS = ["#C8372D", "#1F3A5F", "#E7B53B", "#4F8A5B"], CNAME = ["빨강", "남색", "노랑", "초록"];
+  const NAMES = ["가", "나", "다", "라", "마", "바", "사", "아", "자", "차", "카", "타"];
+  const RAD = Math.PI/180;
+  const P = (r, a) => [CX + r*Math.sin(a*RAD), CY - r*Math.cos(a*RAD)];   // a: 위에서 시계 방향 각도
+  const md = a => ((a % 360) + 360) % 360;
+  // 경계선(반지름이 각도에 따라 조금씩 출렁여 섬처럼 보이게)
+  const ring = (base, w) => a => base*(1 + w.reduce((s, [amp, k, ph]) => s + amp*Math.sin(k*a*RAD + ph), 0));
+  // 띠(ring) 하나: 안쪽 경계 inner, 바깥 경계 outer, 자르는 각도 cuts(작은 수부터, 0~360)
+  function build(spec){
+    const R = [], adj = [], cellOwner = [];   // cellOwner[띠][각도] = 나라 번호
+    let id = 0;
+    const B = spec.bounds;   // 경계 함수들: B[0] 가운데 나라 둘레, B[1] ..., 마지막이 해안선
+    R.push({id: id++, poly: Array.from({length: 360}, (_, a) => P(B[0](a), a)), c: [CX, CY], ring: -1});
+    spec.rings.forEach((cuts, k) => {
+      const own = new Array(360);
+      cuts.forEach((s, i) => {
+        const e = i + 1 < cuts.length ? cuts[i + 1] : cuts[0] + 360;
+        const pts = [];
+        for (let a = s; a <= e; a++) pts.push(P(B[k + 1](md(a)), a));
+        for (let a = e; a >= s; a--) pts.push(P(B[k](md(a)), a));
+        const mid = (s + e)/2, mr = (B[k](md(mid)) + B[k + 1](md(mid)))/2;
+        R.push({id, poly: pts, c: P(mr, mid), ring: k, s, e});
+        for (let a = s; a < e; a++) own[md(a)] = id;
+        id++;
+      });
+      cellOwner.push(own);
+    });
+    const key = (a, b) => a < b ? a + "-" + b : b + "-" + a, seen = {};
+    const add = (a, b, pts) => { const k = key(a, b); if (!seen[k]) { seen[k] = {a: Math.min(a, b), b: Math.max(a, b), segs: []}; adj.push(seen[k]); } seen[k].segs.push(pts); };
+    // 같은 띠의 옆 나라: 자르는 선(곧은 선)
+    spec.rings.forEach((cuts, k) => {
+      const own = cellOwner[k];
+      cuts.forEach(s => { const a = own[md(s - 1)], b = own[md(s)]; add(a, b, [P(B[k](md(s)), s), P(B[k + 1](md(s)), s)]); });
+    });
+    // 안쪽 띠(또는 가운데)와 바깥 띠: 경계선 B[k+1] 위에서 1°씩 겹치는 칸을 모아 선으로
+    for (let k = 0; k < spec.rings.length; k++){
+      const inner = k === 0 ? null : cellOwner[k - 1], outer = cellOwner[k];
+      const pairOf = a => [inner ? inner[a] : 0, outer[a]];
+      for (let a = 0; a < 360; a++){
+        const [p, q] = pairOf(a), [pp, qq] = pairOf(md(a - 1));
+        if (pp === p && qq === q) continue;   // 띠 조각의 시작 칸에서만 선을 그리기 시작
+        let b = a; const pts = [P(B[k](a), a)];
+        while (true){ const [x, y] = pairOf(md(b)); if (x !== p || y !== q || b - a >= 360) break; b++; pts.push(P(B[k](md(b)), b)); }
+        add(p, q, pts);
+      }
+    }
+    return {R, adj, coast: Array.from({length: 360}, (_, a) => P(B[B.length - 1](a), a))};
+  }
+  const MAPS = {
+    nova: build({bounds: [ring(48, [[.06, 3, .5]]), ring(108, [[.04, 4, 1], [.03, 7, 0]]), ring(158, [[.035, 5, 2], [.03, 9, 1], [.02, 13, 0]])],
+                 rings: [[0, 72, 144, 216, 288], [30, 100, 144, 190, 250, 320]]}),
+    w4: build({bounds: [ring(56, [[.05, 3, .3]]), ring(155, [[.04, 5, 1], [.03, 8, 2]])], rings: [[45, 135, 225, 315]]}),
+    w5: build({bounds: [ring(56, [[.05, 3, .3]]), ring(155, [[.04, 5, 1], [.03, 8, 2]])], rings: [[0, 72, 144, 216, 288]]}),
+    w6: build({bounds: [ring(56, [[.05, 3, .3]]), ring(155, [[.04, 5, 1], [.03, 8, 2]])], rings: [[0, 60, 120, 180, 240, 300]]})
+  };
+  const RING_N = {w4: 4, w5: 5, w6: 6};
+  const KN = {4: "네", 5: "다섯", 6: "여섯"};
+  const INTRO = {
+    nova: "Nova 섬에는 나라가 12개 있어요. 네 가지 색으로 이웃끼리 모두 다르게 칠해 보세요. 꼭짓점 한 점에서만 만나는 나라는 이웃이 아니라서 같은 색이어도 돼요(오른쪽 아래에서 '다'와 '자', '라'와 '아'가 그래요).",
+    w4: "가운데 '가'를 나라 넷이 고리처럼 둘러쌌어요. 세 가지 색만으로 이웃끼리 다르게 칠할 수 있을까요? 다 하면 '다섯이 둘러싼 섬'도 해 봐요.",
+    w5: "이번에는 나라 다섯이 둘러쌌어요. 이번에도 세 가지 색만으로 될까요?",
+    w6: "나라 여섯이 둘러쌌어요. 세 가지 색으로 될까요? 표를 보며 규칙을 짐작해 보세요."
+  };
+  let cur = "w4", pen = 0, dots = false;
+  const col = {nova: [], w4: [], w5: [], w6: []};
+  const best = {w4: 0, w5: 0, w6: 0}, three = {w4: null, w5: null, w6: null};
+  Object.keys(MAPS).forEach(k => { col[k] = MAPS[k].R.map(() => -1); });
+  const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const d = pts => "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L");
+  const svg = $m("mcSvg");
+  function conflicts(){ const c = col[cur]; return MAPS[cur].adj.filter(e => c[e.a] >= 0 && c[e.a] === c[e.b]); }
+  function draw(){
+    const M = MAPS[cur], c = col[cur], bad = conflicts();
+    svg.innerHTML = "";
+    const defs = el("defs", {}); const pat = el("pattern", {id: "mcSea", width: 18, height: 10, patternUnits: "userSpaceOnUse"});
+    pat.appendChild(el("path", {d: "M0,6 Q4.5,2 9,6 T18,6", fill: "none", stroke: "#B9C3C4", "stroke-width": 1}));
+    defs.appendChild(pat); svg.appendChild(defs);
+    svg.appendChild(el("rect", {x: 0, y: 0, width: 360, height: 360, fill: "url(#mcSea)"}));
+    M.R.forEach(r => {
+      const p = el("path", {d: d(r.poly) + "Z", class: "mc-r", "data-r": r.id, fill: c[r.id] >= 0 ? COLORS[c[r.id]] : "#FBF8F1",
+        stroke: "#1C1A17", "stroke-width": 1.6, "stroke-linejoin": "round", opacity: dots ? .35 : 1});
+      svg.appendChild(p);
+    });
+    svg.appendChild(el("path", {d: d(M.coast) + "Z", fill: "none", stroke: "#1C1A17", "stroke-width": 3, "pointer-events": "none"}));
+    if (!dots){
+      bad.forEach(e => e.segs.forEach(s => svg.appendChild(el("path", {d: d(s), fill: "none", stroke: "#fff", "stroke-width": 6, "pointer-events": "none", "stroke-linecap": "round"}))));
+      bad.forEach(e => e.segs.forEach(s => svg.appendChild(el("path", {d: d(s), fill: "none", stroke: "#C8372D", "stroke-width": 5, "stroke-dasharray": "7 5", class: "mc-blink", "pointer-events": "none", "stroke-linecap": "round"}))));
+      M.R.forEach(r => {
+        const t = el("text", {x: r.c[0], y: r.c[1] + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 900, "font-family": "Noto Sans KR, sans-serif",
+          fill: c[r.id] === 1 || c[r.id] === 0 || c[r.id] === 3 ? "#fff" : "#1C1A17", "pointer-events": "none"});
+        t.textContent = NAMES[r.id]; svg.appendChild(t);
+      });
+    } else {
+      M.adj.forEach(e => {
+        const A = M.R[e.a].c, Bc = M.R[e.b].c, isBad = c[e.a] >= 0 && c[e.a] === c[e.b];
+        svg.appendChild(el("line", {x1: A[0], y1: A[1], x2: Bc[0], y2: Bc[1], stroke: isBad ? "#C8372D" : "#1C1A17", "stroke-width": isBad ? 4 : 2, class: isBad ? "mc-blink" : "", "pointer-events": "none"}));
+      });
+      M.R.forEach(r => {
+        svg.appendChild(el("circle", {cx: r.c[0], cy: r.c[1], r: 15, fill: c[r.id] >= 0 ? COLORS[c[r.id]] : "#fff", stroke: "#1C1A17", "stroke-width": 2, class: "mc-r", "data-r": r.id, style: "cursor:pointer"}));
+        const t = el("text", {x: r.c[0], y: r.c[1] + 5, "text-anchor": "middle", "font-size": 13, "font-weight": 900, "font-family": "Noto Sans KR, sans-serif",
+          fill: c[r.id] === 1 || c[r.id] === 0 || c[r.id] === 3 ? "#fff" : "#1C1A17", "pointer-events": "none"});
+        t.textContent = NAMES[r.id]; svg.appendChild(t);
+      });
+    }
+    stat(bad);
+  }
+  function stat(bad){
+    const c = col[cur], used = new Set(c.filter(x => x >= 0)), done = c.filter(x => x >= 0).length, N = c.length;
+    $m("mcStat").innerHTML = `쓴 색 <b>${used.size}</b>가지 · 칠한 나라 ${done}/${N} · 같은 색 이웃 <b>${bad.length}</b>곳`;
+  }
+  function say(t){ $m("mcMsg").textContent = t; }
+  function after(rid){
+    const c = col[cur], bad = conflicts(), N = c.length, done = c.every(x => x >= 0), used = new Set(c.filter(x => x >= 0)).size;
+    draw();
+    if (bad.length > 1){ say(`같은 색 이웃이 ${bad.length}곳 있어요. 빨간 점선이 깜빡이는 국경을 하나씩 고쳐 보세요.`); return; }
+    if (bad.length){ const e = bad[0]; say(`'${NAMES[e.a]}'와 '${NAMES[e.b]}'는 국경을 맞댄 이웃인데 같은 ${CNAME[c[e.a]]}이에요. 빨간 점선이 깜빡이는 국경을 보세요.`); return; }
+    if (!done){ say(rid === undefined ? INTRO[cur] : `좋아요. 이웃끼리 겹친 색은 없어요. 남은 나라는 ${N - c.filter(x => x >= 0).length}개예요.`); return; }
+    if (cur === "nova"){ say(used <= 3 ? "다 칠했어요." : "다 칠했어요! 네 가지 색으로 이웃끼리 모두 달라요. 세 가지로도 될까요? '세 가지 색으로 되는 방법 세기'를 눌러 보세요."); return; }
+    const n = RING_N[cur];
+    if (!best[cur] || used < best[cur]) best[cur] = used;
+    if (used === 3) three[cur] = three[cur] || "된다";
+    table();
+    if (used === 3) say(`성공! 세 가지 색으로 다 칠했어요. 둘레의 ${KN[n]} 나라를 보세요. 두 색이 번갈아 칠해졌지요? ${n}${n === 4 ? "는" : "은"} 짝수라 번갈아 칠하기가 딱 맞아떨어져요.`);
+    else if (n % 2) say(`다 칠했어요. 색 ${used}가지를 썼어요. 세 가지로 줄일 수 있을까요? 한번 해 보고, 안 되면 '방법 세기'를 눌러 보세요.`);
+    else say(`다 칠했어요. 색 ${used}가지를 썼는데, 세 가지로도 할 수 있어요. 둘레를 두 색으로 번갈아 칠하고, 가운데에 세 번째 색을 써 보세요.`);
+  }
+  function table(){
+    ["w4", "w5", "w6"].forEach(k => {
+      const tr = root.querySelector(`tr[data-row="${k}"]`), td = tr.querySelectorAll("td");
+      const a = best[k] ? best[k] + "가지" : "?", b = three[k] || "?";
+      if (td[2].textContent !== a){ td[2].textContent = a; td[2].classList.add("mc-new"); }
+      if (td[3].textContent !== b){ td[3].textContent = b; td[3].classList.add("mc-new"); }
+    });
+  }
+  // 세 가지 색으로 칠하는 방법을 모두 따져 세기(되돌아가기 방식)
+  function count3(){
+    const M = MAPS[cur], N = M.R.length, nb = M.R.map(() => []);
+    M.adj.forEach(e => { nb[e.a].push(e.b); nb[e.b].push(e.a); });
+    const c = new Array(N).fill(-1); let ok = 0;
+    (function go(i){
+      if (i === N){ ok++; return; }
+      for (let k = 0; k < 3; k++){ if (nb[i].every(j => j > i || c[j] !== k)){ c[i] = k; go(i + 1); c[i] = -1; } }
+    })(0);
+    let all = 1; for (let i = 0; i < N; i++) all *= 3;
+    return {N, all, ok};
+  }
+  const fmt = n => n.toLocaleString("ko-KR");
+  svg.addEventListener("click", e => {
+    const t = e.target.closest ? e.target.closest("[data-r]") : null; if (!t) return;
+    const rid = +t.getAttribute("data-r"); col[cur][rid] = pen; after(rid);
+  });
+  root.querySelectorAll("#mcPens button").forEach(b => b.onclick = () => {
+    pen = +b.dataset.c; root.querySelectorAll("#mcPens button").forEach(o => o.classList.toggle("on", o === b));
+    $m("mcPen").innerHTML = pen < 0 ? "지금 고른 것: <b>지우개</b>(누른 나라의 색을 지워요)" : `지금 고른 색: <b>${CNAME[pen]}</b>`;
+  });
+  root.querySelectorAll("#mcMaps button").forEach(b => b.onclick = () => {
+    cur = b.dataset.m; root.querySelectorAll("#mcMaps button").forEach(o => o.classList.toggle("on", o === b));
+    $m("mcCountBox").style.display = "none"; draw(); say(INTRO[cur]);
+  });
+  $m("mcDots").onclick = () => {
+    dots = !dots; $m("mcDots").classList.toggle("on", dots); $m("mcDots").textContent = dots ? "지도로 보기" : "점과 선으로 보기"; draw();
+    say(dots ? "나라는 점으로, 국경을 맞댄 나라끼리는 선으로 이었어요. 모양은 달라도 이어진 모습이 같으면 같은 문제예요. 넷 섬과 다섯 섬의 점과 선을 견줘 보세요. 선으로 이어진 두 점은 같은 색이면 안 돼요." : INTRO[cur]);
+  };
+  $m("mcClear").onclick = () => { col[cur] = col[cur].map(() => -1); $m("mcCountBox").style.display = "none"; draw(); say(INTRO[cur]); };
+  $m("mcCount").onclick = () => {
+    const r = count3(), box = $m("mcCountBox");
+    box.style.display = "block";
+    box.innerHTML = `나라 ${r.N}개를 색 세 가지로 칠하는 방법은 3을 ${r.N}번 곱한 <b>${fmt(r.all)}가지</b>예요. 컴퓨터가 하나하나 따져 보니, 이웃끼리 모두 다른 방법은 <b style="color:#C8372D">${fmt(r.ok)}가지</b>예요. ` +
+      (r.ok ? "세 가지 색으로 할 수 있어요." : "그러니 이 지도에는 네 번째 색이 꼭 있어야 해요.") +
+      (r.ok === 6 && RING_N[cur] ? " 가운데 색을 고르는 방법 3가지 × 둘레를 번갈아 칠하는 방법 2가지 = 6가지예요." : "");
+    if (RING_N[cur]){ three[cur] = r.ok ? `된다(${fmt(r.ok)}가지)` : "안 된다(0가지)"; table(); }
+  };
+  root.querySelectorAll("#mcGuess button").forEach(b => b.onclick = () => {
+    const g = +b.dataset.g;
+    $m("mcGuessMsg").textContent = g === 4 ? "맞아요. 7은 홀수예요. 둘레만 칠하는 데도 세 가지 색이 들고, 가운데 나라는 일곱 나라 모두와 이웃이라 네 번째 색이 있어야 해요."
+      : "다시 생각해 봐요. 7은 짝수일까요, 홀수일까요? 표에서 다섯 나라가 둘러쌌을 때를 보세요.";
+  });
+  draw(); say(INTRO[cur]);
+}
+document.getElementById("simMount").innerHTML = mapSimHtml();
+bindMapSim();
+</script>
+</body>
+</html>

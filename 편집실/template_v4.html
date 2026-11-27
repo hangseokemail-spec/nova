@@ -877,7 +877,7 @@ function figOne(id, f, i, n, total){
   const cap = `<figcaption><b>${no}</b>${esc(f.cap)}${f.credit?`<span class="credit">${esc(f.credit)}</span>`:""}</figcaption>`;
   if (f.img) {   // 그림 파일(GPT 일러스트 등): assets/img/<img>.jpg
     const src = (DATA.images||{})[f.img] || ("assets/img/" + f.img + ".jpg");
-    return `<figure class="${isInline(f)?"infig":""}"><div class="fig figimg"><img src="${esc(src)}" alt="${esc(f.cap)}" loading="lazy"><span class="illu">일러스트</span></div>${cap}</figure>`;
+    return `<figure class="${isInline(f)?"infig":""}"><div class="fig figimg"><img src="${esc(src)}" alt="${esc(f.cap)}" loading="lazy">${f.kind==="사진"?"":`<span class="illu">일러스트</span>`}</div>${cap}</figure>`;
   }
   if (f.svg) {
     const sv = F[f.svg]; if (!sv) return "";
@@ -1432,7 +1432,7 @@ function bindPsy(){
     const one = k => { const T = P.types[k]; return `<div class="result"><div class="kicker">${esc(P.resultKicker || "나의 탐구 유형")}${tops.length>1?` · 동점 ${tops.indexOf(k)+1}/${tops.length}`:""}</div><h3>${icon(k)}${esc(T.name)}</h3><p style="font-size:16.5px;line-height:1.75">${esc(T.desc)}</p>
       ${T.partner?`<div class="box"><div class="bt">${esc(P.partnerLabel || "이런 짝과 만나면 좋아요")}</div><div class="bb">${esc(T.partner)}</div></div>`:""}
       <div class="box"><div class="bt">${esc(P.scientistLabel || "닮은 과학자")}</div><div class="bb">${esc(T.scientist)}</div></div><div class="box"><div class="bt">이번 주 해 볼 일</div><div class="bb">${esc(T.try)}</div></div></div>`; };
-    $("#psyRes").innerHTML = (tops.length > 1 ? `<div class="fb good" style="margin-top:12px"><b>두 유형이 똑같이 나왔어요</b>${tops.length}가지 유형이 ${best}번씩 나왔어요. 둘 다 읽어 보세요.</div>` : "") + tops.map(one).join("");
+    $("#psyRes").innerHTML = (tops.length > 1 ? `<div class="fb good" style="margin-top:12px"><b>${["","","두","세","네"][tops.length]||tops.length} 유형이 똑같이 나왔어요</b>${tops.length}가지 유형이 ${best}번씩 나왔어요. ${tops.length===2?"둘 다":"모두"} 읽어 보세요.</div>` : "") + tops.map(one).join("");
     log("psytest", {result: tops.map(k => P.types[k].name).join(", ")});
     S.cnt.psy = (+S.cnt.psy || 0) + 1; save(); achCheck("psy");
   };
