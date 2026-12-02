@@ -45,11 +45,7 @@ B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo cur
 ```
 
 - 마지막 줄에 `{"k": "b", ...}`가 보이면 성공이에요. 이 화면을 복사해 Claude에게 보내 주세요.
-- `[멈춤] 80·443을 'MainThread'가 쓰고 있어요`가 나오면(2026-12-02 실제로 나옴): 이 서버는 80번을 다른 프로그램이 쓰고 Caddy가 443을 맡고 있어서 그래요. 새 파일과 설정은 이미 들어갔으니 https 설정은 건드리지 않고 서버 프로그램만 다시 켜면 돼요:
-
-```bash
-sudo NOVA_NO_HTTPS=1 bash /opt/nova-ask-src/install.sh && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
-```
+- `[멈춤] 80·443을 'MainThread'가 쓰고 있어요`가 나오면 아래 '갱신 한 줄이 … 멈췄을 때' 절의 한 줄을 넣어요.
 - 새 주소: `POST /ask/socrates` (대답 고르기 `pick`, 생각 지도 `mode: map`). 횟수 상한은 질문과 따로예요(`NOVA_SOC_PER_IP_HOUR` 기본 60, `NOVA_SOC_DAILY_MAX` 기본 600). 대화 내용은 기록에 남기지 않아요(글자 수와 고른 갈래만).
 
 ## 서버 갱신하기 (이미 설치한 서버에 새 기능 넣기: 서아 별점)
