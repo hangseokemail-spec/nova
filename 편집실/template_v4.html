@@ -1856,7 +1856,7 @@ $("#askBtn").onclick = () => {
   };
 };
 
-/* ---------- 노바와 생각 산책(소크라테스 문답법, 2026-12-02 편집인 요청으로 개편) ----------
+/* ---------- 노바와 생각 산책(2026-12-02 편집인 요청으로 개편. 묻는 방식은 문답법이지만 화면에는 '소크라테스'를 쓰지 않아요) ----------
    노바가 글로 묻고, 아이는 큰 마이크 단추를 눌러 말로 대답해요(브라우저 음성 인식, 무료). 말한 내용은 글로 정리돼 대화에 남아요.
    질문 서버(/ask/socrates, mode next)가 아이 말을 다듬고 그 말에 이어지는 다음 질문·표정·생각 도구·고를 수 있는 대답을 만들어요.
    서버가 안 되면 대본(DATA.socrates.steps의 갈래)을 낱말로 골라 이어 가요. 다섯 질문이 끝나면 생각 지도(mode map)를 만들어
@@ -1891,7 +1891,7 @@ function socInit(){
   const home = () => {
     stopRec();
     const W = socWalks();
-    el.innerHTML = `<div class="soc-card"><div class="soc-head"><div class="kicker">${esc(SOC.title || "노바와 생각 산책")} · 소크라테스 문답법</div><h3>${esc(SOC.topic)}</h3>
+    el.innerHTML = `<div class="soc-card"><div class="soc-head"><div class="kicker">${esc(SOC.title || "노바와 생각 산책")}</div><h3>${esc(SOC.topic)}</h3>
       <p class="soc-sub">노바가 글로 묻고, 나는 마이크를 눌러 말로 대답해요. 질문은 다섯 개, 5분쯤 걸려요. 정답은 없어요.</p></div>
       <div class="soc-stage"><img class="soc-img" src="${socFace(W.length ? "laugh" : "hello")}" alt="노바"><div class="soc-bubble">${W.length ? "또 왔군요! 지난 생각 지도를 다시 볼 수도 있고, 처음부터 다시 산책할 수도 있어요. 대답이 달라지면 질문도 달라져요." : esc(SOC.hello)}</div></div>
       <button class="soc-start" id="socStart">${SOC_IC.mic}<span>${W.length ? "다시 산책하기" : "생각 산책 시작"}</span></button>
