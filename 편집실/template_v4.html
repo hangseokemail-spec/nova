@@ -885,7 +885,7 @@ article.art{position:relative}
 .soc-fb{border-left:4px solid var(--red);background:#FBF8F1;padding:9px 12px;margin:10px 0;font-size:15.5px;line-height:1.7;word-break:keep-all}
 .soc-fb b{font-family:'Noto Sans KR';font-size:13px;display:block;margin-bottom:2px}
 .soc-fb ul{margin:0;padding-left:18px}
-.soc-fb.hole{border-left-color:#1F3A5F}.soc-fb.tool{border-left-color:#7A9A5B}.soc-fb.learn{border-left-color:#C9A227}.soc-fb.next{border-left-color:#8C7AA9}
+.soc-fb.hole{border-left-color:#1F3A5F}.soc-fb.tool{border-left-color:#7A9A5B}.soc-fb.learn{border-left-color:#C9A227}.soc-fb.home{border-left-color:#8C7AA9}
 .soc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .soc-done{display:flex;align-items:center;gap:12px}
 .soc-done img{width:84px;height:84px;object-fit:contain}
@@ -2049,7 +2049,7 @@ function socMapHtml(m, alone){
     ${m.hole ? `<div class="soc-fb hole"><b>한 번 더 생각해 볼 곳</b>${esc(m.hole)}</div>` : ""}
     ${m.tool ? `<div class="soc-fb tool"><b>오늘의 생각 도구</b>${esc(m.tool)}</div>` : ""}
     ${(m.learn || (SOC.map || {}).lesson) ? `<div class="soc-fb learn"><b>오늘 알게 된 것</b>${esc(m.learn || SOC.map.lesson)}</div>` : ""}
-    ${m.next ? `<div class="soc-fb next"><b>집에서 이야기해 볼 질문</b>${esc(m.next)}</div>` : ""}
+    ${m.next ? `<div class="soc-fb home"><b>집에서 이야기해 볼 질문</b>${esc(m.next)}</div>` : ""}
     <div class="soc-btns"><button class="go" id="socArt">기사 읽으러 가기</button><button class="go ghost" id="socAgain">${alone ? "처음으로" : "다시 산책하기"}</button></div></div>`;
 }
 
