@@ -1987,7 +1987,9 @@ function socInit(){
     el.querySelectorAll(".soc-dots i").forEach((d, i) => d.classList.toggle("on", i < st.step));
     if ($("#socCnt")) $("#socCnt").textContent = `${Math.min(st.step + 1, N)} / ${N}`;
     if (!last) {
-      st.q = j.q; st.tool = j.tool || ""; novaMsg({face: j.face, react: j.react, q: j.q, tool: j.tool});
+      // 반응 끝에 물음이 또 붙어 오면(질문이 두 번 보임) 그 물음 문장은 떼요(2026-12-02 실제 대화에서 확인)
+      let react = String(j.react || ""); const cut = react.replace(/\s*[^.!?]*\?\s*$/, "").trim(); if (cut && cut !== react) react = cut;
+      st.q = j.q; st.tool = j.tool || ""; novaMsg({face: j.face, react, q: j.q, tool: j.tool});
       chips(j.chips && j.chips.length ? j.chips : []);
       st.busy = false; micState(true, "눌러서 말해요"); return;
     }
