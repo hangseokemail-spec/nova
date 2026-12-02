@@ -912,7 +912,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.12.02-2049";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.02-2105";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
@@ -1880,7 +1880,8 @@ function socFace(f){
 }
 function socName(){ const c = socBuddy(); return (c && c.name) || "노바"; }
 function socGa(){ const c = socBuddy(); return (c && c.ga) || "가"; }
-function socText(t){ const c = socBuddy(); if (!t || !c || c.id === "nova") return t || ""; return String(t).replace(/노바예요/g, c.name + c.ye).replace(/노바가/g, c.name + c.ga).replace(/노바/g, c.name); }
+function socText(t){ const c = socBuddy(); if (!t || !c || c.id === "nova") return t || ""; const L = c.name.charCodeAt(c.name.length - 1), jong = L >= 0xAC00 && L <= 0xD7A3 && (L - 0xAC00) % 28 > 0;
+  return String(t).replace(/노바예요/g, c.name + c.ye).replace(/노바가/g, c.name + c.ga).replace(/노바와/g, c.name + (jong ? "과" : "와")).replace(/노바/g, c.name); }
 function socWalks(){ const v = (S.soc || {})[IKEY]; return Array.isArray(v) ? v : (v && v.t ? [v] : []); }
 /* 말 듣기(생각 산책·무엇이든 물어보세요가 함께 써요): 누르면 듣고, 다시 누르거나 3초 조용하면 끝나요 */
 function voiceListen(o){
@@ -1905,7 +1906,7 @@ function socInit(){
     const W = socWalks();
     el.innerHTML = `<div class="soc-card"><div class="soc-head"><div class="kicker">${esc(socText(SOC.title || "노바와 생각 산책"))}</div><h3>${esc(SOC.topic)}</h3>
       <p class="soc-sub">${esc(socName())}${esc(socGa())} 글로 묻고, 나는 마이크를 눌러 말로 대답해요. 질문은 다섯 개, 5분쯤 걸려요. 정답은 없어요.</p></div>
-      <div class="soc-stage"><img class="soc-img" src="${socFace(W.length ? "laugh" : "hello")}" alt="${esc(socName())}"><div class="soc-bubble">${W.length ? "또 왔군요! 지난 생각 지도를 다시 볼 수도 있고, 처음부터 다시 산책할 수도 있어요. 대답이 달라지면 질문도 달라져요." : esc(socText(SOC.hello))}</div></div>
+      <div class="soc-stage"><img class="soc-img" data-f="${W.length ? "laugh" : "hello"}" src="${socFace(W.length ? "laugh" : "hello")}" alt="${esc(socName())}"><div class="soc-bubble">${W.length ? "또 왔군요! 지난 생각 지도를 다시 볼 수도 있고, 처음부터 다시 산책할 수도 있어요. 대답이 달라지면 질문도 달라져요." : esc(socText(SOC.hello))}</div></div>
       <button class="soc-start" id="socStart">${SOC_IC.mic}<span>${W.length ? "다시 산책하기" : "생각 산책 시작"}</span></button>
       ${W.length ? `<div class="soc-past">${W.slice(0, 5).map((m, i) => `<button class="go ghost" data-w="${i}">생각 지도 · ${esc(new Date(m.t).toLocaleDateString("ko-KR", {month: "numeric", day: "numeric"}))}</button>`).join("")}</div>` : ""}
       <div class="note" style="text-align:center">이번 호 사회 기사 「${esc(SOC.fromTitle || "")}」와 이어져요. 말한 내용은 다음 질문을 만드는 데만 쓰고 서버에 남기지 않아요. 대화와 생각 지도는 이 기기에만 저장돼요.</div></div>`;
@@ -1930,11 +1931,11 @@ function socInit(){
     const log = $("#socLog"); if (!log) return null;
     log.querySelectorAll(".soc-msg.cur").forEach(x => x.classList.remove("cur"));
     const d = document.createElement("div"); d.className = "soc-msg nova cur soc-new";
-    d.innerHTML = `<img class="soc-av" src="${socFace(o.face)}" alt="${esc(socName())}"><div class="soc-bub">${o.react ? `<p class="soc-react">${esc(o.react)}</p>` : ""}${o.q ? `<p class="soc-q">${esc(o.q)}</p>` : ""}${o.tool ? `<span class="soc-tool">생각 도구 · ${esc(o.tool)}</span>` : ""}</div>`;
+    d.innerHTML = `<img class="soc-av" data-f="${esc(o.face || "listen")}" src="${socFace(o.face)}" alt="${esc(socName())}"><div class="soc-bub">${o.react ? `<p class="soc-react">${esc(o.react)}</p>` : ""}${o.q ? `<p class="soc-q">${esc(o.q)}</p>` : ""}${o.tool ? `<span class="soc-tool">생각 도구 · ${esc(o.tool)}</span>` : ""}</div>`;
     log.appendChild(d); scrollTo($("#socCtl") || d); return d;
   };
   const meMsg = (t) => { const log = $("#socLog"); const d = document.createElement("div"); d.className = "soc-msg me soc-new"; d.innerHTML = `<div class="soc-bub">${esc(t)}</div>`; log.appendChild(d); return d; };
-  const waitMsg = () => { const log = $("#socLog"); log.querySelectorAll(".soc-msg.cur").forEach(x => x.classList.remove("cur")); const d = document.createElement("div"); d.className = "soc-msg nova cur soc-wait soc-new"; d.innerHTML = `<img class="soc-av" src="${socFace("think")}" alt="${esc(socName())}"><div class="soc-bub">${esc(socName())}${esc(socGa())} 생각하는 중이에요<span class="dots"><i></i><i></i><i></i></span></div>`; log.appendChild(d); scrollTo(d); return d; };
+  const waitMsg = () => { const log = $("#socLog"); log.querySelectorAll(".soc-msg.cur").forEach(x => x.classList.remove("cur")); const d = document.createElement("div"); d.className = "soc-msg nova cur soc-wait soc-new"; d.innerHTML = `<img class="soc-av" data-f="think" src="${socFace("think")}" alt="${esc(socName())}"><div class="soc-bub">${esc(socName())}${esc(socGa())} 생각하는 중이에요<span class="dots"><i></i><i></i><i></i></span></div>`; log.appendChild(d); scrollTo(d); return d; };
   const chips = (L) => { const c = $("#socChips"); if (!c) return; c.innerHTML = (L || []).map(t => `<button>${esc(t)}</button>`).join(""); c.querySelectorAll("button").forEach(b => b.onclick = () => socAnswer({text: b.textContent, chip: true})); };
   const micState = (on, label) => { const m = $("#socMic"); if (m) m.disabled = !on; if (label && $("#socMicL")) $("#socMicL").textContent = label; };
   const listen = () => {
@@ -2011,6 +2012,14 @@ function socInit(){
     const s1 = SOC.steps[0]; st.q = s1.q; st.tool = s1.tool || "";
     ui(); novaMsg({face: "curious", react: socText(SOC.hello), q: s1.q, tool: s1.tool}); chips(s1.branches.map(b => b.label));
   }
+  // 마스코트를 바꾸면(친구 바꾸기) 생각 산책의 그림·이름도 바로 바꿔요: 첫 화면은 다시 그리고, 대화 중이면 그림만 바꿔요
+  if (!socInit.on) { socInit.on = true; window.addEventListener("nova-msc", () => {
+    const box = $("#socBox"); if (!box) return;
+    box.querySelectorAll("img[data-f]").forEach(i => { i.src = socFace(i.dataset.f); i.alt = socName(); });
+    const k = box.querySelector(".soc-head .kicker"); if (k) k.textContent = socText(SOC.title || "노바와 생각 산책");
+    const sub = box.querySelector(".soc-sub"); if (sub) sub.textContent = `${socName()}${socGa()} 글로 묻고, 나는 마이크를 눌러 말로 대답해요. 질문은 다섯 개, 5분쯤 걸려요. 정답은 없어요.`;
+    const hb = box.querySelector(".soc-stage .soc-bubble"); if (hb && !socWalks().length) hb.textContent = socText(SOC.hello);
+  }); }
   home();
 }
 async function socMap(T, end){   // 생각 지도: 질문 서버가 아이 말을 보고 쓰고, 안 되면 대본의 칭찬·빈틈 문장으로 만들어요
@@ -2032,7 +2041,7 @@ async function socMap(T, end){   // 생각 지도: 질문 서버가 아이 말�
 }
 function socMapHtml(m, alone){
   const endTxt = {changed: "새 질문을 만나 생각을 다듬었어요.", firm: "처음 생각을 지키며 까닭을 또렷하게 말했어요.", brave: "모르겠다고 솔직하게 말하면서도 끝까지 함께 걸었어요."}[m.end] || "";
-  return `<div class="soc-map"><div class="soc-done"><img src="${socFace("praise")}" alt=""><div><div class="kicker">생각 지도 · ${new Date(m.t).toLocaleDateString("ko-KR")}</div><h3>${esc(m.topic || SOC.topic)}</h3></div></div>
+  return `<div class="soc-map"><div class="soc-done"><img data-f="praise" src="${socFace("praise")}" alt=""><div><div class="kicker">생각 지도 · ${new Date(m.t).toLocaleDateString("ko-KR")}</div><h3>${esc(m.topic || SOC.topic)}</h3></div></div>
     <ol class="soc-path">${(m.turns || []).map(t => `<li><span><b>${esc(t.tool || "")}</b>${t.q ? `<i>${esc(t.q)}</i>` : ""}${esc(t.a || t.quote || t.label || "")}</span></li>`).join("")}</ol>
     <div class="soc-fb good"><b>잘한 점</b><ul>${(m.good || []).map(g => `<li>${esc(g)}</li>`).join("")}${endTxt ? `<li>${esc(endTxt)}</li>` : ""}</ul></div>
     ${m.hole ? `<div class="soc-fb hole"><b>한 번 더 생각해 볼 곳</b>${esc(m.hole)}</div>` : ""}
@@ -2740,6 +2749,7 @@ const MSC = (() => {
     peek.innerHTML = (im ? `<img src="${esc(im.peek || im.idle)}" alt=""${im.peek ? ' style="transform:scaleX(-1)"' : ""}>` : c.art("open", "12 2 76 70")) + "부르기";
     imgPose();
     btn.setAttribute("aria-label", `마스코트 ${c.name}: 어디로 갈지 골라요`);
+    try { window.dispatchEvent(new CustomEvent("nova-msc", {detail: c.id})); } catch(e) {}   // 생각 산책 질문 친구도 바로 바꿔요(2026-12-02)
   }
   function pose(){
     const k = root.classList;

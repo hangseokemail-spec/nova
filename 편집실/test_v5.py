@@ -1059,6 +1059,8 @@ async def test_socrates(br, vp, name):
             ok(f"[{name}] 생각 산책: 노바 표정 그림 10장 모두 열림, 녹음 없음", len(faces) == 10 and all(faces) and not await pg.evaluate("'audio' in window.__NOVA_SOC__.data"), f"{len(faces)}장, {faces.count(False)}장 안 열림")
         if mode == "서버 없음":   # 마스코트를 바꾸면 질문 친구도 바뀌어요(2026-12-02): 탕탕은 동작 그림, 펭은 편집부 그림(SVG)
             await pg.click("#mscBtn"); await pg.click("#mscMenu [data-mpick]"); await pg.click('#mscMenu [data-mch="tang"]'); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
+            himg = await pg.get_attribute(".soc-stage .soc-img", "src"); hk = await pg.inner_text(".soc-head .kicker")
+            ok(f"[{name}] 생각 산책: 첫 화면에서 친구를 바꾸면 그림·이름이 바로 바뀜", "tang_" in (himg or "") and "탕탕과" in hk, f"{(himg or '')[-22:]} {hk!r}")
         await pg.click("#socStart"); await pg.wait_for_selector(".soc-msg.nova .soc-q")
         if mode == "서버 없음":
             av = await pg.get_attribute(".soc-msg.nova.cur .soc-av", "src"); hello = await pg.inner_text(".soc-msg.nova.cur .soc-react")
