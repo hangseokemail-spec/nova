@@ -241,6 +241,30 @@
    "big": false,
    "hidden": false,
    "icon": "3호"
+  },
+  {
+   "id": "soc_walk1",
+   "cat": "생각하기·참여",
+   "name": "할아버지와 첫 산책",
+   "desc": "소크라테스 할아버지와 다섯 질문 생각 산책을 처음 끝까지",
+   "type": "socWalks",
+   "goal": 1,
+   "since": "2026-12-02T18:00:00+09:00",
+   "big": false,
+   "hidden": false,
+   "icon": "산책"
+  },
+  {
+   "id": "soc_walk3",
+   "cat": "생각하기·참여",
+   "name": "아테네 시장 단골",
+   "desc": "소크라테스 할아버지와 생각 산책을 세 번 끝까지",
+   "type": "socWalks",
+   "goal": 3,
+   "since": "2026-12-02T18:00:00+09:00",
+   "big": true,
+   "hidden": false,
+   "icon": "3번"
   }
  ]
 }

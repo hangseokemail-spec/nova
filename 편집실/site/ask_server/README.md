@@ -28,6 +28,17 @@ curl -fsSL "https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8
 
 ---
 
+## 서버 갱신하기 (2026-12-02: 소크라테스와 생각 산책)
+
+아래 **한 줄**을 브라우저 SSH 창에 붙여 넣으면 새 `nova_ask.py`를 받아 서비스를 다시 켜요. API 키·서아 확인 암호·별점은 그대로 남아요.
+
+```bash
+B="https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/nova_ask.py" -o /opt/nova-ask-src/nova_ask.py && sudo bash /opt/nova-ask-src/install.sh && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://hangseokemail-spec.github.io' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
+```
+
+- 마지막 줄에 `{"k": "b", ...}`가 보이면 성공이에요. 이 화면을 복사해 Claude에게 보내 주세요.
+- 새 주소: `POST /ask/socrates` (대답 고르기 `pick`, 생각 지도 `mode: map`). 횟수 상한은 질문과 따로예요(`NOVA_SOC_PER_IP_HOUR` 기본 60, `NOVA_SOC_DAILY_MAX` 기본 600). 대화 내용은 기록에 남기지 않아요(글자 수와 고른 갈래만).
+
 ## 서버 갱신하기 (이미 설치한 서버에 새 기능 넣기: 서아 별점)
 
 이미 설치한 서버는 아래 **한 줄**을 브라우저 SSH 창에 붙여 넣으면 돼요. 새 `nova_ask.py`·`install.sh`·서비스 파일을 받고, 서비스를 다시 켠 뒤, 서아 확인 암호를 물어봐요(화면에 보이지 않게 두 번 입력).

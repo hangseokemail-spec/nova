@@ -701,7 +701,8 @@ async def test_ach_data(br, vp, name):
     vis = await pg.eval_on_selector_all("#achv .badge[data-aid]", "es => es.map(e => e.dataset.aid)")
     newtag = await pg.eval_on_selector_all("#achv .badge .newach", "es => es.length")
     total = len(vis) + len(await pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('nova-1')).ach || {})"))
-    ok(f"[{name}] since가 지나면 데이터 업적 {len(AD)}개가 보이고 '새 업적' 띠지", all(a["id"] in vis for a in AD) and newtag >= len(AD) and total == 60 + len(AD), f"보이는 것 {len(vis)}, 띠지 {newtag}, 전체 {total}")
+    ADv = [a for a in AD if a.get("since", "") <= "2026-11-28T10:00:00+09:00"]   # 시험 시계(11/28 10시)보다 since가 늦은 업적(12/2 소크라테스)은 아직 안 보여요
+    ok(f"[{name}] since가 지나면 데이터 업적 {len(ADv)}개가 보이고(늦은 since {len(AD) - len(ADv)}개는 숨음) '새 업적' 띠지", all(a["id"] in vis for a in ADv) and not any(a["id"] in vis for a in AD if a not in ADv) and newtag >= len(ADv) and total == 60 + len(ADv), f"보이는 것 {len(vis)}, 띠지 {newtag}, 전체 {total}")
     await pg.evaluate("document.querySelector('[data-aid=\"quiz_correct_20\"]').scrollIntoView({block:'center'})"); await pg.wait_for_timeout(100)
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_ach_new.png"))
     prog = await pg.inner_text('[data-aid="quiz_correct_20"] .bnum')
@@ -1039,6 +1040,45 @@ async def test_mascot_drag(br, vp, name):
     ok(f"[{name}] 마스코트 끌기: 가로 넘침·콘솔 오류 없음", await overflow(pg) <= 0 and not errs, "; ".join(errs[:3]))
     await ctx.close()
 
+FAKE_SR = """window.SpeechRecognition = window.webkitSpeechRecognition = class { start(){ const s = this; setTimeout(() => { const r = [[{transcript: window.__say || '오래 써서 정이 들었어요'}]]; r[0].isFinal = true; s.onresult && s.onresult({results: r}); setTimeout(() => s.onend && s.onend(), 20); }, 40); } stop(){} abort(){} };
+window.NOVA_SOC_FAST = true;"""
+
+async def test_socrates(br, vp, name):
+    # 소크라테스와 생각 산책(2026-12-02): 녹음 28개·그림 3장, 마이크로 대답(가짜 음성 인식)·단추·글, 생각 지도, 업적, 질문 서버 있을 때와 없을 때
+    for mode, url in (("서버", f"http://127.0.0.1:{ASKPORT}/ask"), ("서버 없음", "")):
+        ctx, pg, errs = await new_page(br, vp, ask_url=url)
+        await ctx.add_init_script(FAKE_SR)
+        await pg.goto(BASE + "?d=" + CUR + "#quiz"); await pg.wait_for_selector("#socStart")
+        await pg.evaluate("window.NOVA_MSC_CALM = true")
+        if mode == "서버":
+            n_au = await pg.evaluate("Object.keys(window.__NOVA_SOC__.data.audio || {}).length")
+            heads = await pg.evaluate("""Promise.all(Object.values(window.__NOVA_SOC__.data.audio).map(u => fetch(u, {method: 'HEAD'}).then(r => r.ok).catch(() => false)))""")
+            imgok = await pg.eval_on_selector(".soc-img", "i => i.complete && i.naturalWidth > 0")
+            ok(f"[{name}] 소크라테스: 녹음 28개 모두 열림·할아버지 그림", n_au == 28 and all(heads) and imgok, f"{n_au}, {heads.count(False)}개 안 열림")
+        await pg.click("#socStart"); await pg.wait_for_timeout(300)
+        await pg.click("#socMic"); await pg.wait_for_timeout(800)
+        first = await pg.evaluate("window.__NOVA_SOC__.st.turns.map(t => t.id + t.k)")
+        await pg.evaluate("document.querySelector('#socPick').open = true")
+        await pg.click('#socOpts [data-k="a"]'); await pg.wait_for_timeout(300)
+        await pg.fill("#socTxt", "물건 가격표에 정해져 있어요"); await pg.click("#socSend"); await pg.wait_for_timeout(900)
+        await pg.click('#socOpts [data-k="a"]'); await pg.wait_for_timeout(300)
+        await pg.click('#socOpts [data-k="b"]'); await pg.wait_for_selector(".soc-map", timeout=8000)
+        turns = await pg.evaluate("window.__NOVA_SOC__.st.turns.map(t => t.id + t.k)")
+        mp = await pg.inner_text(".soc-map")
+        saved = await pg.evaluate("(() => { try { return Object.values(JSON.parse(localStorage.getItem('nova-1') || '{}').soc || {}).length } catch(e) { return -1 } })()")
+        ok(f"[{name}] 소크라테스({mode}): 말로 대답→갈래(s1b), 다섯 질문 뒤 생각 지도(잘한 점·생각해 볼 곳·도구·질문)·기기에 저장",
+           first == ["s1b"] and turns == ["s1b", "s2a", "s3b", "s4a", "s5b"] and all(k in mp for k in ("잘한 점", "한 번 더 생각해 볼 곳", "오늘의 생각 도구", "집에서 이야기해 볼 질문")) and saved >= 1,
+           f"{first} {turns} 저장 {saved}")
+        if mode == "서버":
+            ok(f"[{name}] 소크라테스: 생각 지도를 질문 서버가 씀(시험 서버의 가짜 답)", "(시험)" in mp, mp[:80].replace("\n", " "))
+        await pg.wait_for_timeout(400)
+        ach = await pg.evaluate("(() => { try { const s = JSON.parse(localStorage.getItem('nova-1') || '{}'); return JSON.stringify(s.ach || s.achDone || {}).includes('soc_walk1') } catch(e) { return false } })()")
+        ok(f"[{name}] 소크라테스({mode}): 업적 '할아버지와 첫 산책'", ach)
+        await pg.click("#socArt"); await pg.wait_for_timeout(400)
+        on = await pg.evaluate("location.hash")
+        ok(f"[{name}] 소크라테스({mode}): '기사 읽으러 가기' → 사람 탭, 콘솔 오류 없음", "people" in on and not errs, f"{on} {errs[:2]}")
+        await ctx.close()
+
 async def test_mascot_trait(br, vp, name):
     # 성격 있는 그림 친구(2026-11-27): 몰리(수줍음)·몽글(다정한 응원)·탕탕(넘치는 에너지)
     ctx, pg, errs = await new_page(br, vp, clock=True)
@@ -1055,7 +1095,8 @@ async def test_mascot_trait(br, vp, name):
     c1 = await pg.get_attribute("#mascot", "class")
     await pg.clock.run_for(2500); await pg.wait_for_timeout(80)
     seen = c1 + " " + await pg.get_attribute("#mascot", "class")
-    await pg.clock.run_for(4000); await pg.wait_for_timeout(80); seen += " " + await pg.get_attribute("#mascot", "class")
+    for _ in range(4):   # 넓은 화면에선 걷는 길이 길어 멈칫이 늦게 와요(2026-12-02: 표본을 더 봄)
+        await pg.clock.run_for(2000); await pg.wait_for_timeout(80); seen += " " + await pg.get_attribute("#mascot", "class")
     ok(f"[{name}] 마스코트 성격: 몰리는 조심조심(멈칫·두 손 모으기)", "walk" in c1 and ("a-startle" in seen or "a-fidget" in seen), seen)
     await pg.clock.run_for(30000); await pg.wait_for_timeout(300)
     await pick("mongle")
@@ -1113,6 +1154,7 @@ async def main():
                 await test_mascot_move(br, vp, name)
                 await test_mascot_drag(br, vp, name)
                 await test_mascot_trait(br, vp, name)
+                await test_socrates(br, vp, name)
             await test_figimg(br)
             await test_inline(br)
             await br.close()

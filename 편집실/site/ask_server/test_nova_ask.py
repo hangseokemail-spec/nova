@@ -204,6 +204,47 @@ class T(unittest.TestCase):
         self.assertEqual(got["b"]["messages"], [{"role": "user", "content": "질문이에요"}])
         self.assertIn("4학년", got["b"]["system"]); self.assertIn("고릴라 기사", got["b"]["system"])
 
+    # ---------- 소크라테스 대화(2026-12-02) ----------
+    OPTS = [{"k": "a", "label": "바꿀래요", "hint": "바꾼다, 새 거, 깨끗"}, {"k": "b", "label": "정들어서 안 바꿔요", "hint": "추억, 정, 오래 써서"},
+            {"k": "e", "label": "모르겠어요", "hint": "모르겠다, 글쎄"}]
+
+    def test_socrates_pick_local(self):
+        c, h, j = req(self.port, "POST", "/ask/socrates", json.dumps({"mode": "pick", "q": "바꾸겠니?", "a": "음 오래 써서 정이 들었어요", "options": self.OPTS}))
+        self.assertEqual(c, 200); self.assertEqual(j["k"], "b"); self.assertEqual(h.get("Access-Control-Allow-Origin"), GH)
+        c, _, j = req(self.port, "POST", "/ask/socrates", json.dumps({"mode": "pick", "q": "바꾸겠니?", "a": "하늘이 파래요", "options": self.OPTS}))
+        self.assertEqual(j["k"], "e")   # 알 수 없으면 '모르겠어요' 갈래
+        c, _, j = req(self.port, "POST", "/ask/socrates", json.dumps({"mode": "pick", "q": "x", "a": "y", "options": [{"k": "a; drop", "label": "x"}]}))
+        self.assertEqual(c, 400)
+
+    def test_socrates_map_and_origin(self):
+        turns = [{"q": "바꾸겠니?", "a": "안 바꿔요", "label": "정들어서"}, {"q": "왜?", "a": "", "label": "마음이 달라져서"}]
+        c, _, j = req(self.port, "POST", "/ask/socrates", json.dumps({"mode": "map", "topic": "보유 효과", "turns": turns}))
+        self.assertEqual(c, 200); self.assertEqual(len(j["good"]), 2); self.assertTrue(j["tool"])
+        c, _, _ = req(self.port, "POST", "/ask/socrates", json.dumps({"mode": "map", "turns": turns}), origin="https://evil.example")
+        self.assertEqual(c, 403)
+        c, _, _ = req(self.port, "OPTIONS", "/ask/socrates")
+        self.assertEqual(c, 204)
+
+    def test_socrates_api_format(self):
+        """소크라테스 고르기도 서버에 고정한 규칙으로 부르고, 모르는 갈래 기호가 오면 버려요."""
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        got = {}
+        class F(BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def do_POST(self):
+                got["b"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                out = json.dumps({"content": [{"type": "text", "text": '{"k":"zz","quote":"오래 써서"}'}]}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
+        fs = HTTPServer(("127.0.0.1", 0), F); threading.Thread(target=fs.handle_request, daemon=True).start()
+        old = N.API_URL; N.API_URL = f"http://127.0.0.1:{fs.server_address[1]}/v1/messages"
+        os.environ.update({"NOVA_FAKE": "0", "ANTHROPIC_API_KEY": "test-not-a-real-key"})
+        try:
+            out = N.soc_pick("바꾸겠니?", "오래 써서 정들었어요", self.OPTS)
+        finally:
+            N.API_URL = old; os.environ["NOVA_FAKE"] = "1"; os.environ.pop("ANTHROPIC_API_KEY"); fs.server_close()
+        self.assertIn("분류하는 도우미", got["b"]["system"]); self.assertEqual(got["b"]["thinking"], {"type": "between_tools"})
+        self.assertEqual(out["k"], "b")   # 'zz'는 갈래에 없어서 낱말 맞추기로 되돌아감
+
     def test_health_and_404(self):
         c, _, j = req(self.port, "GET", "/ask/health")
         self.assertEqual(c, 200); self.assertTrue(j["ok"]); self.assertFalse(j["key"])

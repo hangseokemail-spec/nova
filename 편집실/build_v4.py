@@ -326,7 +326,7 @@ SITE_URL = "https://hangseokemail-spec.github.io/nova/"
 
 # 데이터 업적(editions/achievements.json, 저장소 것이 원본): 조립 때 검사하고 사이트에 복사, 한 파일 미리보기에는 내장
 ACH_TYPES = {"stamps", "longReads", "issuesComplete", "termTaps", "thinkReads", "tabFirst", "tabCount", "allTabsInIssue", "pastIssueReads",
-             "onTimeStreak", "onTimeTotal", "crowns", "quizPlays", "quizCorrect", "quizPerfect", "mathPerfect", "quizPerfectTotal", "quizPerfectLevels",
+             "onTimeStreak", "onTimeTotal", "crowns", "quizPlays", "quizCorrect", "socWalks", "quizPerfect", "mathPerfect", "quizPerfectTotal", "quizPerfectLevels",
              "simUsed", "starsGiven", "questions", "psytest", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue", "readDays", "readWeekdays"}
 ACH_ARG = {"tabFirst", "tabCount", "quizPerfect", "mathPerfect", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue"}
 ACH_CATS = {"많이 읽기", "깊이 읽기", "다양하게 읽기", "꾸준히 읽기", "두뇌 놀이", "생각하기·참여", "숨은 업적", "특별 업적", "many", "deep", "wide", "steady", "brain", "join", "secret", "special"}

@@ -309,6 +309,31 @@ def _uri(p): return "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").r
 from datetime import datetime as _dtv, timezone as _tzv, timedelta as _tdv
 VER = _dtv.now(_tzv(_tdv(hours=9))).strftime("%Y.%m.%d-%H%M")   # 버전: 조립한 한국 시각(화면 맨 아래에 보여 줌)
 
+# 소크라테스와 생각 산책(2026-12-02): final/socrates.json + 녹음 assets/audio/soc/n<호>/<대사id>.mp3 + 할아버지 그림 assets/img/socrates/
+SOC = L("socrates.json")
+SOC_AUD = os.path.join(ROOT, "assets", "audio", "soc", f"n{ISSUE['no']}")
+SOC_IMG = os.path.join(ROOT, "assets", "img", "socrates")
+if SOC:
+    _ids = ["intro", "s1q", "closing", "retry"] + [s["id"] + b["k"] for s in SOC["steps"] for b in s["branches"]] + ["end_" + e["k"] for e in SOC["endings"]]
+    _miss = [i for i in _ids if not os.path.exists(os.path.join(SOC_AUD, i + ".mp3"))]
+    print("소크라테스 대사", len(_ids), "개 | 녹음 없는 대사:", _miss or "없음")
+    os.makedirs(os.path.join(SITE, "assets", "audio", "soc", f"n{ISSUE['no']}"), exist_ok=True); os.makedirs(os.path.join(SITE, "assets", "img", "socrates"), exist_ok=True)
+    for i in _ids:
+        f = os.path.join(SOC_AUD, i + ".mp3")
+        if os.path.exists(f): shutil.copy(f, os.path.join(SITE, "assets", "audio", "soc", f"n{ISSUE['no']}", i + ".mp3"))
+    for n in ("talk", "listen", "praise"): shutil.copy(os.path.join(SOC_IMG, n + ".png"), os.path.join(SITE, "assets", "img", "socrates", n + ".png"))
+def soc_data(embed):
+    if not SOC: return None
+    d = json.loads(json.dumps(SOC, ensure_ascii=False)); d.pop("voice", None)
+    ids = ["intro", "s1q", "closing", "retry"] + [s["id"] + b["k"] for s in SOC["steps"] for b in s["branches"]] + ["end_" + e["k"] for e in SOC["endings"]]
+    au = {}
+    for i in ids:
+        f = os.path.join(SOC_AUD, i + ".mp3")
+        if os.path.exists(f): au[i] = f"assets/audio/soc/n{ISSUE['no']}/{i}.mp3" if embed else "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
+    d["audio"] = au
+    d["img"] = {n: (f"assets/img/socrates/{n}.png" if embed else "data:image/png;base64," + base64.b64encode(open(os.path.join(SOC_IMG, n + ".png"), "rb").read()).decode()) for n in ("talk", "listen", "praise")}
+    return d
+
 def data(embed):
     src = (lambda p: "assets/img/" + os.path.basename(p)) if embed else _uri
     arts = json.loads(json.dumps(A, ensure_ascii=False))
@@ -323,7 +348,7 @@ def data(embed):
       "newsQuiz": NQ, "mathQuiz": math_q["levels"],
       "quizNote": "수학 퀴즈는 이번 호 수학 기사 두 편(지도 칠하기, 꺾은선그래프)과 4학년 2학기 범위(분수·소수의 덧셈과 뺄셈, 삼각형, 다각형)에서 냈어요. 아빠가 문제 파일을 주시면 거기에 맞춰요.",
       "sudoku": sud, "video": VIDEO, "askPrompt": ASK, "askExample": "예: 소행성은 왜 공처럼 둥글지 않고 울퉁불퉁한가요?",
-      "sims": SIMS, "embed": embed,
+      "sims": SIMS, "embed": embed, **({"socrates": soc_data(embed)} if SOC else {}),
       **({} if embed or ACH_DATA is None else {"achData": ACH_DATA}),
       **({} if embed else {"issuesIndex": [{k: v for k, v in x.items() if k != "file"} for x in idx["issues"]], "siteUrl": SITE_URL}),
       "images": {k: src(p) for k, p in IMAGES.items() if not k.startswith("cover_")},
@@ -355,7 +380,7 @@ SITE_URL = "https://hangseokemail-spec.github.io/nova/"
 
 # 데이터 업적(editions/achievements.json, 저장소 것이 원본): 조립 때 검사하고 사이트에 복사, 한 파일 미리보기에는 내장
 ACH_TYPES = {"stamps", "longReads", "issuesComplete", "termTaps", "thinkReads", "tabFirst", "tabCount", "allTabsInIssue", "pastIssueReads",
-             "onTimeStreak", "onTimeTotal", "crowns", "quizPlays", "quizCorrect", "quizPerfect", "mathPerfect", "quizPerfectTotal", "quizPerfectLevels",
+             "onTimeStreak", "onTimeTotal", "crowns", "quizPlays", "quizCorrect", "socWalks", "quizPerfect", "mathPerfect", "quizPerfectTotal", "quizPerfectLevels",
              "simUsed", "starsGiven", "questions", "psytest", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue", "readDays", "readWeekdays"}
 ACH_ARG = {"tabFirst", "tabCount", "quizPerfect", "mathPerfect", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue"}
 ACH_CATS = {"많이 읽기", "깊이 읽기", "다양하게 읽기", "꾸준히 읽기", "두뇌 놀이", "생각하기·참여", "숨은 업적", "특별 업적", "many", "deep", "wide", "steady", "brain", "join", "secret", "special"}
