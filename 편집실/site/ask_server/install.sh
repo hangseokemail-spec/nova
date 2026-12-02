@@ -111,7 +111,8 @@ cmd_install() {
   echo "80번: ${o80:-비어 있음} / 443번: ${o443:-비어 있음}"
   mode=""
   # 이미 Caddy가 443에서 이 주소를 맡고 있으면(다른 프로그램이 80을 써도) https 설정은 건드리지 않고 서버 프로그램만 바꿔요
-  if [ "$o443" = "caddy" ] && grep -q "$DOMAIN" /etc/caddy/Caddyfile 2>/dev/null; then
+  # (Caddyfile이 다른 파일을 import 해도 찾도록 /etc/caddy 전체를 봐요)
+  if [ "$o443" = "caddy" ] && grep -rqs "$DOMAIN" /etc/caddy/; then
     echo "Caddy가 이미 https($DOMAIN)를 맡고 있어요. 서버 프로그램만 새로 깔게요."
     NOVA_NO_HTTPS=1; o80=""; o443=""
   fi
