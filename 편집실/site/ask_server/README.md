@@ -33,7 +33,7 @@ curl -fsSL "https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8
 아래 **한 줄**을 브라우저 SSH 창에 붙여 넣으면 새 `nova_ask.py`를 받아 서비스를 다시 켜요. API 키·서아 확인 암호·별점은 그대로 남아요.
 
 ```bash
-B="https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/nova_ask.py" -o /opt/nova-ask-src/nova_ask.py && sudo bash /opt/nova-ask-src/install.sh && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
+B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/nova_ask.py" -o /opt/nova-ask-src/nova_ask.py && sudo bash /opt/nova-ask-src/install.sh && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
 ```
 
 - 마지막 줄에 `{"k": "b", ...}`가 보이면 성공이에요. 이 화면을 복사해 Claude에게 보내 주세요.
