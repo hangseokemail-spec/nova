@@ -112,7 +112,8 @@ class T(unittest.TestCase):
         self.assertEqual(titles, ["고릴라 기사", "x" * 80])   # 제목은 글자열만, 80자로 자름
 
     def test_claude_origins(self):
-        for o in ("https://claude.ai", "https://abc-123.claudeusercontent.com"):
+        for o in ("https://claude.ai", "https://abc-123.claudeusercontent.com", "https://seoks.app", "https://nova.seoks.app"):
+            self.lim.hits.clear(); self.lim.day_count = 0
             c, h, j = req(self.port, "POST", "/ask", json.dumps({"q": "질문"}), origin=o)
             self.assertEqual(c, 200, o); self.assertEqual(h.get("Access-Control-Allow-Origin"), o)
 
