@@ -28,6 +28,14 @@ curl -fsSL "https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8
 
 ---
 
+## 갱신 한 줄이 '80·443을 MainThread가 쓰고 있어요'로 멈췄을 때 (2026-12-02)
+
+서버에 남아 있던 옛 install.sh가 80번을 다른 프로그램이 쓰는 것을 보고 멈춘 거예요(443은 이미 Caddy가 맡고 있어 https는 괜찮아요). 새 `nova_ask.py`와 허용 주소는 이미 들어가 있으니, 아래 한 줄로 설치 스크립트를 새것으로 바꾸고 서버 프로그램만 바꿔 다시 켜요. Caddy·80번 프로그램은 건드리지 않아요.
+
+```bash
+B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/install.sh?v=$(date +%s)" -o /tmp/nova_install.sh && grep -qF 'NOVA_NO_HTTPS=1; o80=' /tmp/nova_install.sh && sudo cp /tmp/nova_install.sh /opt/nova-ask-src/install.sh; sudo install -m 644 /opt/nova-ask-src/nova_ask.py /opt/nova-ask/nova_ask.py && sudo systemctl restart nova-ask && sleep 2 && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
+```
+
 ## 서버 갱신하기 (2026-12-02: 소크라테스와 생각 산책)
 
 아래 **한 줄**을 브라우저 SSH 창에 붙여 넣으면 새 `nova_ask.py`를 받아(저장소가 비공개라 seoks.app에서 받아요) 서비스를 다시 켜요. 새 사이트 주소(seoks.app)에서 오는 질문·별점도 받게 `/etc/nova-ask.env`에 허용 주소를 한 줄 더해요(이미 그 줄이 있으면 그대로 둬요). API 키·서아 확인 암호·별점은 그대로 남아요.
