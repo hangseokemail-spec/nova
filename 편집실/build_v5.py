@@ -329,7 +329,7 @@ def soc_data(embed):
     au = {}
     for i in ids:
         f = os.path.join(SOC_AUD, i + ".mp3")
-        if os.path.exists(f): au[i] = f"assets/audio/soc/n{ISSUE['no']}/{i}.mp3" if embed else "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
+        if os.path.exists(f): au[i] = f"assets/audio/soc/n{ISSUE['no']}/{i}.mp3?v=" + __import__("hashlib").md5(open(f, "rb").read()).hexdigest()[:8] if embed else "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
     d["audio"] = au
     d["img"] = {n: (f"assets/img/socrates/{n}.png" if embed else "data:image/png;base64," + base64.b64encode(open(os.path.join(SOC_IMG, n + ".png"), "rb").read()).decode()) for n in ("talk", "listen", "praise")}
     return d

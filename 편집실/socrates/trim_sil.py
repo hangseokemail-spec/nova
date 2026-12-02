@@ -19,5 +19,7 @@ while i<n:
     i=j
 y=np.concatenate([x[a*win:b*win] for a,b in keep]+[x[n*win:]])
 w=wave.open(tmp,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(y.tobytes()); w.close()
-subprocess.run(["ffmpeg","-loglevel","error","-y","-i",tmp,"-ac","1","-b:a","56k",dst],check=True); os.remove(tmp)
-print(os.path.basename(src), round(len(x)/sr,1), "->", round(len(y)/sr,1))
+# 2026-12-02 편집인: "할아버지 말이 살짝 느려 답답해" → 높이는 그대로 두고 1.15배 빠르게(TEMPO로 바꿀 수 있어요)
+TEMPO=os.environ.get("TEMPO","1.15")
+subprocess.run(["ffmpeg","-loglevel","error","-y","-i",tmp,"-filter:a","atempo="+TEMPO,"-ac","1","-b:a","56k",dst],check=True); os.remove(tmp)
+print(os.path.basename(src), round(len(x)/sr,1), "->", round(len(y)/sr/float(TEMPO),1))
