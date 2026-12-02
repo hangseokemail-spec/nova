@@ -820,45 +820,60 @@ article.art{position:relative}
 }
 @media(max-width:899px){body.cover-mode .msc-menu{top:166px;bottom:auto;max-height:calc(100vh - 180px)} body.cover-mode .msc-peek{bottom:auto;top:110px}}
 @media (prefers-reduced-motion: reduce){.msc,.msc *,.mp *{animation:none!important;transition:none!important}}
-/* 소크라테스와 생각 산책(2026-12-02 편집인 요청): 미리 녹음한 할아버지 목소리 + 아이는 말로 대답(큰 마이크 단추 하나) */
+/* 노바와 생각 산책(2026-12-02 개편): 노바가 글로 묻고 아이는 말로 대답(큰 마이크 단추 하나), 대화는 글로 남아요 */
 .soc{margin:6px 0 26px}
 .soc-card{border:1px solid var(--ink);background:linear-gradient(180deg,#FBF8F1,#F4EEE2);padding:16px 16px 18px;position:relative}
 .soc-head .kicker{color:var(--red)}
 .soc-head h3{font-family:'Noto Serif KR',serif;font-size:21px;line-height:1.45;margin:4px 0 4px;word-break:keep-all}
 .soc-sub{font-family:'Noto Sans KR';font-size:13.5px;color:var(--gray);margin:0;word-break:keep-all}
 .soc-stage{display:flex;align-items:flex-end;gap:12px;margin:14px 0 6px}
-.soc-img{width:132px;height:132px;object-fit:contain;flex:0 0 auto;transition:transform .5s ease}
-.soc-img.talk{animation:socBob 2.4s ease-in-out infinite}
-@keyframes socBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.soc-bubble{position:relative;flex:1;background:#fff;border:1px solid #d9cfbd;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7;word-break:keep-all;box-shadow:0 2px 0 rgba(0,0,0,.04);min-height:60px}
-.soc-bubble:before{content:"";position:absolute;left:-9px;bottom:22px;border:8px solid transparent;border-right-color:#d9cfbd;border-left:0}
-.soc-bubble:after{content:"";position:absolute;left:-7px;bottom:23px;border:7px solid transparent;border-right-color:#fff;border-left:0}
-.soc-top{display:flex;justify-content:space-between;align-items:center;font-family:'Noto Sans KR';font-size:12.5px;color:var(--gray)}
+.soc-img{width:128px;height:128px;object-fit:contain;flex:0 0 auto}
+.soc-bubble{position:relative;flex:1;background:#fff;border:1px solid #d9cfbd;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.7;word-break:keep-all;min-height:60px}
+.soc-top{display:flex;justify-content:space-between;align-items:center;font-family:'Noto Sans KR';font-size:12.5px;color:var(--gray);margin-bottom:6px}
 .soc-dots{display:flex;gap:6px;align-items:center}
 .soc-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--red);display:inline-block}
 .soc-dots i.on{background:var(--red)}
-.soc-x,.soc-replay{background:none;border:0;color:var(--gray);font-family:'Noto Sans KR';font-size:12.5px;cursor:pointer;text-decoration:underline;padding:4px}
-.soc-replay{display:block;margin:2px 0 0 auto}
-.soc-me{margin:6px 0 0 auto;max-width:80%;background:#FDECE9;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:15.5px;line-height:1.6;word-break:keep-all;text-align:right}
-.soc-me small{display:block;font-family:'Noto Sans KR';font-size:11.5px;color:var(--gray)}
+.soc-x{background:none;border:0;color:var(--gray);font-family:'Noto Sans KR';font-size:12.5px;cursor:pointer;text-decoration:underline;padding:4px}
+.soc-log{display:flex;flex-direction:column;gap:12px}
+.soc-msg{display:flex;gap:10px;align-items:flex-end}
+.soc-msg.me{justify-content:flex-end}
+.soc-av{width:44px;height:44px;object-fit:contain;flex:0 0 auto;transition:width .35s ease,height .35s ease}
+.soc-msg.cur .soc-av{width:92px;height:92px}
+.soc-bub{background:#fff;border:1px solid #d9cfbd;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:16px;line-height:1.7;word-break:keep-all;max-width:calc(100% - 60px)}
+.soc-msg.me .soc-bub{background:#FDECE9;border-color:#f1c9c2;border-radius:16px 16px 4px 16px;max-width:82%}
+.soc-msg.me .soc-bub small{display:block;font-family:'Noto Sans KR';font-size:11.5px;color:var(--gray)}
+.soc-react{margin:0}
+.soc-q{margin:6px 0 0;font-weight:700;color:var(--ink);font-size:17px}
+.soc-react + .soc-q{border-top:1px dashed #e3d9c7;padding-top:6px}
+.soc-tool{display:inline-block;margin-top:6px;font-family:'Noto Sans KR';font-size:11.5px;color:#7A9A5B;border:1px solid #c9d8b8;border-radius:10px;padding:1px 8px}
+.soc-wait .soc-bub{color:var(--gray);font-family:'Noto Sans KR';font-size:14px}
+.soc-wait .dots i{width:5px;height:5px;border-radius:50%;background:var(--gray);display:inline-block;margin-left:3px;animation:socDot 1.4s ease-in-out infinite}
+.soc-wait .dots i:nth-child(2){animation-delay:.2s}.soc-wait .dots i:nth-child(3){animation-delay:.4s}
+@keyframes socDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.soc-new{animation:socIn .35s ease-out}
+@keyframes socIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.soc-live{margin:10px 0 0 auto;max-width:82%;background:#fff;border:1px dashed #e0a59c;border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:15.5px;line-height:1.6;word-break:keep-all;text-align:right;color:#6b5f55}
+.soc-live small{display:block;font-family:'Noto Sans KR';font-size:11.5px;color:var(--red)}
 .soc-mic-wrap{display:flex;flex-direction:column;align-items:center;margin:16px 0 4px}
 .soc-mic,.soc-start{border:0;cursor:pointer;font-family:'Noto Sans KR';font-weight:700}
 .soc-mic{width:88px;height:88px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #8f2620;position:relative}
 .soc-mic svg{width:40px;height:40px}
 .soc-mic:disabled{background:#cbbfae;box-shadow:0 4px 0 #a89c8b;cursor:default}
 .soc-mic.rec:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(200,55,45,.45);animation:socRing 1.8s ease-out infinite}
-@keyframes socRing{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.25);opacity:0}}
-.soc-mic-l{font-family:'Noto Sans KR';font-size:14px;font-weight:700;margin-top:10px;color:var(--ink)}
+@keyframes socRing{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.12);opacity:0}}
+.soc-mic-l{font-family:'Noto Sans KR';font-size:14px;font-weight:700;margin-top:10px;color:var(--ink);text-align:center}
 .soc-start{display:flex;align-items:center;gap:10px;margin:14px auto 6px;background:var(--red);color:#fff;font-size:17px;padding:14px 22px;border-radius:40px;box-shadow:0 4px 0 #8f2620}
-.soc-start svg{width:26px;height:26px}
-.soc-pick{margin-top:12px;font-family:'Noto Sans KR';font-size:13.5px}
+.soc-start svg{width:24px;height:24px}
+.soc-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.soc-chips:not(:empty):before{content:"말하기 어려우면 골라도 돼요";flex-basis:100%;text-align:center;font-family:'Noto Sans KR';font-size:12px;color:var(--gray)}
+.soc-chips button{border:1px solid var(--ink);background:#fff;padding:7px 12px;border-radius:20px;font-family:'Noto Sans KR';font-size:14px;cursor:pointer}
+.soc-chips button:hover{background:#FDECE9}
+.soc-pick{margin-top:10px;font-family:'Noto Sans KR';font-size:13.5px}
 .soc-pick summary{cursor:pointer;color:var(--gray);text-align:center}
-.soc-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.soc-opts button{border:1px solid var(--ink);background:#fff;padding:8px 12px;border-radius:20px;font-family:'Noto Sans KR';font-size:14px;cursor:pointer}
-.soc-opts button:hover{background:#FDECE9}
 .soc-type{display:flex;gap:6px;margin-top:10px}
-.soc-type input{flex:1;border:1px solid var(--ink);padding:8px 10px;font-size:15px;min-width:0}
+.soc-type textarea{flex:1;border:1px solid var(--ink);padding:8px 10px;font-size:15px;min-width:0;min-height:44px;resize:vertical;font-family:inherit}
 .soc-type button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 12px;font-family:'Noto Sans KR';cursor:pointer}
+.soc-past{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 4px}
 .soc-map{border:1px solid var(--ink);background:#fff;padding:16px;margin-top:14px}
 .soc-map h3{font-family:'Noto Serif KR',serif;font-size:20px;margin:4px 0 10px;word-break:keep-all}
 .soc-map .kicker{color:var(--red)}
@@ -866,6 +881,7 @@ article.art{position:relative}
 .soc-path li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #d9cfbd;font-size:15px;line-height:1.55;word-break:keep-all}
 .soc-path li:before{counter-increment:sp;content:counter(sp);flex:0 0 24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-family:'Noto Sans KR';font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .soc-path b{font-family:'Noto Sans KR';font-size:12.5px;color:var(--red);display:block}
+.soc-path i{display:block;font-style:normal;font-family:'Noto Sans KR';font-size:12.5px;color:var(--gray)}
 .soc-fb{border-left:4px solid var(--red);background:#FBF8F1;padding:9px 12px;margin:10px 0;font-size:15.5px;line-height:1.7;word-break:keep-all}
 .soc-fb b{font-family:'Noto Sans KR';font-size:13px;display:block;margin-bottom:2px}
 .soc-fb ul{margin:0;padding-left:18px}
@@ -873,8 +889,18 @@ article.art{position:relative}
 .soc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .soc-done{display:flex;align-items:center;gap:12px}
 .soc-done img{width:84px;height:84px;object-fit:contain}
-@media(max-width:600px){.soc-img{width:104px;height:104px}.soc-bubble{font-size:15.5px}.soc-head h3{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.soc-img.talk{animation:none}.soc-mic.rec:after{animation:none;opacity:.6}}
+@media(max-width:600px){.soc-img{width:104px;height:104px}.soc-bubble,.soc-bub{font-size:15.5px}.soc-q{font-size:16.5px}.soc-head h3{font-size:19px}.soc-msg.cur .soc-av{width:76px;height:76px}.soc-av{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.soc-mic.rec:after,.soc-wait .dots i{animation:none;opacity:.6}.soc-new{animation:none}.soc-av{transition:none}}
+/* 무엇이든 물어보세요: 말로 묻기(2026-12-02) */
+.ask .ask-img{width:40px;height:40px;object-fit:contain;display:block;margin-bottom:1px}
+@media(max-width:600px){.ask .ask-img{width:32px;height:32px}}
+.ask-voice{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.ask-mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #8f2620;cursor:pointer;position:relative;flex:0 0 auto}
+.ask-mic svg{width:30px;height:30px}
+.ask-mic.rec:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(200,55,45,.45);animation:socRing 1.8s ease-out infinite}
+.ask-mic-l{font-family:'Noto Sans KR';font-size:14px;font-weight:700;line-height:1.5}
+.ask-mic-l small{display:block;font-weight:400;color:var(--gray);font-size:12.5px}
+@media(prefers-reduced-motion:reduce){.ask-mic.rec:after{animation:none;opacity:.6}}
 </style>
 </head>
 <body>
@@ -886,7 +912,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.12.02-1831";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.02-2019";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
@@ -928,7 +954,7 @@ $("#mast").innerHTML = `
   <div class="dateline"><span><b>${esc(DATA.issue.label)}</b> · ${esc(DATA.issue.dateText)}</span><span>기획 서아 · 매주 금요일 밤 10시 발행</span></div>
   <div class="nameplate"><h1>Nova</h1><div class="motto">노바(Nova): 어느 날 갑자기 밝게 빛나는 '새 별'이라는 뜻이에요</div></div>
   <div class="mast-tools"><button class="tbtn past" id="calBtn" data-past="1">지난 호 보기</button><button class="tbtn past" id="achBtn" data-ach="1">업적</button></div>`;
-$("#askIc").innerHTML = F.teacher || "";
+{ const ic = DATA.askIcon || (DATA.embed ? "assets/img/ask_voice.png" : ""); $("#askIc").innerHTML = ic ? `<img class="ask-img" src="${ic}" alt="">` : (F.teacher || ""); }   // 2026-12-02: 말로 묻기 그림(힉스필드)
 $("#tabs").innerHTML = SECS.map(s => `<button class="tab" data-s="${s.id}">${esc(s.name)}</button>`).join("");
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.s, true));
 
@@ -1763,7 +1789,7 @@ let sample = null;
 const openModal = h => { $("#sheet").innerHTML = h; $("#modal").classList.add("on"); };
 const closeModal = () => $("#modal").classList.remove("on");
 $("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
-const ASK_MAX = 300;
+const ASK_MAX = 2000;   // 2026-12-02 편집인: 말로 길게 물어도 되게 300 → 2000자
 const WAIT_HTML = `<div class="ans wait">선생님이 생각 중이에요<span class="dots"><i></i><i></i><i></i></span></div>`;
 async function askServer(q){
   const titles = []; SECS.forEach(s => (s.items || []).forEach(id => { if (A[id] && A[id].title) titles.push(String(A[id].title).slice(0, 80)); }));
@@ -1780,12 +1806,25 @@ async function askServer(q){
 }
 $("#askBtn").onclick = () => {
   openModal(`<div class="kicker">독자 질문</div><h3>무엇이든 물어보세요</h3><p class="note" style="margin:0 0 10px">이번 호 기사든, 평소 궁금했던 것이든 좋아요. Nova 선생님이 답해 줄게요.</p>
+    ${(window.SpeechRecognition || window.webkitSpeechRecognition) ? `<div class="ask-voice"><button class="ask-mic" id="qMic" aria-label="말로 물어보기">${SOC_IC.mic}</button><div class="ask-mic-l" id="qMicL">눌러서 말로 물어보세요<small>다 말하면 저절로 보내요. 글로 써도 돼요.</small></div></div>` : ""}
     <textarea id="qIn" maxlength="${ASK_MAX}" placeholder="${esc(DATA.askExample || "예: 별은 왜 반짝반짝 빛나 보여요?")}"></textarea>
     <div class="note" id="qCnt" style="margin-top:4px;text-align:right">0 / ${ASK_MAX}자</div>
     <div style="display:flex;gap:8px;margin-top:6px"><button class="go" id="qSend">보내기</button><button class="go ghost" id="qClose">닫기</button></div><div id="qAns"></div>
     ${S.qa.length?`<div class="note">지난 질문</div>${S.qa.slice(-3).reverse().map(x=>`<div class="ans"><b>Q.</b> ${esc(x.q)}\n<b>A.</b> ${esc(x.a)}</div>`).join("")}`:""}`);
   $("#qClose").onclick = closeModal;
   $("#qIn").oninput = () => { $("#qCnt").textContent = $("#qIn").value.length + " / " + ASK_MAX + "자"; };
+  let qRec = null;   // 말로 묻기(2026-12-02): 누르면 듣고, 다시 누르거나 3초 조용하면 그 말을 질문 칸에 넣어 바로 보내요
+  const qMicReset = (label) => { const m = $("#qMic"); if (!m) return; m.classList.remove("rec"); m.innerHTML = SOC_IC.mic; if (label) $("#qMicL").innerHTML = label; };
+  if ($("#qMic")) $("#qMic").onclick = () => {
+    if (qRec) { try { qRec.stop(); } catch(e) {} return; }
+    const m = $("#qMic"); m.classList.add("rec"); m.innerHTML = SOC_IC.stop; $("#qMicL").innerHTML = "듣고 있어요…<small>다 말하면 한 번 더 눌러요</small>";
+    qRec = voiceListen({max: 90000, quiet: 3000,
+      onText: t => { $("#qIn").value = t.slice(0, ASK_MAX); $("#qIn").oninput(); },
+      onError: e => { if (e === "not-allowed" || e === "service-not-allowed" || e === "start") qMicReset("마이크를 쓸 수 없어요<small>질문을 글로 써 주세요</small>"); },
+      onEnd: t => { qRec = null; qMicReset("눌러서 말로 물어보세요<small>다 말하면 저절로 보내요. 글로 써도 돼요.</small>"); if (t) { $("#qIn").value = t.slice(0, ASK_MAX); $("#qIn").oninput(); $("#qSend").click(); } }});
+    if (!qRec) qMicReset();
+  };
+  const _close = closeModal; $("#qClose").onclick = () => { try { qRec && qRec.abort(); } catch(e) {} qRec = null; _close(); };
   if (!sample && !CFG.askUrl && CFG.gasUrl) fetch(CFG.gasUrl + "?action=answers").then(r => r.json()).then(list => { if (!list || !list.length) return; const d = document.createElement("div"); d.innerHTML = `<div class="note">받은 답</div>` + list.slice(-5).reverse().map(x => `<div class="ans"><b>Q.</b> ${esc(x.q)}\n<b>A.</b> ${esc(x.a)}</div>`).join(""); $("#sheet").appendChild(d); }).catch(() => {});
   $("#qSend").onclick = async () => {
     const q = $("#qIn").value.trim().slice(0, ASK_MAX); if (!q) return; const box = $("#qAns"); $("#qSend").disabled = true;
@@ -1817,178 +1856,178 @@ $("#askBtn").onclick = () => {
   };
 };
 
-/* ---------- 소크라테스와 생각 산책(2026-12-02 편집인 요청) ----------
-   할아버지 말은 매호 미리 녹음한 갈림길 대본(DATA.socrates). 아이는 큰 마이크 단추를 눌러 말로 대답하고(브라우저 음성 인식, 무료),
-   대답이 어느 갈래에 가까운지는 질문 서버(/ask/socrates, 글자만)가 고르고, 안 되면 이 기기에서 낱말로 골라요. 단추로도 대답할 수 있어요.
-   다섯 질문이 끝나면 '생각 지도'(잘한 점·한 번 더 생각해 볼 곳·생각 도구·알게 된 것·집에서 이야기할 질문)를 이 기기에만 남겨요. */
+/* ---------- 노바와 생각 산책(소크라테스 문답법, 2026-12-02 편집인 요청으로 개편) ----------
+   노바가 글로 묻고, 아이는 큰 마이크 단추를 눌러 말로 대답해요(브라우저 음성 인식, 무료). 말한 내용은 글로 정리돼 대화에 남아요.
+   질문 서버(/ask/socrates, mode next)가 아이 말을 다듬고 그 말에 이어지는 다음 질문·표정·생각 도구·고를 수 있는 대답을 만들어요.
+   서버가 안 되면 대본(DATA.socrates.steps의 갈래)을 낱말로 골라 이어 가요. 다섯 질문이 끝나면 생각 지도(mode map)를 만들어
+   대화 기록과 함께 이 기기에만 저장해요(S.soc[호] = 최근 10번). */
 const SOC = DATA.socrates || null;
 const SOC_IC = {
-  spk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>',
   stop: '<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>'
 };
 const socSR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 function socHtml(){ return SOC ? `<section class="soc" id="socBox"></section>` : ""; }
-function socLine(id){   // 대사 찾기: intro, s1q, s1a.., end_x, closing, retry
-  if (id === "intro") return SOC.intro; if (id === "closing") return SOC.closing; if (id === "retry") return SOC.retry;
-  if (id === "s1q") return SOC.steps[0].ask;
-  if (id.startsWith("end_")) { const e = SOC.endings.find(x => "end_" + x.k === id); return e ? {id, say: e.say} : null; }
-  const s = SOC.steps.find(x => id.startsWith(x.id)); const b = s && s.branches.find(x => s.id + x.k === id);
-  return b ? {id, say: b.say} : null;
+function socFace(f){ const I = (SOC && SOC.img) || {}; return I[f] || I.listen || I.hello || ""; }
+function socWalks(){ const v = (S.soc || {})[IKEY]; return Array.isArray(v) ? v : (v && v.t ? [v] : []); }
+/* 말 듣기(생각 산책·무엇이든 물어보세요가 함께 써요): 누르면 듣고, 다시 누르거나 3초 조용하면 끝나요 */
+function voiceListen(o){
+  if (!socSR) return null;
+  const r = new socSR(); r.lang = "ko-KR"; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+  let fin = "", tmp = "", quiet = null, done = false;
+  const hard = setTimeout(() => { try { r.stop(); } catch(e) {} }, o.max || 60000);
+  const arm = () => { clearTimeout(quiet); quiet = setTimeout(() => { try { r.stop(); } catch(e) {} }, o.quiet || 3000); };
+  r.onresult = e => { tmp = ""; fin = ""; for (const x of e.results) { if (x.isFinal) fin += x[0].transcript; else tmp += x[0].transcript; } o.onText && o.onText((fin + tmp).trim()); arm(); };
+  r.onerror = e => { o.onError && o.onError(e.error || "error"); };
+  r.onend = () => { if (done) return; done = true; clearTimeout(quiet); clearTimeout(hard); o.onEnd && o.onEnd((fin + tmp).trim()); };
+  try { r.start(); arm(); } catch(e) { done = true; clearTimeout(hard); o.onError && o.onError("start"); return null; }
+  return r;
 }
 function socInit(){
   const el = $("#socBox"); if (!el || !SOC) return;
-  const st = {step: 0, turns: [], dunno: 0, retries: 0, rec: null, au: null, busy: false, cur: "s1q"};
+  const N = SOC.total || SOC.steps.length || 5;
+  const st = {step: 0, turns: [], dunno: 0, rec: null, busy: false, q: "", tool: "", chips: [], done: false};
   window.__NOVA_SOC__ = {st, data: SOC, answer: (o) => socAnswer(o)};
-  const img = p => (SOC.img || {})[p] || "";
   const home = () => {
-    const done = (S.soc || {})[IKEY];
-    el.innerHTML = `<div class="soc-card"><div class="soc-head"><div class="kicker">소크라테스와 생각 산책</div><h3>오늘의 질문: ${esc(SOC.topic)}</h3>
-      <p class="soc-sub">할아버지가 묻고, 너는 말로 대답해요. 질문은 다섯 개, 5분쯤 걸려요. 정답은 없어요.</p></div>
-      <div class="soc-stage"><img class="soc-img" src="${img("talk")}" alt="소크라테스 할아버지"><div class="soc-bubble">${done ? "허허, 또 왔구나. 지난번 생각 지도를 다시 볼 수도 있고, 처음부터 다시 산책할 수도 있단다." : "허허, 반갑구나. 나는 아테네에서 온 소크라테스 할아버지란다. 오늘은 너와 생각 산책을 해 보고 싶구나."}</div></div>
-      <button class="soc-start" id="socStart">${SOC_IC.spk}<span>${done ? "다시 산책하기" : "할아버지와 이야기 시작"}</span></button>
-      ${done ? `<div style="text-align:center"><button class="go ghost" id="socShow">지난 생각 지도 보기</button></div>` : ""}
-      <div class="note" style="text-align:center">소리가 나요. 말한 내용은 대답을 고르는 데만 쓰고 남기지 않아요. 생각 지도는 이 기기에만 저장돼요.</div></div>`;
+    stopRec();
+    const W = socWalks();
+    el.innerHTML = `<div class="soc-card"><div class="soc-head"><div class="kicker">${esc(SOC.title || "노바와 생각 산책")} · 소크라테스 문답법</div><h3>${esc(SOC.topic)}</h3>
+      <p class="soc-sub">노바가 글로 묻고, 나는 마이크를 눌러 말로 대답해요. 질문은 다섯 개, 5분쯤 걸려요. 정답은 없어요.</p></div>
+      <div class="soc-stage"><img class="soc-img" src="${socFace(W.length ? "laugh" : "hello")}" alt="노바"><div class="soc-bubble">${W.length ? "또 왔군요! 지난 생각 지도를 다시 볼 수도 있고, 처음부터 다시 산책할 수도 있어요. 대답이 달라지면 질문도 달라져요." : esc(SOC.hello)}</div></div>
+      <button class="soc-start" id="socStart">${SOC_IC.mic}<span>${W.length ? "다시 산책하기" : "생각 산책 시작"}</span></button>
+      ${W.length ? `<div class="soc-past">${W.slice(0, 5).map((m, i) => `<button class="go ghost" data-w="${i}">생각 지도 · ${esc(new Date(m.t).toLocaleDateString("ko-KR", {month: "numeric", day: "numeric"}))}</button>`).join("")}</div>` : ""}
+      <div class="note" style="text-align:center">이번 호 사회 기사 「${esc(SOC.fromTitle || "")}」와 이어져요. 말한 내용은 다음 질문을 만드는 데만 쓰고 서버에 남기지 않아요. 대화와 생각 지도는 이 기기에만 저장돼요.</div></div>`;
     $("#socStart").onclick = start;
-    if (done && $("#socShow")) $("#socShow").onclick = () => { el.innerHTML = socMapHtml(done); bindMap(); };
+    el.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { el.innerHTML = socMapHtml(W[+b.dataset.w], true); bindMap(); });
   };
-  const stopAll = () => { try { st.au && st.au.pause(); } catch(e) {} try { st.rec && st.rec.abort(); } catch(e) {} st.rec = null; };
+  const stopRec = () => { try { st.rec && st.rec.abort(); } catch(e) {} st.rec = null; };
   const ui = () => {
-    el.innerHTML = `<div class="soc-card"><div class="soc-top"><span class="soc-dots">${SOC.steps.map((s, i) => `<i class="${i < st.step || (i === st.step && st.answered) ? "on" : ""}"></i>`).join("")}<span style="margin-left:6px">${Math.min(st.step + 1, 5)} / 5</span></span><button class="soc-x" id="socQuit">그만하기</button></div>
-      <div class="soc-stage"><img class="soc-img" id="socImg" src="${img("talk")}" alt="소크라테스 할아버지"><div><div class="soc-bubble" id="socSay"></div><button class="soc-replay" id="socReplay">다시 듣기</button></div></div>
-      <div class="soc-me" id="socMe" hidden></div>
-      <div class="soc-mic-wrap"${socSR ? "" : " hidden"}><button class="soc-mic" id="socMic" aria-label="눌러서 말하기">${SOC_IC.mic}</button><div class="soc-mic-l" id="socMicL">할아버지 말이 끝나면 눌러서 말해요</div></div>
-      <details class="soc-pick" id="socPick"${socSR ? "" : " open"}><summary>${socSR ? "말 대신 단추로 대답하기" : "단추로 대답하거나 글로 써요"}</summary><div class="soc-opts" id="socOpts"></div>
-        <div class="soc-type"><input id="socTxt" placeholder="내 생각을 글로 써도 돼요" autocomplete="off" maxlength="200"><button id="socSend">보내기</button></div></details></div>`;
-    $("#socQuit").onclick = () => { stopAll(); home(); };
-    $("#socReplay").onclick = () => play(st.cur);
+    el.innerHTML = `<div class="soc-card"><div class="soc-top"><span class="soc-dots">${Array.from({length: N}, (_, i) => `<i class="${i < st.step ? "on" : ""}"></i>`).join("")}<span style="margin-left:6px" id="socCnt">${Math.min(st.step + 1, N)} / ${N}</span></span><button class="soc-x" id="socQuit">그만하기</button></div>
+      <div class="soc-log" id="socLog" aria-live="polite"></div>
+      <div class="soc-live" id="socLive" hidden></div>
+      <div id="socCtl"><div class="soc-mic-wrap"${socSR ? "" : " hidden"}><button class="soc-mic" id="socMic" aria-label="눌러서 말하기">${SOC_IC.mic}</button><div class="soc-mic-l" id="socMicL">눌러서 말해요</div></div>
+      <div class="soc-chips" id="socChips"></div>
+      <details class="soc-pick" id="socPick"${socSR ? "" : " open"}><summary>${socSR ? "말 대신 글로 쓰기" : "이 기기는 마이크를 쓸 수 없어요. 글로 써 주세요"}</summary>
+        <div class="soc-type"><textarea id="socTxt" placeholder="내 생각을 글로 써도 돼요" maxlength="600"></textarea><button id="socSend">보내기</button></div></details></div></div>`;
+    $("#socQuit").onclick = home;
     if ($("#socMic")) $("#socMic").onclick = listen;
-    $("#socSend").onclick = () => { const v = $("#socTxt").value.trim(); if (v) socAnswer({text: v}); };
-    $("#socTxt").onkeydown = e => { if (e.key === "Enter") $("#socSend").click(); };
-    opts();
+    $("#socSend").onclick = () => { const v = $("#socTxt").value.trim(); if (v) { $("#socTxt").value = ""; socAnswer({text: v}); } };
   };
-  const opts = () => {
-    const s = SOC.steps[st.step]; const box = $("#socOpts"); if (!box || !s) return;
-    box.innerHTML = s.branches.map(b => `<button data-k="${b.k}">${esc(b.label)}</button>`).join("");
-    box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => socAnswer({k: b.dataset.k}));
+  const scrollTo = n => { try { n && n.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest"}); } catch(e) {} };
+  const novaMsg = (o) => {   // 노바 말풍선: 반응(칭찬) + 다음 질문 + 생각 도구
+    const log = $("#socLog"); if (!log) return null;
+    log.querySelectorAll(".soc-msg.cur").forEach(x => x.classList.remove("cur"));
+    const d = document.createElement("div"); d.className = "soc-msg nova cur soc-new";
+    d.innerHTML = `<img class="soc-av" src="${socFace(o.face)}" alt="노바"><div class="soc-bub">${o.react ? `<p class="soc-react">${esc(o.react)}</p>` : ""}${o.q ? `<p class="soc-q">${esc(o.q)}</p>` : ""}${o.tool ? `<span class="soc-tool">생각 도구 · ${esc(o.tool)}</span>` : ""}</div>`;
+    log.appendChild(d); scrollTo($("#socCtl") || d); return d;
   };
-  const pose = p => { const i = $("#socImg"); if (i) { i.src = img(p); i.className = "soc-img" + (p === "talk" ? " talk" : ""); } };
-  const micState = (on, label) => { const m = $("#socMic"); if (!m) return; m.disabled = !on; if (label) $("#socMicL").textContent = label; };
-  const play = (id, p) => new Promise(res => {
-    const L = socLine(id); st.cur = id;
-    if ($("#socSay")) $("#socSay").textContent = L ? L.say : "";
-    pose(p || "talk"); micState(false, "할아버지가 말하는 중이에요");
-    const fin = () => { pose("listen"); micState(true, "눌러서 말해요"); res(); };
-    const src = (SOC.audio || {})[id];
-    if (!src || window.NOVA_SOC_FAST) { setTimeout(fin, window.NOVA_SOC_FAST ? 30 : 600); return; }
-    try {
-      st.au.src = src; st.au.onended = fin; st.au.onerror = fin;
-      const pr = st.au.play(); if (pr && pr.catch) pr.catch(() => fin());
-    } catch(e) { fin(); }
-  });
+  const meMsg = (t) => { const log = $("#socLog"); const d = document.createElement("div"); d.className = "soc-msg me soc-new"; d.innerHTML = `<div class="soc-bub">${esc(t)}</div>`; log.appendChild(d); return d; };
+  const waitMsg = () => { const log = $("#socLog"); log.querySelectorAll(".soc-msg.cur").forEach(x => x.classList.remove("cur")); const d = document.createElement("div"); d.className = "soc-msg nova cur soc-wait soc-new"; d.innerHTML = `<img class="soc-av" src="${socFace("think")}" alt="노바"><div class="soc-bub">노바가 생각하는 중이에요<span class="dots"><i></i><i></i><i></i></span></div>`; log.appendChild(d); scrollTo(d); return d; };
+  const chips = (L) => { const c = $("#socChips"); if (!c) return; c.innerHTML = (L || []).map(t => `<button>${esc(t)}</button>`).join(""); c.querySelectorAll("button").forEach(b => b.onclick = () => socAnswer({text: b.textContent, chip: true})); };
+  const micState = (on, label) => { const m = $("#socMic"); if (m) m.disabled = !on; if (label && $("#socMicL")) $("#socMicL").textContent = label; };
   const listen = () => {
-    if (!socSR || st.busy) return;
+    if (!socSR || st.busy || st.done) return;
     if (st.rec) { try { st.rec.stop(); } catch(e) {} return; }
-    try { st.au.pause(); } catch(e) {}
-    const r = new socSR(); st.rec = r; r.lang = "ko-KR"; r.interimResults = true; r.maxAlternatives = 1;
-    let heard = "";
-    const me = $("#socMe"); me.hidden = false; me.innerHTML = `<small>듣는 중…</small>`;
-    $("#socMic").classList.add("rec"); $("#socMic").innerHTML = SOC_IC.stop; $("#socMicL").textContent = "다 말하면 한 번 더 눌러요";
-    r.onresult = e => { let t = ""; for (const x of e.results) t += x[0].transcript; heard = t; me.innerHTML = `<small>내 대답</small>${esc(t)}`; };
-    r.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { $("#socPick").open = true; $("#socMicL").textContent = "마이크를 쓸 수 없어요. 아래 단추로 대답해요"; } };
-    r.onend = () => {
-      st.rec = null; const m = $("#socMic"); if (m) { m.classList.remove("rec"); m.innerHTML = SOC_IC.mic; }
-      const t = heard.trim(); if (t) socAnswer({text: t}); else { me.hidden = true; micState(true, "다시 눌러서 말해요"); }
-    };
-    try { r.start(); } catch(e) { st.rec = null; $("#socPick").open = true; }
+    const live = $("#socLive"); live.hidden = false; live.innerHTML = `<small>듣고 있어요…</small>`;
+    $("#socMic").classList.add("rec"); $("#socMic").innerHTML = SOC_IC.stop; micState(true, "다 말하면 한 번 더 눌러요");
+    st.rec = voiceListen({
+      onText: t => { live.innerHTML = `<small>듣고 있어요…</small>${esc(t)}`; },
+      onError: e => { if (e === "not-allowed" || e === "service-not-allowed" || e === "start") { $("#socPick").open = true; micState(true, "마이크를 쓸 수 없어요. 아래에 글로 써 주세요"); } },
+      onEnd: t => {
+        st.rec = null; live.hidden = true; const m = $("#socMic"); if (m) { m.classList.remove("rec"); m.innerHTML = SOC_IC.mic; }
+        if (t) socAnswer({text: t}); else micState(true, "잘 안 들렸어요. 다시 눌러 말해요");
+      }});
+    if (!st.rec) { live.hidden = true; const m = $("#socMic"); if (m) { m.classList.remove("rec"); m.innerHTML = SOC_IC.mic; } }
   };
   const localPick = (text, s) => {
     let best = null, score = 0;
-    s.branches.forEach(b => { const n = (b.hint + " " + b.label).split(/[\s,·/]+/).filter(w => w.length >= 2 && text.includes(w)).length; if (n > score) { best = b.k; score = n; } });
-    return best;
+    s.branches.forEach(b => { const n = (b.hint + " " + b.label).split(/[\s,·/]+/).filter(w => w.length >= 2 && text.includes(w)).length; if (n > score) { best = b; score = n; } });
+    return best || s.branches.find(b => b.kind === "dunno") || s.branches[s.branches.length - 1];
   };
-  const serverPick = async (text, s) => {
+  const serverNext = async (text) => {
     const root = askRoot(); if (!root) return null;
-    const ctl = window.AbortController ? new AbortController() : null; const tm = setTimeout(() => ctl && ctl.abort(), 8000);
+    const ctl = window.AbortController ? new AbortController() : null; const tm = setTimeout(() => ctl && ctl.abort(), 25000);
     try {
       const r = await fetch(root + "/socrates", {method: "POST", headers: {"Content-Type": "text/plain"}, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({mode: "pick", q: (socLine(st.cur) || {}).say || "", a: text, options: s.branches.map(b => ({k: b.k, label: b.label, hint: b.hint}))})});
-      if (!r.ok) return null; const j = await r.json(); return j && s.branches.some(b => b.k === j.k) ? j : null;
+        body: JSON.stringify({mode: "next", topic: SOC.topic, brief: SOC.brief || "", step: st.step + 1, total: N, turns: st.turns.map(t => ({q: t.q, a: t.a})), q: st.q, a: text})});
+      if (!r.ok) return null; const j = await r.json();
+      return j && typeof j.react === "string" && (st.step + 1 >= N || j.q) ? j : null;
     } catch(e) { return null; } finally { clearTimeout(tm); }
   };
   async function socAnswer(o){
-    if (st.busy || st.step >= SOC.steps.length) return; st.busy = true;
-    const s = SOC.steps[st.step]; let k = o.k || null, quote = "";
-    micState(false, "할아버지가 생각하는 중이에요");
-    if (!k && o.text) {
-      const j = await serverPick(o.text, s);
-      if (j) { k = j.k; quote = j.quote || ""; }
-      else k = localPick(o.text, s);
-      if (!k && st.retries < 1) { st.retries++; st.busy = false; await play("retry", "listen"); $("#socPick").open = true; return; }
-      if (!k) k = (s.branches.find(b => b.kind === "dunno") || s.branches[s.branches.length - 1]).k;
+    const text = String((o && o.text) || "").trim();
+    if (st.busy || st.done || !text) return; st.busy = true; stopRec();
+    micState(false, "노바가 생각하는 중이에요"); chips([]);
+    const me = meMsg(text); const w = waitMsg();
+    const s = SOC.steps[Math.min(st.step, SOC.steps.length - 1)], last = st.step + 1 >= N;
+    let j = await serverNext(text), k = "", kind = "";
+    if (!j) {   // 서버가 안 되면 대본의 갈래로
+      const b = localPick(text, s); k = b.k; kind = b.kind;
+      const nx = SOC.steps[st.step + 1];
+      j = {heard: text, react: b.react, q: last ? "" : (b.q || (nx && nx.q) || ""), face: b.face || "listen", tool: last ? "" : ((nx && nx.tool) || ""), chips: last || !nx ? [] : nx.branches.map(x => x.label), src: "local"};
     }
-    const b = s.branches.find(x => x.k === k); st.retries = 0;
-    if (b.kind === "dunno") st.dunno++;
-    st.turns.push({id: s.id, tool: s.tool, q: (socLine(st.cur) || {}).say || "", a: o.text || "", k, label: b.label, kind: b.kind, quote: quote || (o.text || "").slice(0, 40)});
-    const me = $("#socMe"); if (me) { me.hidden = false; me.innerHTML = `<small>내 대답</small>${esc(o.text || b.label)}`; }
-    st.step++; st.answered = false;
-    const dots = el.querySelectorAll(".soc-dots i"); dots.forEach((d, i) => d.classList.toggle("on", i < st.step));
-    const sp = el.querySelector(".soc-dots span"); if (sp) sp.textContent = `${Math.min(st.step + 1, 5)} / 5`;
-    await play(s.id + k, "praise");
-    if (me) me.hidden = true;
-    st.busy = false;
-    if (st.step < SOC.steps.length) { opts(); if ($("#socTxt")) $("#socTxt").value = ""; return; }
-    // 다섯 질문이 끝났어요: 마무리 칭찬(갈래 모양에 따라) → 맺음말 → 생각 지도
+    if (/모르겠|몰라|글쎄/.test(text) || kind === "dunno") st.dunno++;
+    const heard = (j.heard || text).trim();
+    me.querySelector(".soc-bub").textContent = heard;
+    st.turns.push({q: st.q, a: heard, raw: text, tool: st.tool, k, kind, step: s.id});
+    w.remove(); st.step++;
+    el.querySelectorAll(".soc-dots i").forEach((d, i) => d.classList.toggle("on", i < st.step));
+    if ($("#socCnt")) $("#socCnt").textContent = `${Math.min(st.step + 1, N)} / ${N}`;
+    if (!last) {
+      st.q = j.q; st.tool = j.tool || ""; novaMsg({face: j.face, react: j.react, q: j.q, tool: j.tool});
+      chips(j.chips && j.chips.length ? j.chips : []);
+      st.busy = false; micState(true, "눌러서 말해요"); return;
+    }
+    // 다섯 질문 끝: 마지막 반응 → 마무리 → 생각 지도
+    st.done = true;
     const T = st.turns, has = (i, ks) => T[i] && ks.includes(T[i].kind);
-    const end = st.dunno >= 2 ? "brave" : (has(0, ["object", "mine", "deal", "dunno"]) && (has(2, ["mind", "both"]) || has(3, ["unfair", "empathy"]))) ? "changed" : "firm";
-    micState(false, "산책을 마무리하는 중이에요");
-    await play("end_" + end, "praise");
-    await play("closing", "talk");
+    const end = st.dunno >= 2 ? "brave" : (T.some(t => t.kind) ? ((has(0, ["open", "close"]) && (has(2, ["other", "talk"]) || has(3, ["both", "empathy"]))) ? "changed" : "firm") : "");
+    novaMsg({face: "cheer", react: [j.react, end && (SOC.endings || {})[end], SOC.closing].filter(Boolean).join(" ")});
+    $("#socCtl").innerHTML = `<div class="soc-wait soc-msg nova"><img class="soc-av" src="${socFace("think")}" alt=""><div class="soc-bub">생각 지도를 그리는 중이에요<span class="dots"><i></i><i></i><i></i></span></div></div>`;
     const map = await socMap(T, end);
-    S.soc = S.soc || {}; S.soc[IKEY] = map; S.cnt.soc = (+S.cnt.soc || 0) + 1; markDay(); save(); setTimeout(() => achCheck("soc"), 50);
-    el.innerHTML = socMapHtml(map); bindMap();
-    try { const m = el.querySelector(".soc-map"); m && m.scrollIntoView({behavior: "smooth", block: "start"}); } catch(e) {}
+    S.soc = S.soc || {}; const W = socWalks(); W.unshift(map); S.soc[IKEY] = W.slice(0, 10);
+    S.cnt.soc = (+S.cnt.soc || 0) + 1; markDay(); save(); setTimeout(() => achCheck("soc"), 50);
+    $("#socCtl").innerHTML = socMapHtml(map); bindMap(); st.busy = false;
+    scrollTo(el.querySelector(".soc-map"));
   }
   const bindMap = () => {
     const g = $("#socArt"); if (g) g.onclick = () => { const sec = DATA.sections.find(x => (x.items || []).includes(SOC.from)); if (sec) { go(sec.id, true); setTimeout(() => { const a = document.getElementById("a-" + SOC.from); a && a.scrollIntoView({block: "start"}); }, 80); } };
     const a = $("#socAgain"); if (a) a.onclick = home;
   };
   function start(){
-    stopAll(); st.step = 0; st.turns = []; st.dunno = 0; st.retries = 0; st.busy = false;
-    st.au = st.au || new Audio();   // 단추를 누른 순간 만든 소리 하나를 끝까지 다시 써요(휴대폰 자동 재생 막힘 피하기)
-    try { st.au.muted = false; } catch(e) {}
-    ui(); play("intro").then(() => play("s1q"));
+    stopRec(); Object.assign(st, {step: 0, turns: [], dunno: 0, busy: false, done: false});
+    const s1 = SOC.steps[0]; st.q = s1.q; st.tool = s1.tool || "";
+    ui(); novaMsg({face: "curious", react: SOC.hello, q: s1.q, tool: s1.tool}); chips(s1.branches.map(b => b.label));
   }
   home();
 }
-async function socMap(T, end){   // 생각 지도: 질문 서버가 아이 말을 보고 쓰고, 안 되면 이 기기에서 대본의 칭찬·빈틈 문장으로 만들어요
+async function socMap(T, end){   // 생각 지도: 질문 서버가 아이 말을 보고 쓰고, 안 되면 대본의 칭찬·빈틈 문장으로 만들어요
   const M = SOC.map || {}, L = (M.good || {});
-  const pickGood = () => { const order = [2, 3, 1, 4, 0]; const out = []; order.forEach(i => { const t = T[i]; const g = t && (L[t.id] || {})[t.k]; if (g && out.length < 2) out.push(g); }); if (out.length < 2) out.push("다섯 질문에 끝까지 대답했어요."); return out; };
-  const holeKey = T[2] && T[2].k === "b" ? "s3b" : T[3] && T[3].k === "a" ? "s4a" : T[0] && T[0].k === "a" ? "s1a" : "default";
-  const local = {good: pickGood(), hole: (M.hole || {})[holeKey] || (M.hole || {}).default || "", tool: (M.tools || [])[2] || "", next: M.next || "", src: "local"};
+  const pickGood = () => { const out = []; [2, 3, 1, 4, 0].forEach(i => { const t = T[i]; const g = t && (L[t.step] || {})[t.k]; if (g && out.length < 2) out.push(g); }); if (out.length < 2) out.push("다섯 질문에 끝까지 자기 말로 대답했어요."); if (out.length < 2) out.push("떠오른 생각을 솔직하게 말했어요."); return out; };
+  const hk = T[0] && T[0].k ? "s1" + T[0].k : "";
+  const local = {good: pickGood(), hole: (M.hole || {})[hk] || (M.hole || {}).default || "", tool: (M.tools || [])[2] || "", next: M.next || "", learn: M.lesson || "", src: "local"};
   let out = local;
   const root = askRoot();
   if (root) {
-    const ctl = window.AbortController ? new AbortController() : null; const tm = setTimeout(() => ctl && ctl.abort(), 15000);
+    const ctl = window.AbortController ? new AbortController() : null; const tm = setTimeout(() => ctl && ctl.abort(), 25000);
     try {
       const r = await fetch(root + "/socrates", {method: "POST", headers: {"Content-Type": "text/plain"}, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({mode: "map", topic: SOC.topic, turns: T.map(t => ({q: t.q, a: t.a, label: t.label}))})});
-      if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.good) && j.good.length) out = {good: j.good.slice(0, 2), hole: j.hole || local.hole, tool: j.tool || local.tool, next: j.next || local.next, src: "server"}; }
+        body: JSON.stringify({mode: "map", topic: SOC.topic, turns: T.map(t => ({q: t.q, a: t.a}))})});
+      if (r.ok) { const j = await r.json(); if (j && Array.isArray(j.good) && j.good.length) out = {good: j.good.slice(0, 2), hole: j.hole || local.hole, tool: j.tool || local.tool, next: j.next || local.next, learn: j.learn || local.learn, src: "server"}; }
     } catch(e) {} finally { clearTimeout(tm); }
   }
-  return {t: Date.now(), end, turns: T.map(t => ({id: t.id, tool: t.tool, k: t.k, label: t.label, quote: t.quote})), ...out};
+  return {t: Date.now(), topic: SOC.topic, end, turns: T.map(t => ({q: t.q, a: t.a, tool: t.tool})), ...out};
 }
-function socMapHtml(m){
-  const img = (SOC.img || {}).praise || "";
+function socMapHtml(m, alone){
   const endTxt = {changed: "새 질문을 만나 생각을 다듬었어요.", firm: "처음 생각을 지키며 까닭을 또렷하게 말했어요.", brave: "모르겠다고 솔직하게 말하면서도 끝까지 함께 걸었어요."}[m.end] || "";
-  return `<div class="soc-map"><div class="soc-done"><img src="${img}" alt=""><div><div class="kicker">생각 지도 · ${new Date(m.t).toLocaleDateString("ko-KR")}</div><h3>${esc(SOC.topic)}</h3></div></div>
-    <ol class="soc-path">${(m.turns || []).map(t => `<li><span><b>${esc(t.tool)}</b>${esc(t.quote || t.label)}</span></li>`).join("")}</ol>
+  return `<div class="soc-map"><div class="soc-done"><img src="${socFace("praise")}" alt=""><div><div class="kicker">생각 지도 · ${new Date(m.t).toLocaleDateString("ko-KR")}</div><h3>${esc(m.topic || SOC.topic)}</h3></div></div>
+    <ol class="soc-path">${(m.turns || []).map(t => `<li><span><b>${esc(t.tool || "")}</b>${t.q ? `<i>${esc(t.q)}</i>` : ""}${esc(t.a || t.quote || t.label || "")}</span></li>`).join("")}</ol>
     <div class="soc-fb good"><b>잘한 점</b><ul>${(m.good || []).map(g => `<li>${esc(g)}</li>`).join("")}${endTxt ? `<li>${esc(endTxt)}</li>` : ""}</ul></div>
     ${m.hole ? `<div class="soc-fb hole"><b>한 번 더 생각해 볼 곳</b>${esc(m.hole)}</div>` : ""}
     ${m.tool ? `<div class="soc-fb tool"><b>오늘의 생각 도구</b>${esc(m.tool)}</div>` : ""}
-    ${(SOC.map || {}).lesson ? `<div class="soc-fb learn"><b>오늘 알게 된 것</b>${esc(SOC.map.lesson)}</div>` : ""}
+    ${(m.learn || (SOC.map || {}).lesson) ? `<div class="soc-fb learn"><b>오늘 알게 된 것</b>${esc(m.learn || SOC.map.lesson)}</div>` : ""}
     ${m.next ? `<div class="soc-fb next"><b>집에서 이야기해 볼 질문</b>${esc(m.next)}</div>` : ""}
-    <div class="soc-btns"><button class="go" id="socArt">기사 읽으러 가기</button><button class="go ghost" id="socAgain">처음으로</button></div></div>`;
+    <div class="soc-btns"><button class="go" id="socArt">기사 읽으러 가기</button><button class="go ghost" id="socAgain">${alone ? "처음으로" : "다시 산책하기"}</button></div></div>`;
 }
 
 /* ---------- 지난 호 보기 ----------

@@ -138,15 +138,15 @@ class T(unittest.TestCase):
         self.assertEqual(c, 403)
 
     def test_length(self):
-        c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "가" * 300}))
+        c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "가" * 2000}))
         self.assertEqual(c, 200)
-        c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "가" * 301}))
-        self.assertEqual(c, 400); self.assertIn("300자", j["error"])
+        c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "가" * 2001}))
+        self.assertEqual(c, 400); self.assertIn("2000자", j["error"])
         c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "   "}))
         self.assertEqual(c, 400)
         c, _, j = req(self.port, "POST", "/ask", "{이건 JSON이 아님")
         self.assertEqual(c, 400)
-        c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "가" * 5000}))
+        c, _, j = req(self.port, "POST", "/ask", json.dumps({"q": "가" * 7000}))
         self.assertEqual(c, 413)
 
     def test_browser_prompt_ignored(self):
@@ -245,6 +245,38 @@ class T(unittest.TestCase):
             N.API_URL = old; os.environ["NOVA_FAKE"] = "1"; os.environ.pop("ANTHROPIC_API_KEY"); fs.server_close()
         self.assertIn("분류하는 도우미", got["b"]["system"]); self.assertEqual(got["b"]["thinking"], {"type": "between_tools"})
         self.assertEqual(out["k"], "b")   # 'zz'는 갈래에 없어서 낱말 맞추기로 되돌아감
+
+    def test_socrates_next(self):
+        """생각 산책(2026-12-02 개편): 다음 질문 만들기. 시험 서버는 가짜 답, 마지막 질문엔 q가 비어요."""
+        body = {"mode": "next", "topic": "배달 오토바이", "brief": "요약", "step": 1, "total": 5, "turns": [], "q": "들어오게 할까요?", "a": "어 아이들이 다칠까 봐 막아요"}
+        c, _, j = req(self.port, "POST", "/ask/socrates", json.dumps(body))
+        self.assertEqual(c, 200); self.assertTrue(j["q"]); self.assertTrue(j["react"]); self.assertEqual(j["heard"], body["a"])
+        body.update(step=5, turns=[{"q": "q", "a": "a"}] * 4)
+        c, _, j = req(self.port, "POST", "/ask/socrates", json.dumps(body))
+        self.assertEqual(c, 200); self.assertEqual(j["q"], ""); self.assertEqual(j["face"], "cheer")
+        c, _, _ = req(self.port, "POST", "/ask/socrates", json.dumps({"mode": "next", "q": "", "a": ""}))
+        self.assertEqual(c, 400)
+
+    def test_socrates_next_api_format(self):
+        """다음 질문은 서버에 고정한 규칙으로 부르고, 이상한 표정은 바로잡고, 아이 답 정리(heard)를 돌려줘요."""
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        got = {}
+        class F(BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def do_POST(self):
+                got["b"] = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                t = '{"heard":"아이들이 다칠까 봐 막아요.","react":"안전을 먼저 생각했군요.","q":"그럼 누가 무엇을 잃을까요?","face":"angry","tool":"결과 따져 보기","chips":["기사님 시간","없어요","몰라요","넷째"]}'
+                out = json.dumps({"content": [{"type": "text", "text": t}]}).encode()
+                self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
+        fs = HTTPServer(("127.0.0.1", 0), F); threading.Thread(target=fs.handle_request, daemon=True).start()
+        old = N.API_URL; N.API_URL = f"http://127.0.0.1:{fs.server_address[1]}/v1/messages"
+        os.environ.update({"NOVA_FAKE": "0", "ANTHROPIC_API_KEY": "test-not-a-real-key"})
+        try:
+            out = N.soc_next("배달", "요약", [], "들어오게 할까요?", "어 아이들이 다칠까 봐 막아요", 1, 5)
+        finally:
+            N.API_URL = old; os.environ["NOVA_FAKE"] = "1"; os.environ.pop("ANTHROPIC_API_KEY"); fs.server_close()
+        self.assertIn("소크라테스 문답법", got["b"]["system"]); self.assertIn("방금 아이 답(음성 인식)", got["b"]["messages"][0]["content"])
+        self.assertEqual(out["face"], "listen"); self.assertEqual(len(out["chips"]), 3); self.assertEqual(out["heard"], "아이들이 다칠까 봐 막아요.")
 
     def test_health_and_404(self):
         c, _, j = req(self.port, "GET", "/ask/health")

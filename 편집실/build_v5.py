@@ -157,12 +157,12 @@ SECTIONS = [
   {"id": "mind", "name": "심리검사", "en": "MIND", "desc": "재미로 보는 검사와 좋아하는 것", "items": ["psytest", "bouba"]},
   {"id": "comic", "name": "만화", "en": "COMICS", "desc": "Nova 만화와 추천 만화", "items": ["comic", "comicrec"]},
   {"id": "sudoku", "name": "스도쿠", "en": "PUZZLE", "desc": "두뇌 놀이", "kind": "sudoku"},
-  {"id": "quiz", "name": "퀴즈", "en": "QUIZ", "desc": "기사 퀴즈와 수학 퀴즈", "kind": "quiz"},
+  {"id": "quiz", "name": "생각 산책", "en": "THINK", "desc": "노바와 생각 산책, 이번 호 기사 퀴즈", "kind": "quiz"},   # 2026-12-02 편집인: '퀴즈' 이름을 '생각 산책'으로 바꾸고 수학 문제는 빼요
 ]
 for s in SECTIONS: s["items"] = [i for i in s.get("items", []) if i in A]
 SECTIONS = [s for s in SECTIONS if s["id"] == "cover" or s.get("kind") or s["items"]]   # 원고가 하나도 없는 기사 탭은 빼고 조립
 sud = L("sudoku.json")
-KIND_T = {"sudoku": (f"9×9 스도쿠 {len(sud['puzzles'])}판" if sud and "puzzles" in sud else "스도쿠"), "quiz": "기사 퀴즈·수학 퀴즈", "video": "이번 주 영상"}
+KIND_T = {"sudoku": (f"9×9 스도쿠 {len(sud['puzzles'])}판" if sud and "puzzles" in sud else "스도쿠"), "quiz": "생각 산책·기사 퀴즈", "video": "이번 주 영상"}
 def plen(i):
     a = A.get(i, {}); n = sum(len(b.get("x", "")) for b in a.get("body", []))
     return max(2, round(n / 550)) if i not in ("books", "comic", "comicrec", "psytest") else 4
@@ -309,30 +309,30 @@ def _uri(p): return "data:image/jpeg;base64," + base64.b64encode(open(p, "rb").r
 from datetime import datetime as _dtv, timezone as _tzv, timedelta as _tdv
 VER = _dtv.now(_tzv(_tdv(hours=9))).strftime("%Y.%m.%d-%H%M")   # 버전: 조립한 한국 시각(화면 맨 아래에 보여 줌)
 
-# 소크라테스와 생각 산책(2026-12-02): final/socrates.json + 녹음 assets/audio/soc/n<호>/<대사id>.mp3 + 할아버지 그림 assets/img/socrates/
+# 노바와 생각 산책(2026-12-02 개편: 녹음 없이 노바가 글로 묻고 아이는 말로 대답, 다음 질문은 질문 서버가 그때그때 만들어요)
+#   final/socrates.json(v2: topic·brief·hello·steps[대비용 갈래]·endings·closing·map) + 노바 표정 그림 assets/img/socrates/nova_<표정>.png
 SOC = L("socrates.json")
-SOC_AUD = os.path.join(ROOT, "assets", "audio", "soc", f"n{ISSUE['no']}")
 SOC_IMG = os.path.join(ROOT, "assets", "img", "socrates")
+SOC_FACES = ("hello", "listen", "curious", "think", "wow", "praise", "laugh", "hmm", "cheer", "warm")
 if SOC:
-    _ids = ["intro", "s1q", "closing", "retry"] + [s["id"] + b["k"] for s in SOC["steps"] for b in s["branches"]] + ["end_" + e["k"] for e in SOC["endings"]]
-    _miss = [i for i in _ids if not os.path.exists(os.path.join(SOC_AUD, i + ".mp3"))]
-    print("소크라테스 대사", len(_ids), "개 | 녹음 없는 대사:", _miss or "없음")
-    os.makedirs(os.path.join(SITE, "assets", "audio", "soc", f"n{ISSUE['no']}"), exist_ok=True); os.makedirs(os.path.join(SITE, "assets", "img", "socrates"), exist_ok=True)
-    for i in _ids:
-        f = os.path.join(SOC_AUD, i + ".mp3")
-        if os.path.exists(f): shutil.copy(f, os.path.join(SITE, "assets", "audio", "soc", f"n{ISSUE['no']}", i + ".mp3"))
-    for n in ("talk", "listen", "praise"): shutil.copy(os.path.join(SOC_IMG, n + ".png"), os.path.join(SITE, "assets", "img", "socrates", n + ".png"))
+    assert SOC.get("v") == 2, "socrates.json은 v2 형식이어야 해요(노바가 글로 묻는 방식)"
+    _miss = [f for f in SOC_FACES if not os.path.exists(os.path.join(SOC_IMG, f"nova_{f}.png"))]
+    print("생각 산책:", SOC["topic"], "| 질문", len(SOC["steps"]), "| 없는 표정 그림:", _miss or "없음")
+    os.makedirs(os.path.join(SITE, "assets", "img", "socrates"), exist_ok=True)
+    for f in SOC_FACES:
+        if f not in _miss: shutil.copy(os.path.join(SOC_IMG, f"nova_{f}.png"), os.path.join(SITE, "assets", "img", "socrates", f"nova_{f}.png"))
 def soc_data(embed):
     if not SOC: return None
-    d = json.loads(json.dumps(SOC, ensure_ascii=False)); d.pop("voice", None)
-    ids = ["intro", "s1q", "closing", "retry"] + [s["id"] + b["k"] for s in SOC["steps"] for b in s["branches"]] + ["end_" + e["k"] for e in SOC["endings"]]
-    au = {}
-    for i in ids:
-        f = os.path.join(SOC_AUD, i + ".mp3")
-        if os.path.exists(f): au[i] = f"assets/audio/soc/n{ISSUE['no']}/{i}.mp3?v=" + __import__("hashlib").md5(open(f, "rb").read()).hexdigest()[:8] if embed else "data:audio/mpeg;base64," + base64.b64encode(open(f, "rb").read()).decode()
-    d["audio"] = au
-    d["img"] = {n: (f"assets/img/socrates/{n}.png" if embed else "data:image/png;base64," + base64.b64encode(open(os.path.join(SOC_IMG, n + ".png"), "rb").read()).decode()) for n in ("talk", "listen", "praise")}
+    d = json.loads(json.dumps(SOC, ensure_ascii=False))
+    d["img"] = {f: (f"assets/img/socrates/nova_{f}.png" if embed else "data:image/png;base64," + base64.b64encode(open(os.path.join(SOC_IMG, f"nova_{f}.png"), "rb").read()).decode())
+                for f in SOC_FACES if os.path.exists(os.path.join(SOC_IMG, f"nova_{f}.png"))}
     return d
+# '무엇이든 물어보세요' 단추 그림(2026-12-02: 말로 묻기 아이콘, 힉스필드)
+ASK_IC = os.path.join(ROOT, "assets", "img", "ask_voice.png")
+if os.path.exists(ASK_IC): os.makedirs(os.path.join(SITE, "assets", "img"), exist_ok=True); shutil.copy(ASK_IC, os.path.join(SITE, "assets", "img", "ask_voice.png"))
+def ask_icon(embed):
+    if not os.path.exists(ASK_IC): return ""
+    return "assets/img/ask_voice.png" if embed else "data:image/png;base64," + base64.b64encode(open(ASK_IC, "rb").read()).decode()
 
 def data(embed):
     src = (lambda p: "assets/img/" + os.path.basename(p)) if embed else _uri
@@ -345,10 +345,10 @@ def data(embed):
     return {
       "issue": ISSUE, "build": VER, "sections": SECTIONS, "articles": arts, "figs": FIGS, "cover": COVER, "toc": toc,
       "editorNote": ED.get("editorNote") or "한 번 보고 다 봤다고 생각한 적이 있나요? 이번 호의 주제는 '다시 보면 보이는 것'이에요. 탐사선 헤라는 4년 전 우주선이 부딪친 소행성을 다시 찾아갔어요. 급하게 보낸 재난문자를 다시 읽어 보니 틀린 낱말이 있었어요. 한 달 548만 원을 물건으로 바꿔 다시 보면 살 수 있는 것은 줄어 있어요. 호쿠사이의 파도 그림에서는 가장 작게 그려진 산이 주인공이에요. 이번 주에는 무엇을 한 번 더 들여다볼까요?",
-      "newsQuiz": NQ, "mathQuiz": math_q["levels"],
+      "newsQuiz": NQ, "mathQuiz": {},   # 2026-12-02 편집인: 수학 문제는 빼요(math_quiz.json은 남겨 둠)
       "quizNote": "수학 퀴즈는 이번 호 수학 기사 두 편(지도 칠하기, 꺾은선그래프)과 4학년 2학기 범위(분수·소수의 덧셈과 뺄셈, 삼각형, 다각형)에서 냈어요. 아빠가 문제 파일을 주시면 거기에 맞춰요.",
       "sudoku": sud, "video": VIDEO, "askPrompt": ASK, "askExample": "예: 소행성은 왜 공처럼 둥글지 않고 울퉁불퉁한가요?",
-      "sims": SIMS, "embed": embed, **({"socrates": soc_data(embed)} if SOC else {}),
+      "sims": SIMS, "embed": embed, **({"socrates": soc_data(embed)} if SOC else {}), "askIcon": ask_icon(embed),
       **({} if embed or ACH_DATA is None else {"achData": ACH_DATA}),
       **({} if embed else {"issuesIndex": [{k: v for k, v in x.items() if k != "file"} for x in idx["issues"]], "siteUrl": SITE_URL}),
       "images": {k: src(p) for k, p in IMAGES.items() if not k.startswith("cover_")},

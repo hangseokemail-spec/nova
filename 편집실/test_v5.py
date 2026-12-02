@@ -194,14 +194,14 @@ async def test_read(br, vp, name):
 async def test_quiz(br, vp, name):
     ctx, pg, errs = await new_page(br, vp)
     await pg.goto(BASE + "?d=" + CUR + "#quiz"); await pg.wait_for_selector("[data-type]")
-    for typ, lv, qs in [("news", "보통", D3["newsQuiz"]["보통"]), ("math", "보통", D3["mathQuiz"]["보통"]), ("news", "어려움", D3["newsQuiz"]["어려움"])]:
+    # 2026-12-02 편집인: 탭 이름은 '생각 산책', 수학 문제는 빼요
+    tab = await pg.inner_text('.tab[data-s="quiz"]'); nmath = await pg.locator('[data-type="math"]').count()
+    ok(f"[{name}] 생각 산책 탭: 이름이 바뀌고 수학 문제 단추가 없어요", "생각 산책" in tab and nmath == 0, f"{tab!r} 수학 {nmath}")
+    for typ, lv, qs in [("news", "보통", D3["newsQuiz"]["보통"]), ("news", "어려움", D3["newsQuiz"]["어려움"])]:
         await pg.click(f'[data-type="{typ}"]'); await pg.click(f'[data-l="{lv}"]')
         for q in qs:
             if q["type"] == "mc": await pg.click(f'#quizBox [data-a="{q["answer"]}"]')
             elif q["type"] == "ox": await pg.click(f'#quizBox [data-a="{q["answer"]}"]')
-            elif typ == "math":
-                for ch in str(q["answer"]): await pg.click(f'#quizBox [data-k="{ch}"]')
-                await pg.click('#quizBox [data-k="확인"]')
             else:
                 await pg.fill("#tin", str(q["answer"])); await pg.click("#tok")
             await pg.click("#nx")
@@ -292,9 +292,9 @@ async def test_ask(br, vp, name):
     ok(f"[{name}] 질문: 생각 중 표시 → 답 표시", "생각 중" in w and "시험용 답" in t, t[:40])
     ok(f"[{name}] 질문: text/plain POST, 본문 {{q, issue}}", (seen.get("ct") or "").startswith("text/plain") and body.get("q") and body.get("issue") == 3, json.dumps(body, ensure_ascii=False)[:80])
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_ask_answer.png"))
-    # 300자 제한(화면)
-    await pg.fill("#qIn", "가" * 400); v = await pg.eval_on_selector("#qIn", "e => e.value.length")
-    ok(f"[{name}] 질문 300자 제한(화면)", v == 300, str(v))
+    # 2000자 제한(화면, 2026-12-02 편집인: 300 → 2000)
+    await pg.fill("#qIn", "가" * 2100); v = await pg.eval_on_selector("#qIn", "e => e.value.length")
+    ok(f"[{name}] 질문 2000자 제한(화면)", v == 2000, str(v))
     ok(f"[{name}] 질문 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
     await ctx.close()
     # (다) 서버가 꺼져 있을 때
@@ -1044,39 +1044,54 @@ FAKE_SR = """window.SpeechRecognition = window.webkitSpeechRecognition = class {
 window.NOVA_SOC_FAST = true;"""
 
 async def test_socrates(br, vp, name):
-    # 소크라테스와 생각 산책(2026-12-02): 녹음 28개·그림 3장, 마이크로 대답(가짜 음성 인식)·단추·글, 생각 지도, 업적, 질문 서버 있을 때와 없을 때
+    # 노바와 생각 산책(2026-12-02 개편): 노바가 글로 묻고 아이는 말로(가짜 음성 인식)·고르기·글로 대답, 서버가 다음 질문, 생각 지도, 업적
+    #   + 무엇이든 물어보세요 말로 묻기·새 아이콘
     for mode, url in (("서버", f"http://127.0.0.1:{ASKPORT}/ask"), ("서버 없음", "")):
         ctx, pg, errs = await new_page(br, vp, ask_url=url)
         await ctx.add_init_script(FAKE_SR)
         await pg.goto(BASE + "?d=" + CUR + "#quiz"); await pg.wait_for_selector("#socStart")
         await pg.evaluate("window.NOVA_MSC_CALM = true")
         if mode == "서버":
-            n_au = await pg.evaluate("Object.keys(window.__NOVA_SOC__.data.audio || {}).length")
-            heads = await pg.evaluate("""Promise.all(Object.values(window.__NOVA_SOC__.data.audio).map(u => fetch(u, {method: 'HEAD'}).then(r => r.ok).catch(() => false)))""")
-            imgok = await pg.eval_on_selector(".soc-img", "i => i.complete && i.naturalWidth > 0")
-            ok(f"[{name}] 소크라테스: 녹음 28개 모두 열림·할아버지 그림", n_au == 28 and all(heads) and imgok, f"{n_au}, {heads.count(False)}개 안 열림")
-        await pg.click("#socStart"); await pg.wait_for_timeout(300)
-        await pg.click("#socMic"); await pg.wait_for_timeout(800)
-        first = await pg.evaluate("window.__NOVA_SOC__.st.turns.map(t => t.id + t.k)")
+            faces = await pg.evaluate("""Promise.all(Object.values(window.__NOVA_SOC__.data.img).map(u => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = u; })))""")
+            ok(f"[{name}] 생각 산책: 노바 표정 그림 10장 모두 열림, 녹음 없음", len(faces) == 10 and all(faces) and not await pg.evaluate("'audio' in window.__NOVA_SOC__.data"), f"{len(faces)}장, {faces.count(False)}장 안 열림")
+        await pg.click("#socStart"); await pg.wait_for_selector(".soc-msg.nova .soc-q")
+        q1 = await pg.inner_text(".soc-msg.nova.cur .soc-q"); nchip = await pg.locator("#socChips button").count()
+        ok(f"[{name}] 생각 산책({mode}): 첫 질문을 글로 보여 주고 고를 대답 4개", "배달 오토바이" in q1 and nchip == 4, f"{q1!r} {nchip}")
+        await pg.evaluate("window.__say = '어 아이들이 다칠 수 있으니까 막아야 해요'")
+        await pg.click("#socMic"); await pg.wait_for_function("window.__NOVA_SOC__.st.turns.length === 1 && !window.__NOVA_SOC__.st.busy", timeout=8000)
+        me1 = await pg.inner_text(".soc-msg.me .soc-bub"); q2 = await pg.inner_text(".soc-msg.nova.cur")
+        want = "왜 그렇게 생각했어요?" if mode == "서버" else "누가 무엇을 잃게"
+        ok(f"[{name}] 생각 산책({mode}): 말한 내용이 글로 남고, 그 말에 이어 다음 질문", "다칠 수 있으니까" in me1 and want in q2, f"{me1!r} / {q2[:60]!r}")
+        await pg.locator("#socChips button").first.click(); await pg.wait_for_function("window.__NOVA_SOC__.st.turns.length === 2 && !window.__NOVA_SOC__.st.busy", timeout=8000)
         await pg.evaluate("document.querySelector('#socPick').open = true")
-        await pg.click('#socOpts [data-k="a"]'); await pg.wait_for_timeout(300)
-        await pg.fill("#socTxt", "물건 가격표에 정해져 있어요"); await pg.click("#socSend"); await pg.wait_for_timeout(900)
-        await pg.click('#socOpts [data-k="a"]'); await pg.wait_for_timeout(300)
-        await pg.click('#socOpts [data-k="b"]'); await pg.wait_for_selector(".soc-map", timeout=8000)
-        turns = await pg.evaluate("window.__NOVA_SOC__.st.turns.map(t => t.id + t.k)")
-        mp = await pg.inner_text(".soc-map")
-        saved = await pg.evaluate("(() => { try { return Object.values(JSON.parse(localStorage.getItem('nova-1') || '{}').soc || {}).length } catch(e) { return -1 } })()")
-        ok(f"[{name}] 소크라테스({mode}): 말로 대답→갈래(s1b), 다섯 질문 뒤 생각 지도(잘한 점·생각해 볼 곳·도구·질문)·기기에 저장",
-           first == ["s1b"] and turns == ["s1b", "s2a", "s3b", "s4a", "s5b"] and all(k in mp for k in ("잘한 점", "한 번 더 생각해 볼 곳", "오늘의 생각 도구", "집에서 이야기해 볼 질문")) and saved >= 1,
-           f"{first} {turns} 저장 {saved}")
+        await pg.fill("#socTxt", "천천히 다니기로 약속하면 될 것 같아요"); await pg.click("#socSend")
+        await pg.wait_for_function("window.__NOVA_SOC__.st.turns.length === 3 && !window.__NOVA_SOC__.st.busy", timeout=8000)
+        await pg.evaluate("window.__say = '기사님은 힘들고 속상할 것 같아요'"); await pg.click("#socMic")
+        await pg.wait_for_function("window.__NOVA_SOC__.st.turns.length === 4 && !window.__NOVA_SOC__.st.busy", timeout=8000)
+        await pg.evaluate("window.__say = '정문에 보관함을 두면 좋겠어요'"); await pg.click("#socMic")
+        await pg.wait_for_selector(".soc-map", timeout=10000)
+        turns = await pg.evaluate("window.__NOVA_SOC__.st.turns.map(t => t.k || '-')")
+        nme = await pg.locator(".soc-msg.me").count(); mp = await pg.inner_text(".soc-map")
+        saved = await pg.evaluate("(() => { try { const v = JSON.parse(localStorage.getItem('nova-1') || '{}').soc || {}; return Object.values(v).map(x => Array.isArray(x) ? x.length : 0).reduce((a, b) => a + b, 0) } catch(e) { return -1 } })()")
+        ok(f"[{name}] 생각 산책({mode}): 다섯 대답이 대화로 남고 생각 지도(걸어온 길·잘한 점·생각해 볼 곳·도구·알게 된 것·질문)·기기에 저장",
+           nme == 5 and "보관함" in mp and all(k in mp for k in ("잘한 점", "한 번 더 생각해 볼 곳", "오늘의 생각 도구", "오늘 알게 된 것", "집에서 이야기해 볼 질문")) and saved >= 1
+           and (mode == "서버" or turns[0] == "b"), f"대답 {nme} {turns} 저장 {saved}")
         if mode == "서버":
-            ok(f"[{name}] 소크라테스: 생각 지도를 질문 서버가 씀(시험 서버의 가짜 답)", "(시험)" in mp, mp[:80].replace("\n", " "))
+            ok(f"[{name}] 생각 산책: 생각 지도를 질문 서버가 씀(시험 서버의 가짜 답)", "(시험)" in mp, mp[:80].replace("\n", " "))
+        await pg.screenshot(path=os.path.join(SHOT, f"{name}_soc_{'srv' if mode == '서버' else 'local'}.png"), full_page=False)
         await pg.wait_for_timeout(400)
         ach = await pg.evaluate("(() => { try { const s = JSON.parse(localStorage.getItem('nova-1') || '{}'); return JSON.stringify(s.ach || s.achDone || {}).includes('soc_walk1') } catch(e) { return false } })()")
-        ok(f"[{name}] 소크라테스({mode}): 업적 '할아버지와 첫 산책'", ach)
+        ok(f"[{name}] 생각 산책({mode}): 업적 '첫 생각 산책'", ach)
         await pg.click("#socArt"); await pg.wait_for_timeout(400)
         on = await pg.evaluate("location.hash")
-        ok(f"[{name}] 소크라테스({mode}): '기사 읽으러 가기' → 사람 탭, 콘솔 오류 없음", "people" in on and not errs, f"{on} {errs[:2]}")
+        ok(f"[{name}] 생각 산책({mode}): '기사 읽으러 가기' → 사회 탭, 콘솔 오류 없음", "society" in on and not errs, f"{on} {errs[:2]}")
+        if mode == "서버":   # 무엇이든 물어보세요: 새 아이콘, 말로 묻기 → 저절로 보내고 답
+            icon = await pg.eval_on_selector("#askBtn .ask-img", "i => i.complete && i.naturalWidth > 0")
+            await pg.evaluate("window.__say = '별은 왜 반짝반짝 빛나 보여요'")
+            await pg.click("#askBtn"); await pg.click("#qMic"); await pg.wait_for_selector("#qAns .ans:not(.wait)", timeout=8000)
+            qv = await pg.input_value("#qIn"); ans = await pg.inner_text("#qAns")
+            mx = await pg.get_attribute("#qIn", "maxlength")
+            ok(f"[{name}] 물어보세요: 말하기 그림 아이콘, 말로 물으면 저절로 보내 답, 2000자까지", icon and "반짝반짝" in qv and len(ans) > 10 and mx == "2000", f"{icon} {qv!r} {ans[:30]!r} {mx}")
         await ctx.close()
 
 async def test_mascot_trait(br, vp, name):

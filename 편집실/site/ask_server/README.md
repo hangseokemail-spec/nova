@@ -36,7 +36,18 @@ curl -fsSL "https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8
 B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/install.sh?v=$(date +%s)" -o /tmp/nova_install.sh && grep -qF 'NOVA_NO_HTTPS=1; o80=' /tmp/nova_install.sh && sudo cp /tmp/nova_install.sh /opt/nova-ask-src/install.sh; sudo install -m 644 /opt/nova-ask-src/nova_ask.py /opt/nova-ask/nova_ask.py && sudo systemctl restart nova-ask && sleep 2 && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
 ```
 
-## 서버 갱신하기 (2026-12-02: 소크라테스와 생각 산책)
+## 서버 갱신하기 (2026-12-02 저녁: 노바와 생각 산책 새 방식 · 질문 2000자)
+
+노바가 아이 말을 보고 다음 질문을 그때그때 만드는 기능(`/ask/socrates` mode `next`)과 질문 2000자를 켜는 한 줄이에요. 새 `nova_ask.py`를 seoks.app에서 받아 바꾸고 서비스만 다시 켜요(Caddy·API 키·별점은 그대로).
+
+```bash
+B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/nova_ask.py?v=$(date +%s)" -o /tmp/nova_ask.py && grep -q soc_next /tmp/nova_ask.py && sudo install -m 644 /tmp/nova_ask.py /opt/nova-ask-src/nova_ask.py && sudo install -m 644 /tmp/nova_ask.py /opt/nova-ask/nova_ask.py && sudo systemctl restart nova-ask && sleep 2 && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"next","topic":"아파트 단지 안에 배달 오토바이가 들어가도 될까?","brief":"","step":1,"total":5,"turns":[],"q":"배달 오토바이를 단지 안까지 들어오게 할 거예요, 막을 거예요?","a":"어 아이들이 다칠 수 있으니까 막아야 해요"}'; echo
+```
+
+- 마지막 줄에 `{"heard": ..., "react": ..., "q": ...}`가 보이면 성공이에요. `grep`에서 멈추면(아무것도 안 나옴) seoks.app에 새 파일이 아직 안 올라온 것이니 10분쯤 뒤 다시 붙여 넣어요.
+- 새 주소: `POST /ask/socrates` mode `next`(다음 질문), `map`(생각 지도). 횟수 상한은 질문과 따로(`NOVA_SOC_PER_IP_HOUR` 기본 60, `NOVA_SOC_DAILY_MAX` 기본 600). 대화 내용은 기록에 남기지 않아요(글자 수·단계·표정만).
+
+## (지난 안내) 서버 갱신하기 (2026-12-02 오후: 소크라테스와 생각 산책 첫판)
 
 아래 **한 줄**을 브라우저 SSH 창에 붙여 넣으면 새 `nova_ask.py`를 받아(저장소가 비공개라 seoks.app에서 받아요) 서비스를 다시 켜요. 새 사이트 주소(seoks.app)에서 오는 질문·별점도 받게 `/etc/nova-ask.env`에 허용 주소를 한 줄 더해요(이미 그 줄이 있으면 그대로 둬요). API 키·서아 확인 암호·별점은 그대로 남아요.
 

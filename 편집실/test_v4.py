@@ -270,9 +270,9 @@ async def test_ask(br, vp, name):
     ok(f"[{name}] 질문: 생각 중 표시 → 답 표시", "생각 중" in w and "시험용 답" in t, t[:40])
     ok(f"[{name}] 질문: text/plain POST, 본문 {{q, issue}}", (seen.get("ct") or "").startswith("text/plain") and body.get("q") and body.get("issue") == 2, json.dumps(body, ensure_ascii=False)[:80])
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_ask_answer.png"))
-    # 300자 제한(화면)
-    await pg.fill("#qIn", "가" * 400); v = await pg.eval_on_selector("#qIn", "e => e.value.length")
-    ok(f"[{name}] 질문 300자 제한(화면)", v == 300, str(v))
+    # 2000자 제한(화면, 2026-12-02 편집인: 300 → 2000)
+    await pg.fill("#qIn", "가" * 2100); v = await pg.eval_on_selector("#qIn", "e => e.value.length")
+    ok(f"[{name}] 질문 2000자 제한(화면)", v == 2000, str(v))
     ok(f"[{name}] 질문 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
     await ctx.close()
     # (다) 서버가 꺼져 있을 때
