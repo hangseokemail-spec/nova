@@ -193,21 +193,23 @@ async def test_read(br, vp, name):
 
 async def test_quiz(br, vp, name):
     ctx, pg, errs = await new_page(br, vp)
-    await pg.goto(BASE + "?d=" + CUR + "#quiz"); await pg.wait_for_selector("[data-type]")
-    # 2026-12-02 편집인: 탭 이름은 '생각 산책', 수학 문제는 빼요
-    tab = await pg.inner_text('.tab[data-s="quiz"]'); nmath = await pg.locator('[data-type="math"]').count()
-    ok(f"[{name}] 생각 산책 탭: 이름이 바뀌고 수학 문제 단추가 없어요", "생각 산책" in tab and nmath == 0, f"{tab!r} 수학 {nmath}")
-    for typ, lv, qs in [("news", "보통", D3["newsQuiz"]["보통"]), ("news", "어려움", D3["newsQuiz"]["어려움"])]:
+    # 2026-12-02 편집인: 탭 이름은 '생각 산책', 기사 퀴즈·수학 문제는 빼요(제3호). 지난 호 퀴즈는 그대로 열려요
+    await pg.goto(BASE + "?d=" + CUR + "#quiz"); await pg.wait_for_selector("#socStart")
+    tab = await pg.inner_text('.tab[data-s="quiz"]'); nq = await pg.locator("#quizBox, [data-type]").count()
+    ok(f"[{name}] 생각 산책 탭: 이름이 바뀌고 퀴즈가 없어요", "생각 산책" in tab and nq == 0, f"{tab!r} 퀴즈 칸 {nq}")
+    D2 = json.load(open(os.path.join(SITE, "editions", "2026-11-20.json"), encoding="utf-8"))
+    await pg.goto(BASE + "?d=2026-11-20#quiz"); await pg.wait_for_selector("[data-type]")
+    for typ, lv, qs in [("news", "보통", D2["newsQuiz"]["보통"])]:
         await pg.click(f'[data-type="{typ}"]'); await pg.click(f'[data-l="{lv}"]')
         for q in qs:
-            if q["type"] == "mc": await pg.click(f'#quizBox [data-a="{q["answer"]}"]')
-            elif q["type"] == "ox": await pg.click(f'#quizBox [data-a="{q["answer"]}"]')
+            if q["type"] in ("mc", "ox"): await pg.click(f'#quizBox [data-a="{q["answer"]}"]')
             else:
                 await pg.fill("#tin", str(q["answer"])); await pg.click("#tok")
             await pg.click("#nx")
         res = await pg.inner_text("#quizBox")
-        ok(f"[{name}] 퀴즈 채점 {typ} {lv} 모두 정답", f"{len(qs)} / {len(qs)}" in res, res.split("\n")[1] if "\n" in res else res[:20])
+        ok(f"[{name}] 지난 호(제2호) 퀴즈 채점 {typ} {lv} 모두 정답", f"{len(qs)} / {len(qs)}" in res, res.split("\n")[1] if "\n" in res else res[:20])
         await pg.click("#again")
+    D3 = D2   # 아래 '틀린 답' 시험도 제2호 문제로
     # 틀린 답 한 번
     await pg.click('[data-type="news"]'); await pg.click('[data-l="쉬움"]')
     q = D3["newsQuiz"]["쉬움"][0]
@@ -695,7 +697,7 @@ async def test_ach_data(br, vp, name):
     import datetime as _d
     ctx, pg, errs = await new_page(br, vp, ls={"cnt": {"quizCorrect": 19}, "read": {"2026-11-20:gorilla": kst("2026-11-21 10:00")}})
     await pg.clock.install(time=_d.datetime(2026, 11, 28, 10, 0, tzinfo=_d.timezone(_d.timedelta(hours=9))))
-    await pg.goto(BASE + "#quiz"); await pg.wait_for_selector("[data-type]")
+    await pg.goto(BASE + "?d=2026-11-20#quiz"); await pg.wait_for_selector("[data-type]")   # 제3호는 퀴즈를 뺐으니 제2호 퀴즈로(2026-12-02)
     await pg.clock.run_for(1500)
     await pg.click("#achBtn"); await pg.wait_for_selector("#achv.on .badge")
     vis = await pg.eval_on_selector_all("#achv .badge[data-aid]", "es => es.map(e => e.dataset.aid)")
@@ -709,11 +711,12 @@ async def test_ach_data(br, vp, name):
     await pg.click("#achClose")
     # 퀴즈 '쉬움'을 모두 맞혀 정답 19 → 30개
     await pg.click('[data-type="news"]'); await pg.click('[data-l="쉬움"]')
-    for q in D3["newsQuiz"]["쉬움"]:
+    QE = json.load(open(os.path.join(SITE, "editions", "2026-11-20.json"), encoding="utf-8"))["newsQuiz"]["쉬움"]
+    for q in QE:
         await pg.click(f'#quizBox [data-a="{q["answer"]}"]'); await pg.click("#nx")
     await pg.clock.run_for(800)
     st = await pg.evaluate("JSON.parse(localStorage.getItem('nova-1'))")
-    ok(f"[{name}] quizCorrect 누적(19 → {st['cnt'].get('quizCorrect')})으로 '정답 스무 고개' 달성", st["cnt"].get("quizCorrect") == 19 + len(D3["newsQuiz"]["쉬움"]) and "quiz_correct_20" in st["ach"] and "quiz_correct_50" not in st["ach"] and prog.strip() == "19 / 20", f"진행 {prog.strip()}")
+    ok(f"[{name}] quizCorrect 누적(19 → {st['cnt'].get('quizCorrect')})으로 '정답 스무 고개' 달성", st["cnt"].get("quizCorrect") == 19 + len(QE) and "quiz_correct_20" in st["ach"] and "quiz_correct_50" not in st["ach"] and prog.strip() == "19 / 20", f"진행 {prog.strip()}")
     await pg.clock.run_for(3000)
     cnt = await pg.eval_on_selector("#achBtn .achn", "e => +e.textContent")
     ok(f"[{name}] 업적 단추 옆 달성 개수", cnt == len(st["ach"]), f"{cnt} / {len(st['ach'])}")
@@ -1054,7 +1057,13 @@ async def test_socrates(br, vp, name):
         if mode == "서버":
             faces = await pg.evaluate("""Promise.all(Object.values(window.__NOVA_SOC__.data.img).map(u => new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = u; })))""")
             ok(f"[{name}] 생각 산책: 노바 표정 그림 10장 모두 열림, 녹음 없음", len(faces) == 10 and all(faces) and not await pg.evaluate("'audio' in window.__NOVA_SOC__.data"), f"{len(faces)}장, {faces.count(False)}장 안 열림")
+        if mode == "서버 없음":   # 마스코트를 바꾸면 질문 친구도 바뀌어요(2026-12-02): 탕탕은 동작 그림, 펭은 편집부 그림(SVG)
+            await pg.click("#mscBtn"); await pg.click("#mscMenu [data-mpick]"); await pg.click('#mscMenu [data-mch="tang"]'); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
         await pg.click("#socStart"); await pg.wait_for_selector(".soc-msg.nova .soc-q")
+        if mode == "서버 없음":
+            av = await pg.get_attribute(".soc-msg.nova.cur .soc-av", "src"); hello = await pg.inner_text(".soc-msg.nova.cur .soc-react")
+            peng = await pg.evaluate("(() => { const m = window.__NOVA_MSC__; const o = m.chat; m.chat = () => Object.assign(o(), {id: 'peng', name: '펭', ye: '이에요', im: null}); const r = window.__NOVA_SOC__.face('think'); m.chat = o; return r.slice(0, 30); })()")
+            ok(f"[{name}] 생각 산책: 마스코트를 바꾸면 질문 친구도(탕탕 그림·이름, 그림 없는 친구는 편집부 그림)", "tang_" in (av or "") and "탕탕" in hello and "노바" not in hello and peng.startswith("data:image/svg+xml"), f"{(av or '')[-24:]} {hello[:20]!r} {peng}")
         q1 = await pg.inner_text(".soc-msg.nova.cur .soc-q"); nchip = await pg.locator("#socChips button").count()
         ok(f"[{name}] 생각 산책({mode}): 첫 질문을 글로 보여 주고 고를 대답 4개", "배달 오토바이" in q1 and nchip == 4, f"{q1!r} {nchip}")
         await pg.evaluate("window.__say = '어 아이들이 다칠 수 있으니까 막아야 해요'")

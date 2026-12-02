@@ -157,12 +157,12 @@ SECTIONS = [
   {"id": "mind", "name": "심리검사", "en": "MIND", "desc": "재미로 보는 검사와 좋아하는 것", "items": ["psytest", "bouba"]},
   {"id": "comic", "name": "만화", "en": "COMICS", "desc": "Nova 만화와 추천 만화", "items": ["comic", "comicrec"]},
   {"id": "sudoku", "name": "스도쿠", "en": "PUZZLE", "desc": "두뇌 놀이", "kind": "sudoku"},
-  {"id": "quiz", "name": "생각 산책", "en": "THINK", "desc": "노바와 생각 산책, 이번 호 기사 퀴즈", "kind": "quiz"},   # 2026-12-02 편집인: '퀴즈' 이름을 '생각 산책'으로 바꾸고 수학 문제는 빼요
+  {"id": "quiz", "name": "생각 산책", "en": "THINK", "desc": "묻고 답하며 내 생각 찾기", "kind": "quiz"},   # 2026-12-02 편집인: '퀴즈' 이름을 '생각 산책'으로 바꾸고, 기사 퀴즈·수학 문제는 빼요(quizOff)
 ]
 for s in SECTIONS: s["items"] = [i for i in s.get("items", []) if i in A]
 SECTIONS = [s for s in SECTIONS if s["id"] == "cover" or s.get("kind") or s["items"]]   # 원고가 하나도 없는 기사 탭은 빼고 조립
 sud = L("sudoku.json")
-KIND_T = {"sudoku": (f"9×9 스도쿠 {len(sud['puzzles'])}판" if sud and "puzzles" in sud else "스도쿠"), "quiz": "생각 산책·기사 퀴즈", "video": "이번 주 영상"}
+KIND_T = {"sudoku": (f"9×9 스도쿠 {len(sud['puzzles'])}판" if sud and "puzzles" in sud else "스도쿠"), "quiz": "묻고 답하며 내 생각 찾기", "video": "이번 주 영상"}
 def plen(i):
     a = A.get(i, {}); n = sum(len(b.get("x", "")) for b in a.get("body", []))
     return max(2, round(n / 550)) if i not in ("books", "comic", "comicrec", "psytest") else 4
@@ -345,7 +345,7 @@ def data(embed):
     return {
       "issue": ISSUE, "build": VER, "sections": SECTIONS, "articles": arts, "figs": FIGS, "cover": COVER, "toc": toc,
       "editorNote": ED.get("editorNote") or "한 번 보고 다 봤다고 생각한 적이 있나요? 이번 호의 주제는 '다시 보면 보이는 것'이에요. 탐사선 헤라는 4년 전 우주선이 부딪친 소행성을 다시 찾아갔어요. 급하게 보낸 재난문자를 다시 읽어 보니 틀린 낱말이 있었어요. 한 달 548만 원을 물건으로 바꿔 다시 보면 살 수 있는 것은 줄어 있어요. 호쿠사이의 파도 그림에서는 가장 작게 그려진 산이 주인공이에요. 이번 주에는 무엇을 한 번 더 들여다볼까요?",
-      "newsQuiz": NQ, "mathQuiz": {},   # 2026-12-02 편집인: 수학 문제는 빼요(math_quiz.json은 남겨 둠)
+      "newsQuiz": NQ, "mathQuiz": {}, "quizOff": True,   # 기사 퀴즈는 화면에서 빼요(문제는 원고에 남아 있음)   # 2026-12-02 편집인: 수학 문제는 빼요(math_quiz.json은 남겨 둠)
       "quizNote": "수학 퀴즈는 이번 호 수학 기사 두 편(지도 칠하기, 꺾은선그래프)과 4학년 2학기 범위(분수·소수의 덧셈과 뺄셈, 삼각형, 다각형)에서 냈어요. 아빠가 문제 파일을 주시면 거기에 맞춰요.",
       "sudoku": sud, "video": VIDEO, "askPrompt": ASK, "askExample": "예: 소행성은 왜 공처럼 둥글지 않고 울퉁불퉁한가요?",
       "sims": SIMS, "embed": embed, **({"socrates": soc_data(embed)} if SOC else {}), "askIcon": ask_icon(embed),
