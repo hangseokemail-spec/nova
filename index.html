@@ -224,8 +224,9 @@ body.inner .dateline{display:none}
 body.inner .nameplate{padding:6px 0 4px;border-bottom-width:3px}
 body.inner .nameplate h1{font-size:38px}
 body.inner .nameplate .en,body.inner .nameplate .motto{display:none}
-body.inner .mast-tools{margin-top:-30px}
-@media(max-width:600px){body.inner .nameplate{text-align:left} body.inner .mast-tools{margin-top:-32px;justify-content:flex-end}}
+body.inner .mast{position:relative}
+body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2026-12-02: 단추가 제호 아래 두 줄을 가로지르지 않게, 줄 위 빈칸에 둠 */
+@media(max-width:600px){body.inner .nameplate{text-align:left} body.inner .mast-tools{right:14px;margin:0;justify-content:flex-end}}
 .toast{position:fixed;left:50%;top:60px;transform:translateX(-50%);word-break:keep-all;text-align:center;max-width:calc(100vw - 32px);background:var(--ink);color:var(--paper);font-family:'Noto Sans KR';font-weight:700;padding:9px 14px;z-index:50;display:none}
 .bintro{font-size:16px;line-height:1.75;margin:14px 0}
 .bscore{display:flex;flex-direction:column;gap:3px;margin:10px 0 12px;padding:8px 10px;border:1px solid var(--ink);font-family:'Noto Sans KR';font-size:12.5px;background:#FBF8F1}
@@ -830,7 +831,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.11.27-2111";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.02-1756";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
