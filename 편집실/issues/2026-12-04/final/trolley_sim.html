@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선로 딜레마 투표 단추 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .tv- 부분만 템플릿에 실림(build_v4.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.tv-sim .tv-q{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:16px;margin:4px 14px 10px;color:var(--navy);text-align:center}
+.tv-sim .tv-btns{display:flex;gap:10px;margin:0 14px 10px}
+.tv-sim .tv-btns button{flex:1 1 0;min-width:0;min-height:56px;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:16px;line-height:1.35;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 8px;cursor:pointer;border-radius:0;touch-action:manipulation}
+.tv-sim .tv-btns button small{display:block;font-weight:500;font-size:13px;color:var(--gray);margin-top:2px}
+.tv-sim .tv-btns button.on{background:var(--ink);color:var(--paper)}
+.tv-sim .tv-btns button.on small{color:#E8E2D4}
+.tv-sim .tv-btns button:focus-visible,.tv-sim .tv-again:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.tv-sim .tv-res{display:none;margin:4px 14px 6px;font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.65}
+.tv-sim .tv-res.show{display:block}
+.tv-sim .tv-mine{background:#FFF3D6;border-left:4px solid var(--red);padding:9px 11px;margin:0 0 10px}
+.tv-sim .tv-mine b{color:var(--red)}
+.tv-sim .tv-world{border:1.5px dashed var(--navy);background:#fff;padding:9px 11px;margin:0 0 10px}
+.tv-sim .tv-dots{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px;justify-content:center}
+.tv-sim .tv-dots span{display:inline-block;box-sizing:border-box;width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);background:#fff}
+.tv-sim .tv-dots span.f{background:var(--navy)}
+.tv-sim .tv-key{font-size:13px;color:var(--gray);text-align:center;margin:0 0 4px}
+.tv-sim .tv-again{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;border-radius:0;display:block;margin:0 auto}
+.tv-sim p.tv-note{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);margin:8px 14px 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제4호 사람 ⓐ 「고장 난 장난감 기차, 레버를 당길까?」 투표 단추 시험판(기자4). 편찬 때 template_v4.html의 SIMS 방식(build_v4.py load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 선로 딜레마 투표 단추 (trolleySimHtml / bindTrolleySim, id·클래스 접두사 tv) ---------- */
+function trolleySimHtml(){
+  return `<div class="sim tv-sim" id="tvSim">
+    <div class="sim-head">직접 골라 보기 · 레버를 당길까?</div>
+    <p class="sim-goal">고장 난 장난감 기차가 멈추지 않고 달려와요. <b>그대로 두면</b> 앞 선로의 인형 다섯이, <b>레버를 당기면</b> 옆 선로의 인형 하나가 크게 다쳐요.</p>
+    <div class="tv-q" id="tvQ">여러분이라면 어떻게 할까요?</div>
+    <div class="tv-btns" role="group" aria-label="고르기">
+      <button type="button" id="tvPull" data-tv="pull" aria-pressed="false">레버를 당긴다<small>옆 선로의 하나가 다쳐요</small></button>
+      <button type="button" id="tvStay" data-tv="stay" aria-pressed="false">그대로 둔다<small>앞 선로의 다섯이 다쳐요</small></button>
+    </div>
+    <div class="tv-res" id="tvRes" aria-live="polite">
+      <div class="tv-mine" id="tvMine"></div>
+      <div class="tv-world">
+        42개 나라 사람들은 나라마다 평균으로 <b>10명 중 8명쯤</b>이 레버를 당긴다고 답했어요. 그렇다고 그것이 정답은 아니에요. 그대로 두겠다는 답에도 저마다 까닭이 있어요.
+        <div class="tv-dots" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span></div>
+        <div class="tv-key">● 레버를 당긴다 8명쯤 · ○ 그대로 둔다 2명쯤 (10명으로 바꾸어 본 것)</div>
+      </div>
+      <button type="button" class="tv-again" id="tvAgain">다시 고르기</button>
+    </div>
+    <p class="tv-note">고른 것은 이 기기에만 남고, 어디에도 보내지 않아요.</p>
+  </div>`;
+}
+function bindTrolleySim(){
+  const root = document.getElementById("tvSim");
+  if (!root || root.dataset.tvBound) return;
+  root.dataset.tvBound = "1";
+  const KEY = "nova-tv-trolley-v1";
+  const $t = id => root.querySelector("#" + id);
+  const MSG = {
+    pull: "<b>레버를 당긴다</b>를 골랐어요. 다섯을 지키는 대신, 옆 선로의 하나가 크게 다쳐요. 왜 그렇게 골랐는지 한 문장으로 말해 볼까요?",
+    stay: "<b>그대로 둔다</b>를 골랐어요. 내 손으로 선로를 바꿔 누군가를 다치게 하고 싶지 않은 마음일 수 있어요. 왜 그렇게 골랐는지 한 문장으로 말해 볼까요?"
+  };
+  function load(){ try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); return v && MSG[v.v] ? v.v : null; } catch (e) { return null; } }
+  function save(v){ try { if (v) localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); else localStorage.removeItem(KEY); } catch (e) {} }
+  function show(v, again){
+    root.querySelectorAll("[data-tv]").forEach(b => { const on = b.dataset.tv === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    const res = $t("tvRes");
+    if (!v){ res.classList.remove("show"); $t("tvQ").textContent = "여러분이라면 어떻게 할까요?"; return; }
+    $t("tvMine").innerHTML = (again ? "지난번에 " : "") + MSG[v];
+    $t("tvQ").textContent = "고른 쪽에 까만 표시가 있어요";
+    res.classList.add("show");
+  }
+  root.querySelectorAll("[data-tv]").forEach(b => b.addEventListener("click", () => { save(b.dataset.tv); show(b.dataset.tv, false); }));
+  $t("tvAgain").addEventListener("click", () => { save(null); show(null); const f = $t("tvPull"); if (f && f.focus) f.focus(); });
+  const prev = load();
+  if (prev) show(prev, true);
+}
+document.getElementById("simMount").innerHTML = trolleySimHtml();
+bindTrolleySim();
+</script>
+</body>
+</html>

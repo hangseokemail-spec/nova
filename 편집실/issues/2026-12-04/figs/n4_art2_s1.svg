@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="두 원이 겹치면 겹친 곳에 새 색이 생기는 도식: 노랑과 파랑은 초록, 빨강과 노랑은 주황, 빨강과 파랑은 보라">
+<rect width="720" height="400" fill="#FBF8F1"/>
+<text x="360" y="48" text-anchor="middle" font-size="27" font-weight="700" fill="#1C1A17">두 원이 겹치면, 겹친 곳에 새 색</text>
+<defs>
+<clipPath id="n4-art2-s1-c0"><circle cx="86" cy="180" r="62"/></clipPath>
+<clipPath id="n4-art2-s1-c1"><circle cx="326" cy="180" r="62"/></clipPath>
+<clipPath id="n4-art2-s1-c2"><circle cx="566" cy="180" r="62"/></clipPath>
+</defs>
+<rect x="8" y="78" width="224" height="300" rx="14" fill="#F4EFE4" stroke="#D9D0BF" stroke-width="1.5"/>
+<circle cx="86" cy="180" r="62" fill="#F2C53D"/>
+<circle cx="154" cy="180" r="62" fill="#2F6DB5"/>
+<circle cx="154" cy="180" r="62" fill="#3E8E4A" clip-path="url(#n4-art2-s1-c0)"/>
+<circle cx="86" cy="180" r="62" fill="none" stroke="#1C1A17" stroke-width="2"/>
+<circle cx="154" cy="180" r="62" fill="none" stroke="#1C1A17" stroke-width="2"/>
+<text x="120" y="290" text-anchor="middle" font-size="24" fill="#1C1A17">노랑 + 파랑</text>
+<text x="120" y="340" text-anchor="middle" font-size="28" font-weight="700" fill="#3E8E4A">→ 초록</text>
+<rect x="248" y="78" width="224" height="300" rx="14" fill="#F4EFE4" stroke="#D9D0BF" stroke-width="1.5"/>
+<circle cx="326" cy="180" r="62" fill="#D9453B"/>
+<circle cx="394" cy="180" r="62" fill="#F2C53D"/>
+<circle cx="394" cy="180" r="62" fill="#EC8A2B" clip-path="url(#n4-art2-s1-c1)"/>
+<circle cx="326" cy="180" r="62" fill="none" stroke="#1C1A17" stroke-width="2"/>
+<circle cx="394" cy="180" r="62" fill="none" stroke="#1C1A17" stroke-width="2"/>
+<text x="360" y="290" text-anchor="middle" font-size="24" fill="#1C1A17">빨강 + 노랑</text>
+<text x="360" y="340" text-anchor="middle" font-size="28" font-weight="700" fill="#EC8A2B">→ 주황</text>
+<rect x="488" y="78" width="224" height="300" rx="14" fill="#F4EFE4" stroke="#D9D0BF" stroke-width="1.5"/>
+<circle cx="566" cy="180" r="62" fill="#D9453B"/>
+<circle cx="634" cy="180" r="62" fill="#2F6DB5"/>
+<circle cx="634" cy="180" r="62" fill="#6E4796" clip-path="url(#n4-art2-s1-c2)"/>
+<circle cx="566" cy="180" r="62" fill="none" stroke="#1C1A17" stroke-width="2"/>
+<circle cx="634" cy="180" r="62" fill="none" stroke="#1C1A17" stroke-width="2"/>
+<text x="600" y="290" text-anchor="middle" font-size="24" fill="#1C1A17">빨강 + 파랑</text>
+<text x="600" y="340" text-anchor="middle" font-size="28" font-weight="700" fill="#6E4796">→ 보라</text>
+</svg>

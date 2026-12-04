@@ -468,6 +468,9 @@ body.has-pastbar .cover1{height:calc(100svh - 80px)}
 /* 만화: 그림 위에 얹는 대사 */
 .strip.ovs .pnl.img{line-height:normal}
 .pnl.ov .pimg{position:relative;line-height:0}
+/* 2026-12-04(제4호): 한 줄 두 칸의 그림 비율이 다르면(panels[].w = 그 줄 안 너비 몫, build가 넣음) 칸 너비를 비율대로 나눠 높이를 맞춰요. w가 없는 지난 호는 그대로 */
+.strip.ovs.ar{display:flex;flex-wrap:wrap}.strip.ovs.ar .pnl{flex:0 0 calc((100% - 10px) * var(--w, .5));min-width:0}.strip.ovs.ar .pnl.wide{flex-basis:100%}
+@media(max-width:600px){.strip.ovs.ar .pnl{flex-basis:100%}}
 .pnl.ov .obubs{position:absolute;top:5%;display:flex;flex-direction:column;gap:4px;line-height:1.35;max-width:64%;align-items:flex-start}
 .pnl.ov .obubs.tl{left:4%}
 .pnl.ov .obubs.tc{left:46%;transform:translateX(-50%);align-items:center;max-width:40%}
@@ -912,7 +915,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.12.02-2118";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.04-1522";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
@@ -1476,7 +1479,7 @@ function comicHtml(){
     const posL = p.lines.filter(l => l.pos && !capL.includes(l));
     const grp = p.lines.filter(l => !capL.includes(l) && !posL.includes(l));
     const wide = M.panels.length % 2 === 1 && i === M.panels.length - 1;
-    return `<div class="pnl img ov ${wide?"wide":""}"><div class="pimg"><img src="${IM["comic_"+(i+1)]}" alt="${i+1}번째 칸: ${esc(p.lines.map(l => l.say).join(" "))}" style="width:100%;display:block">
+    return `<div class="pnl img ov ${wide?"wide":""}"${p.w&&!wide?` style="--w:${+p.w}"`:""}><div class="pimg"><img src="${IM["comic_"+(i+1)]}" alt="${i+1}번째 칸: ${esc(p.lines.map(l => l.say).join(" "))}" style="width:100%;display:block">
       ${grp.length?`<div class="obubs ${p.place==="top-center"?"tc":"tl"}">${grp.map(l => bub(l)).join("")}</div>`:""}
       ${posL.map(l => bub(l, `position:absolute;left:${+l.pos[0]}%;top:${+l.pos[1]}%`)).join("")}
       <span class="pno">${i+1}</span></div>${capL.length?`<div class="capband">${capL.map(l => esc(l.say)).join(" ")}</div>`:""}</div>`;
@@ -1484,12 +1487,12 @@ function comicHtml(){
   const hasPlace = M.panels.some(p => p.place || p.caption);
   let mid;
   if (IM.comic_page) mid = `<div class="comic-img"><img src="${IM.comic_page}" alt="${esc(M.title)}"></div>`;
-  else if (imgs.length === M.panels.length && hasPlace) mid = `<div class="strip gpt ovs">${M.panels.map(ovPanel).join("")}</div>`;
+  else if (imgs.length === M.panels.length && hasPlace) mid = `<div class="strip gpt ovs${M.panels.some(p => p.w)?" ar":""}">${M.panels.map(ovPanel).join("")}</div>`;
   else if (imgs.length === M.panels.length) mid = `<div class="strip gpt">${M.panels.map((p,i)=>`<div class="pnl img ${(M.panels.length%2===1&&i===M.panels.length-1)?"wide":""}"><img src="${IM["comic_"+(i+1)]}" alt="${i+1}번째 칸" style="width:100%;display:block"><div class="bubs">${p.lines.map(bub).join("")}</div><span class="pno">${i+1}</span></div>`).join("")}</div>`;
   else mid = `<div class="comic-wait">이번 호 만화는 그림을 <b>GPT 이미지 모델</b>에게 맡겼어요. 그림이 도착하면 이 쪽에 실려요. 그동안 이야기(콘티)를 먼저 읽어 보세요.</div>
     <div class="conti">${M.panels.map((p,i)=>`<div class="ct-p"><span class="pn">${i+1}</span>${p.lines.map(l=>`<div class="ln ${l.who==="해설"?"nar":l.who==="효과음"?"fx":""}">${l.who==="해설"||l.who==="효과음"?"":`<b>${esc(l.who==="나"?"마스코트":l.who)}</b>`}${esc(l.say)}</div>`).join("")}</div>`).join("")}</div>`;
   return head + mid + `${M.after?`<div class="box"><div class="bt">만화 속 과학</div><div class="bb">${esc(M.after)}</div></div>`:""}
-    <div class="note">${(IM.comic_page||imgs.length)?"그림: GPT 이미지 모델(Nova 편집부 의뢰)":"그림 준비 중: GPT 이미지 모델에 의뢰"} · 마스코트는 서아가 그린 캐릭터예요.</div>${endHtml("comic")}${rateHtml("comic", "이 만화 별점")}${reactHtml("comic")}</article>`;
+    <div class="note">${(IM.comic_page||imgs.length)?(M.credit?esc(M.credit):"그림: GPT 이미지 모델(Nova 편집부 의뢰)"):"그림 준비 중: GPT 이미지 모델에 의뢰"} · 마스코트는 서아가 그린 캐릭터예요.</div>${endHtml("comic")}${rateHtml("comic", "이 만화 별점")}${reactHtml("comic")}</article>`;
 }
 
 /* ---------- 심리검사 ---------- */

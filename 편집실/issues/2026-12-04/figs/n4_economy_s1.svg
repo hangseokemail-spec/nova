@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 660" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="825조 원을 100원으로 보면 큰 분야 다섯 개가 각각 몇 원인지 보여 주는 막대 다섯 개">
+<defs><pattern id="n4-economy-s1-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#FBF8F1" opacity=".35"/></pattern></defs>
+<rect width="720" height="660" fill="#FBF8F1"/>
+<text x="36" y="50" font-size="24" font-weight="900" fill="#1C1A17">825조 원을 100원으로 보면</text>
+<text x="36" y="80" font-size="16" fill="#6B655C">2027년 나라 예산에서 큰 분야 다섯 개만 따로 그렸어요</text>
+<line x1="36" y1="98" x2="684" y2="98" stroke="#1C1A17" stroke-width="2"/><line x1="36" y1="102" x2="684" y2="102" stroke="#1C1A17" stroke-width=".8"/>
+<text x="36" y="154" font-size="19" font-weight="700" fill="#1C1A17">복지·일자리</text>
+<text x="36" y="178" font-size="15" fill="#6B655C">290.3조 원</text>
+<rect x="178" y="132" width="404.7" height="44" rx="4" fill="#1F3A5F"/>
+<rect x="178" y="132" width="404.7" height="44" rx="4" fill="url(#n4-economy-s1-dot)"/>
+<line x1="235.5" y1="138" x2="235.5" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="293.0" y1="138" x2="293.0" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="350.5" y1="138" x2="350.5" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="408.0" y1="138" x2="408.0" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="465.5" y1="138" x2="465.5" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="523.0" y1="138" x2="523.0" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="580.5" y1="138" x2="580.5" y2="170" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<text x="594.7" y="161" font-size="21" font-weight="900" fill="#1F3A5F">약 35원</text>
+<text x="36" y="224" font-size="19" font-weight="700" fill="#1C1A17">행정</text>
+<text x="36" y="248" font-size="15" fill="#6B655C">149.8조 원</text>
+<rect x="178" y="202" width="208.8" height="44" rx="4" fill="#1F3A5F"/>
+<rect x="178" y="202" width="208.8" height="44" rx="4" fill="url(#n4-economy-s1-dot)"/>
+<line x1="235.5" y1="208" x2="235.5" y2="240" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="293.0" y1="208" x2="293.0" y2="240" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="350.5" y1="208" x2="350.5" y2="240" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<text x="398.8" y="231" font-size="21" font-weight="900" fill="#1F3A5F">약 18원</text>
+<text x="36" y="294" font-size="19" font-weight="700" fill="#1C1A17">교육</text>
+<text x="36" y="318" font-size="15" fill="#6B655C">112.4조 원</text>
+<rect x="178" y="272" width="156.7" height="44" rx="4" fill="#1F3A5F"/>
+<rect x="178" y="272" width="156.7" height="44" rx="4" fill="url(#n4-economy-s1-dot)"/>
+<line x1="235.5" y1="278" x2="235.5" y2="310" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<line x1="293.0" y1="278" x2="293.0" y2="310" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<text x="346.7" y="301" font-size="21" font-weight="900" fill="#1F3A5F">약 14원</text>
+<text x="36" y="364" font-size="19" font-weight="700" fill="#1C1A17">국방</text>
+<text x="36" y="388" font-size="15" fill="#6B655C">72.7조 원</text>
+<rect x="178" y="342" width="101.3" height="44" rx="4" fill="#1F3A5F"/>
+<rect x="178" y="342" width="101.3" height="44" rx="4" fill="url(#n4-economy-s1-dot)"/>
+<line x1="235.5" y1="348" x2="235.5" y2="380" stroke="#FBF8F1" stroke-width="1.2" opacity=".55"/>
+<text x="291.3" y="371" font-size="21" font-weight="900" fill="#1F3A5F">약 9원</text>
+<text x="36" y="434" font-size="19" font-weight="700" fill="#1C1A17">산업·에너지</text>
+<text x="36" y="458" font-size="15" fill="#6B655C">41.0조 원</text>
+<rect x="178" y="412" width="57.2" height="44" rx="4" fill="#1F3A5F"/>
+<rect x="178" y="412" width="57.2" height="44" rx="4" fill="url(#n4-economy-s1-dot)"/>
+<text x="247.2" y="441" font-size="21" font-weight="900" fill="#1F3A5F">약 5원</text>
+<text x="178" y="488" font-size="14" fill="#6B655C">막대 속 흰 줄 한 칸 = 5원</text>
+<line x1="36" y1="516" x2="684" y2="516" stroke="#6B655C" stroke-width=".8" stroke-dasharray="4 4"/>
+<text x="36" y="546" font-size="16" fill="#1C1A17">연구개발, 농림·수산, 도로·철도 같은 다른 분야는 빼고 그렸어요.</text>
+<text x="36" y="573" font-size="16" fill="#1C1A17">보도자료 표의 분야를 모두 더하면 전체보다 조금 많아요.</text>
+<text x="36" y="600" font-size="16" fill="#1C1A17">그래서 막대 하나를 조각으로 나누지 않고 따로따로 그렸어요.</text>
+<text x="36" y="642" font-size="13" fill="#6B655C">자료: 기획예산처 보도자료(2026년 12월 2일), 2027년 최종 예산 · 편집부 계산</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="2026년 12월 31일과 2027년 1월 1일 사이의 선과 아동수당 10만 원, 20만 원 막대">
+<rect width="720" height="700" fill="#FBF8F1"/>
+<text x="30" y="46" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start">하루 차이, 선은 여기에 있어요</text>
+<text x="30" y="76" font-size="16" font-weight="500" fill="#6B655C" text-anchor="start">아동수당(한 달 기본 금액) · 아동수당만 견줬어요 · 단위: 만 원</text>
+<line x1="30" y1="96" x2="690" y2="96" stroke="#1C1A17" stroke-width="1.5"/>
+<rect x="70" y="130" width="230" height="230" rx="10" fill="#FBF8F1" stroke="#1C1A17" stroke-width="2.5"/>
+<rect x="70" y="130" width="230" height="56" rx="10" fill="#6B655C"/>
+<rect x="70" y="170" width="230" height="16" fill="#6B655C"/>
+<circle cx="130" cy="130" r="7" fill="#FBF8F1" stroke="#1C1A17" stroke-width="2"/>
+<circle cx="240" cy="130" r="7" fill="#FBF8F1" stroke="#1C1A17" stroke-width="2"/>
+<text x="185" y="167" font-size="20" font-weight="700" fill="#FBF8F1" text-anchor="middle">2026년</text>
+<text x="185" y="230" font-size="22" font-weight="700" fill="#1C1A17" text-anchor="middle">12월</text>
+<text x="185" y="306" font-size="72" font-weight="700" fill="#6B655C" text-anchor="middle">31</text>
+<text x="185" y="344" font-size="18" font-weight="500" fill="#6B655C" text-anchor="middle">목요일</text>
+<rect x="420" y="130" width="230" height="230" rx="10" fill="#FBF8F1" stroke="#1C1A17" stroke-width="2.5"/>
+<rect x="420" y="130" width="230" height="56" rx="10" fill="#1F3A5F"/>
+<rect x="420" y="170" width="230" height="16" fill="#1F3A5F"/>
+<circle cx="480" cy="130" r="7" fill="#FBF8F1" stroke="#1C1A17" stroke-width="2"/>
+<circle cx="590" cy="130" r="7" fill="#FBF8F1" stroke="#1C1A17" stroke-width="2"/>
+<text x="535" y="167" font-size="20" font-weight="700" fill="#FBF8F1" text-anchor="middle">2027년</text>
+<text x="535" y="230" font-size="22" font-weight="700" fill="#1C1A17" text-anchor="middle">1월</text>
+<text x="535" y="306" font-size="72" font-weight="700" fill="#1F3A5F" text-anchor="middle">1</text>
+<text x="535" y="344" font-size="18" font-weight="500" fill="#6B655C" text-anchor="middle">금요일</text>
+<line x1="360" y1="116" x2="360" y2="640" stroke="#C8372D" stroke-width="5"/>
+<rect x="322" y="108" width="76" height="30" rx="15" fill="#C8372D"/>
+<text x="360" y="129" font-size="17" font-weight="700" fill="#FBF8F1" text-anchor="middle">선</text>
+<path d="M306 245 H414" stroke="#C8372D" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<rect x="318" y="228" width="84" height="34" rx="17" fill="#FBF8F1" stroke="#C8372D" stroke-width="2"/>
+<text x="360" y="251" font-size="15" font-weight="700" fill="#C8372D" text-anchor="middle">하루 차이</text>
+<line x1="60" y1="600" x2="660" y2="600" stroke="#1C1A17" stroke-width="2"/>
+<rect x="135" y="510" width="100" height="90" fill="#6B655C"/>
+<text x="185" y="498" font-size="30" font-weight="700" fill="#6B655C" text-anchor="middle">10</text>
+<text x="185" y="630" font-size="17" font-weight="700" fill="#1C1A17" text-anchor="middle">지금처럼 기본 10만 원</text>
+<rect x="485" y="420" width="100" height="180" fill="#1F3A5F"/>
+<text x="535" y="408" font-size="30" font-weight="700" fill="#1F3A5F" text-anchor="middle">20</text>
+<text x="535" y="630" font-size="17" font-weight="700" fill="#1C1A17" text-anchor="middle">새 규칙 20만 원</text>
+<text x="535" y="654" font-size="15" font-weight="400" fill="#6B655C" text-anchor="middle">(정해진 지역은 30만 원)</text>
+<text x="185" y="654" font-size="15" font-weight="400" fill="#6B655C" text-anchor="middle">(사는 곳에 따라 조금 더)</text>
+<text x="30" y="684" font-size="13" font-weight="400" fill="#6B655C" text-anchor="start">법을 고치면 2027년 7월에 시작해요. 1~6월생은 먼저 지금 방식대로 받고, 차이만큼 나중에 더 받아요.</text>
+</svg>

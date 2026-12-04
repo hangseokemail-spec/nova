@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 반 간식 투표 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .vt- 부분만 템플릿에 실림(build_v4.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.vt-sim *{box-sizing:border-box}
+.vt-part{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:15px;margin:14px 14px 6px;padding-top:10px;border-top:1px solid var(--line)}
+.vt-cards{display:flex;flex-direction:column;gap:8px;margin:0 14px}
+.vt-card{border:1.5px solid var(--ink);background:#fff;padding:8px 8px 9px}
+.vt-ctop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;font-family:'Noto Sans KR',sans-serif}
+.vt-cname{font-weight:900;font-size:14.5px;color:var(--navy)}
+.vt-cnt{display:flex;align-items:center;gap:6px}
+.vt-cnt b{display:inline-block;min-width:44px;text-align:center;font-size:17px}
+.vt-sim button{font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;border-radius:0;touch-action:manipulation}
+.vt-sim button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.vt-pm{width:42px;height:42px;font-size:20px;line-height:1;padding:0}
+.vt-pm:disabled{opacity:.35;cursor:default}
+.vt-order{display:flex;align-items:stretch;gap:4px}
+.vt-chip{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid var(--line);background:var(--paper2);padding:3px 2px;font-family:'Noto Sans KR',sans-serif;font-size:15px;font-weight:700;min-height:46px}
+.vt-chip i{font-style:normal;font-size:12px;font-weight:900;color:var(--gray)}
+.vt-chip span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.vt-dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--ink)}
+.vt-sw{flex:none;width:40px;min-height:46px;font-size:16px;padding:0;background:#fff}
+.vt-total{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;margin:9px 14px 0;color:var(--navy);font-weight:700}
+.vt-total b{color:var(--red)}
+.vt-ways{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 14px}
+.vt-ways button{font-size:15px;padding:9px 6px;min-height:46px;line-height:1.3}
+.vt-ways button small{display:block;font-size:12px;font-weight:400;color:var(--gray)}
+.vt-ways button.on{background:var(--ink);color:var(--paper)}
+.vt-ways button.on small{color:#E9E2D2}
+.vt-stage{margin:12px 14px 0;display:flex;align-items:flex-end;justify-content:center;gap:6px;min-height:170px;border-bottom:2px solid var(--ink);padding:0 4px}
+.vt-pod{flex:1 1 0;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-family:'Noto Sans KR',sans-serif}
+.vt-pod .vt-who{font-weight:900;font-size:15.5px;text-align:center;line-height:1.3;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.vt-pod .vt-val{font-size:13.5px;color:var(--navy);font-weight:700;margin-bottom:4px;text-align:center}
+.vt-pod .vt-step{width:100%;border:1.5px solid var(--ink);border-bottom:0;background:#E9E2D2;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;font-weight:900;font-size:16px}
+.vt-pod.r1 .vt-step{background:#F3D9A4}
+.vt-pod.r1 .vt-who{color:var(--red)}
+.vt-pod.vt-out .vt-step{background:repeating-linear-gradient(45deg,#EFEAE0 0 6px,#E2DBCD 6px 12px)}
+.vt-empty{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;color:var(--gray);align-self:center;text-align:center;padding:20px 0}
+.vt-calc{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.65;margin:10px 14px 0;padding:9px 11px;border:1.5px dashed var(--navy);background:#fff}
+.vt-calc p{margin:0 0 5px}
+.vt-calc p:last-child{margin:0}
+.vt-calc b{color:var(--red)}
+.vt-sum{margin:10px 14px 0;border-collapse:collapse;width:calc(100% - 28px);font-family:'Noto Sans KR',sans-serif;font-size:14px;background:#fff}
+.vt-sum th,.vt-sum td{border:1px solid var(--line);padding:6px 5px;text-align:center}
+.vt-sum th{background:var(--paper);font-weight:900;font-size:13px}
+.vt-sum td{font-weight:700}
+.vt-sum td.vt-q{color:var(--gray);font-weight:400}
+.vt-sumnote{font-family:'Noto Sans KR',sans-serif;font-size:14px;margin:6px 14px 0;color:var(--navy);font-weight:700;min-height:20px}
+.vt-ch{list-style:none;margin:0 14px;padding:0;font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.55}
+.vt-ch li{display:flex;gap:8px;align-items:flex-start;padding:7px 2px;border-bottom:1px dotted var(--line)}
+.vt-ch li:last-child{border-bottom:0}
+.vt-ch .vt-box{flex:none;width:22px;height:22px;border:1.5px solid var(--ink);background:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:#fff;margin-top:1px}
+.vt-ch li.done .vt-box{background:var(--red);border-color:var(--red)}
+.vt-ch li.done .vt-cht{color:var(--ink)}
+.vt-cht{color:#3a3631}
+.vt-ch small{display:block;color:var(--gray);font-size:12.5px}
+.vt-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 14px 0}
+.vt-row button{font-size:14.5px;padding:8px 12px;min-height:42px}
+.vt-msg{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:10px 14px 0;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:24px}
+.vt-sim p.vt-note{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);margin:8px 14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제4호 수학 「같은 표인데 1등이 셋?」 시뮬레이터 시험판(기자2 수학부). 편찬 때 template_v4.html의 SIMS 방식(build_v4.py load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 우리 반 간식 투표 (voteSimHtml / bindVoteSim, id 접두사 vt) ---------- */
+function voteSimHtml(){
+  return `<div class="sim vt-sim" id="voteSim">
+    <div class="sim-head">직접 해 보기 · 우리 반 간식 투표</div>
+    <p class="sim-goal">순위 종이 24장이 세 묶음으로 나뉘어 있어요. <b>세는 법 단추</b>를 하나씩 눌러 1등을 견줘 보세요. 묶음의 사람 수를 [−][+]로 바꾸거나 ⇄로 순위를 바꾸면 1등도 바뀌어요.</p>
+    <div class="vt-part">우리 반 순위 종이</div>
+    <div class="vt-cards" id="vtCards"></div>
+    <div class="vt-total" id="vtTotal"></div>
+    <div class="vt-part">세는 법 고르기</div>
+    <div class="vt-ways" id="vtWays">
+      <button type="button" data-w="0">① 1등 표만 세기<small>1등으로 적은 표만</small></button>
+      <button type="button" data-w="1">② 위 둘만 다시<small>과반이 없으면 결선</small></button>
+      <button type="button" data-w="2">③ 점수로 세기<small>1등 2점·2등 1점·3등 0점</small></button>
+      <button type="button" data-w="3">④ 둘씩 붙이기<small>일대일로 모두 이기면 1등</small></button>
+    </div>
+    <div class="vt-stage" id="vtStage" aria-live="polite"><div class="vt-empty">위의 세는 법 단추를 눌러 보세요.</div></div>
+    <div class="vt-calc" id="vtCalc" style="display:none"></div>
+    <table class="vt-sum" aria-label="세는 법마다 1등"><thead><tr><th>① 1등 표만</th><th>② 위 둘만</th><th>③ 점수</th><th>④ 둘씩</th></tr></thead><tbody><tr id="vtSum"></tr></tbody></table>
+    <div class="vt-sumnote" id="vtSumNote"></div>
+    <div class="vt-part">도전</div>
+    <ul class="vt-ch" id="vtCh">
+      <li data-c="0"><span class="vt-box">✓</span><span class="vt-cht">도전 1: 처음과 다른 반을 만들어, ①②③ 세 방법이 <b>모두 다른 1등</b>을 뽑게 해 보세요.<small>사람 수를 한두 명씩 바꿔 봐요.</small></span></li>
+      <li data-c="1"><span class="vt-box">✓</span><span class="vt-cht">도전 2: 네 방법이 <b>모두 같은 1등</b>을 뽑게 해 보세요.</span></li>
+      <li data-c="2"><span class="vt-box">✓</span><span class="vt-cht">도전 3: 옆 반과 다르게, ④로 세면 1등이 없는 <b>돌고 도는 반</b>을 만들어 보세요.<small>⇄로 순위를 바꿔야 해요. 세 묶음의 1등이 모두 달라야 해요.</small></span></li>
+    </ul>
+    <div class="vt-row">
+      <button type="button" id="vtReset">처음 반으로(10·11·3명)</button>
+      <button type="button" id="vtNext">옆 반 불러오기(8명씩)</button>
+    </div>
+    <div class="vt-msg" id="vtMsg"></div>
+    <p class="vt-note">꾸민 반이에요. 도전 기록은 이 기기에만 남아요.</p>
+  </div>`;
+}
+function bindVoteSim(){
+  const root = document.getElementById("voteSim"); if (!root || root.dataset.bound) return;
+  root.dataset.bound = "1";
+  const $v = id => document.getElementById(id);
+  const FOOD = ["귤", "떡볶이", "붕어빵"];
+  const COL = ["#E39A3B", "#C8372D", "#9A6A3A"];
+  const NAMES = ["가 묶음", "나 묶음", "다 묶음"];
+  const START = [{n: 10, o: [1, 0, 2]}, {n: 11, o: [2, 0, 1]}, {n: 3, o: [0, 1, 2]}];
+  const NEXT = [{n: 8, o: [0, 1, 2]}, {n: 8, o: [1, 2, 0]}, {n: 8, o: [2, 0, 1]}];
+  const MAXN = 20, KEY = "nova-vt-challenge";
+  let G = START.map(g => ({n: g.n, o: g.o.slice()}));
+  let way = -1;
+  const seen = [false, false, false, false];
+  let ch = [false, false, false];
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(s) && s.length === 3) ch = s.map(Boolean); } catch (e) {}
+  const saveCh = () => { try { localStorage.setItem(KEY, JSON.stringify(ch)); } catch (e) {} };
+  const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return (c >= 0 && c % 28) ? a : b; };
+  const ro = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return (c >= 0 && c % 28 && c % 28 !== 8) ? "으로" : "로"; };
+  const nm = i => FOOD[i];
+  const dot = i => `<span class="vt-dot" style="background:${COL[i]}"></span>`;
+  const join = (arr) => arr.map(nm).join("·");
+
+  // ---------- 세기 ----------
+  function total(){ return G.reduce((s, g) => s + g.n, 0); }
+  function firsts(){ const f = [0, 0, 0]; G.forEach(g => f[g.o[0]] += g.n); return f; }
+  function beats(a, b){ return G.reduce((s, g) => s + (g.o.indexOf(a) < g.o.indexOf(b) ? g.n : 0), 0); }
+  function points(){ const p = [0, 0, 0]; G.forEach(g => { p[g.o[0]] += 2*g.n; p[g.o[1]] += g.n; }); return p; }
+  function tops(vals){ const m = Math.max(...vals); return [0, 1, 2].filter(i => vals[i] === m); }
+  // 점수 순으로 등수 매기기(같으면 같은 등수)
+  function ranks(vals){ return [0, 1, 2].map(i => 1 + vals.filter(v => v > vals[i]).length); }
+  function m0(){ const f = firsts(); return {vals: f, win: tops(f)}; }
+  function m2(){ const p = points(); return {vals: p, win: tops(p)}; }
+  function m1(){
+    const n = total(), f = firsts();
+    const maj = [0, 1, 2].find(i => f[i] * 2 > n);
+    if (maj !== undefined) return {kind: "maj", f, win: [maj]};
+    const ord = [0, 1, 2].slice().sort((a, b) => f[b] - f[a] || a - b);
+    if (f[ord[1]] === f[ord[2]]) return {kind: "stuck", f, ord, win: []};
+    const a = ord[0], b = ord[1], c = ord[2];
+    const va = beats(a, b), vb = beats(b, a);
+    return {kind: "run", f, a, b, c, va, vb, win: va > vb ? [a] : vb > va ? [b] : [a, b]};
+  }
+  const PAIRS = [[0, 1], [0, 2], [1, 2]];
+  function m3(){
+    const res = PAIRS.map(([a, b]) => ({a, b, va: beats(a, b), vb: beats(b, a)}));
+    const wins = [0, 0, 0], loss = [0, 0, 0];
+    res.forEach(r => { if (r.va > r.vb) { wins[r.a]++; loss[r.b]++; } else if (r.vb > r.va) { wins[r.b]++; loss[r.a]++; } });
+    const w = [0, 1, 2].filter(i => wins[i] === 2);
+    const cycle = !w.length && res.every(r => r.va !== r.vb) && wins.every(x => x === 1);
+    return {res, wins, loss, win: w, cycle};
+  }
+  const ALL = () => [m0(), m1(), m2(), m3()];
+  const winTxt = r => r.win.length === 1 ? nm(r.win[0]) : r.win.length > 1 ? "공동 " + join(r.win) : "없음";
+
+  // ---------- 그리기 ----------
+  function drawCards(){
+    $v("vtCards").innerHTML = G.map((g, k) => `<div class="vt-card">
+      <div class="vt-ctop"><span class="vt-cname">${NAMES[k]}</span>
+        <span class="vt-cnt"><button type="button" class="vt-pm" data-k="${k}" data-d="-1" aria-label="${NAMES[k]} 한 명 빼기" ${g.n <= 0 ? "disabled" : ""}>−</button><b>${g.n}명</b><button type="button" class="vt-pm" data-k="${k}" data-d="1" aria-label="${NAMES[k]} 한 명 더하기" ${g.n >= MAXN ? "disabled" : ""}>+</button></span></div>
+      <div class="vt-order">
+        <div class="vt-chip"><i>1등</i><span>${dot(g.o[0])}${nm(g.o[0])}</span></div>
+        <button type="button" class="vt-sw" data-k="${k}" data-s="0" aria-label="${NAMES[k]} 1등과 2등 바꾸기">⇄</button>
+        <div class="vt-chip"><i>2등</i><span>${dot(g.o[1])}${nm(g.o[1])}</span></div>
+        <button type="button" class="vt-sw" data-k="${k}" data-s="1" aria-label="${NAMES[k]} 2등과 3등 바꾸기">⇄</button>
+        <div class="vt-chip"><i>3등</i><span>${dot(g.o[2])}${nm(g.o[2])}</span></div>
+      </div></div>`).join("");
+    const n = total();
+    $v("vtTotal").innerHTML = n ? `모두 <b>${n}명</b> · 과반(절반보다 많이)은 <b>${Math.floor(n/2) + 1}명</b>부터` : "사람이 한 명도 없어요. [+]를 눌러 보세요.";
+  }
+  function podium(order, vals, rk, out){
+    // order: 보여 줄 차례(왼쪽 2등, 가운데 1등, 오른쪽 3등), rk: 등수, out: 결선에 못 간 간식
+    const H = {1: 96, 2: 64, 3: 40};
+    const seat = [order[1], order[0], order[2]];
+    return seat.map(i => {
+      const r = rk[i], isOut = out === i;
+      const label = isOut ? "탈락" : (r + "등");
+      return `<div class="vt-pod r${r} ${isOut ? "vt-out" : ""}"><div class="vt-who">${dot(i)}${nm(i)}</div><div class="vt-val">${vals[i]}</div><div class="vt-step" style="height:${isOut ? 30 : H[r]}px">${label}</div></div>`;
+    }).join("");
+  }
+  function drawStage(){
+    const st = $v("vtStage"), calc = $v("vtCalc");
+    if (way < 0) { st.innerHTML = `<div class="vt-empty">위의 세는 법 단추를 눌러 보세요.</div>`; calc.style.display = "none"; return; }
+    const n = total();
+    if (!n) { st.innerHTML = `<div class="vt-empty">종이가 한 장도 없어서 셀 수 없어요.</div>`; calc.style.display = "none"; return; }
+    calc.style.display = "block";
+    let html = "", c = "";
+    if (way === 0) {
+      const r = m0(), rk = ranks(r.vals), ord = [0, 1, 2].sort((a, b) => r.vals[b] - r.vals[a] || a - b);
+      html = podium(ord, r.vals.map(v => v + "표"), rk, -1);
+      c = `<p>1등으로 적은 표만 세어요. ${FOOD.map((f, i) => `${f} ${r.vals[i]}표`).join(", ")}.</p>` +
+          `<p>${r.win.length === 1 ? `가장 많은 <b>${nm(r.win[0])}</b>${josa(nm(r.win[0]), "이", "가")} 1등이에요.` : `<b>${join(r.win)}</b>${josa(nm(r.win[r.win.length-1]), "이", "가")} 똑같아서 공동 1등이에요. 같을 때 어떻게 할지도 미리 정해 둬야 해요.`}</p>`;
+      const lastOf = r.win.length === 1 ? G.reduce((s, g) => s + (g.o[2] === r.win[0] ? g.n : 0), 0) : 0;
+      if (r.win.length === 1 && lastOf * 2 > n) c += `<p>그런데 ${nm(r.win[0])}${josa(nm(r.win[0]), "을", "를")} 꼴찌로 적은 사람이 ${lastOf}명으로 절반이 넘어요.</p>`;
+    } else if (way === 1) {
+      const r = m1();
+      if (r.kind === "maj") {
+        const w = r.win[0], rk = ranks(r.f), ord = [0, 1, 2].sort((a, b) => r.f[b] - r.f[a] || a - b);
+        html = podium(ord, r.f.map(v => v + "표"), rk, -1);
+        c = `<p>${nm(w)}${josa(nm(w), "이", "가")} 1등 표 ${r.f[w]}표로 과반(${Math.floor(n/2) + 1}표 이상)을 얻었어요.</p><p>결선 없이 바로 <b>${nm(w)}</b>${josa(nm(w), "이", "가")} 1등이에요.</p>`;
+      } else if (r.kind === "stuck") {
+        const ord = r.ord, rk = ranks(r.f);
+        html = podium(ord, r.f.map(v => v + "표"), rk, -1);
+        c = `<p>1등 표: ${FOOD.map((f, i) => `${f} ${r.f[i]}표`).join(", ")}. 과반을 얻은 간식이 없어요.</p><p>그런데 결선에 갈 둘째 자리가 똑같아서 <b>누가 결선에 갈지 정할 수 없어요.</b> 이것도 표를 세기 전에 미리 정해 둘 규칙이에요.</p>`;
+      } else {
+        const {a, b, c: e, va, vb} = r, vals = [0, 0, 0], rk = [0, 0, 0];
+        vals[a] = va + "표"; vals[b] = vb + "표"; vals[e] = r.f[e] + "표";
+        rk[a] = va >= vb ? 1 : 2; rk[b] = vb >= va ? 1 : 2; rk[e] = 3;
+        const ord = rk[a] <= rk[b] ? [a, b, e] : [b, a, e];
+        html = podium(ord, vals, rk, e);
+        const moved = G.filter(g => g.o[0] === e && g.n), toA = moved.filter(g => g.o.indexOf(a) < g.o.indexOf(b)).reduce((s, g) => s + g.n, 0), toB = moved.reduce((s, g) => s + g.n, 0) - toA;
+        c = `<p>1등 표: ${FOOD.map((f, i) => `${f} ${r.f[i]}표`).join(", ")}. 과반(${Math.floor(n/2) + 1}표)을 얻은 간식이 없어요.</p>` +
+            `<p>위 둘 <b>${nm(a)}</b>${josa(nm(a), "과", "와")} <b>${nm(b)}</b>만 결선에 올라가요. ${nm(e)}${josa(nm(e), "을", "를")} 1등으로 적은 ${r.f[e]}명의 표는 종이에서 둘 중 더 위에 적은 쪽으로 가요${r.f[e] ? `(${[[a, toA], [b, toB]].filter(x => x[1]).map(x => `${nm(x[0])}${ro(nm(x[0]))} ${x[1]}표`).join(", ")})` : ""}.</p>` +
+            `<p>${nm(a)} ${va}표, ${nm(b)} ${vb}표 → ${va === vb ? "<b>똑같아서 공동 1등</b>이에요." : `<b>${nm(va > vb ? a : b)}</b>${josa(nm(va > vb ? a : b), "이", "가")} 1등이에요.`}</p>`;
+      }
+    } else if (way === 2) {
+      const r = m2(), rk = ranks(r.vals), ord = [0, 1, 2].sort((a, b) => r.vals[b] - r.vals[a] || a - b);
+      html = podium(ord, r.vals.map(v => v + "점"), rk, -1);
+      const cnt = i => [0, 1, 2].map(p => G.reduce((s, g) => s + (g.o[p] === i ? g.n : 0), 0));
+      c = `<p>1등은 2점, 2등은 1점, 3등은 0점이에요.</p>` + FOOD.map((f, i) => { const k = cnt(i); return `<p>${f}: 1등 ${k[0]}번 × 2 + 2등 ${k[1]}번 × 1 = <b>${r.vals[i]}점</b></p>`; }).join("") +
+          `<p>${r.win.length === 1 ? `점수가 가장 많은 <b>${nm(r.win[0])}</b>${josa(nm(r.win[0]), "이", "가")} 1등이에요.` : `<b>${join(r.win)}</b>의 점수가 같아서 공동 1등이에요.`}</p>`;
+    } else {
+      const r = m3(), rk = ranks(r.wins), ord = [0, 1, 2].sort((a, b) => r.wins[b] - r.wins[a] || a - b);
+      if (r.win.length) html = podium(ord, r.wins.map((w, i) => `${w}승 ${r.loss[i]}패`), rk, -1);
+      else html = [0, 1, 2].map(i => `<div class="vt-pod"><div class="vt-who">${dot(i)}${nm(i)}</div><div class="vt-val">${r.wins[i]}승 ${r.loss[i]}패</div><div class="vt-step" style="height:56px">?</div></div>`).join("");
+      c = r.res.map(x => `<p>${nm(x.a)} 대 ${nm(x.b)}: ${x.va} 대 ${x.vb} → ${x.va === x.vb ? "비겼어요" : `${nm(x.va > x.vb ? x.a : x.b)} 승`}</p>`).join("") +
+          `<p>${r.win.length ? `두 상대를 모두 이긴 <b>${nm(r.win[0])}</b>${josa(nm(r.win[0]), "이", "가")} 1등이에요.` : r.cycle ? `<b>돌고 돌아요!</b> 가위바위보처럼 저마다 하나는 이기고 하나는 져서, 모두를 이긴 간식이 없어요. 1등이 없어요.` : `두 상대를 모두 이긴 간식이 없어서 1등이 없어요. 비긴 대결이 있을 때 어떻게 할지도 미리 정해 둬야 해요.`}</p>`;
+    }
+    st.innerHTML = html; calc.innerHTML = c;
+  }
+  function drawSum(){
+    const n = total(), R = ALL();
+    $v("vtSum").innerHTML = R.map((r, i) => seen[i] ? `<td>${n ? winTxt(r) : "–"}</td>` : `<td class="vt-q">?</td>`).join("");
+    const shown = R.filter((r, i) => seen[i] && r.win.length === 1).map(r => r.win[0]);
+    const kinds = new Set(shown).size;
+    const U = shown.length;
+    $v("vtSumNote").textContent = !n ? "" : !seen.every(Boolean) ? "단추를 눌러 남은 ?를 채워 보세요."
+      : U === 0 ? "어느 방법으로도 1등을 하나로 정하지 못했어요."
+      : kinds >= 3 ? `같은 종이로 1등이 ${kinds}가지나 나왔어요.`
+      : (kinds === 1 && U === 4) ? "네 방법 모두 1등이 같아요."
+      : `1등이 ${kinds}가지로 갈렸어요.` + (U < 4 ? " 1등을 하나로 못 정한 방법도 있어요." : "");
+  }
+  function sameAsStart(){ return G.every((g, k) => g.n === START[k].n && g.o.join() === START[k].o.join()); }
+  function checkCh(){
+    if (!total()) return;
+    const R = ALL(), u = R.map(r => r.win.length === 1 ? r.win[0] : -1);
+    const got = [];
+    if (!ch[0] && !sameAsStart() && u[0] >= 0 && u[1] >= 0 && u[2] >= 0 && new Set(u.slice(0, 3)).size === 3) { ch[0] = true; got.push("도전 1 성공! 세 방법이 모두 다른 1등을 뽑았어요. 처음 반만 그런 것이 아니었지요."); }
+    if (!ch[1] && u.every(x => x >= 0) && new Set(u).size === 1) { ch[1] = true; got.push(`도전 2 성공! 네 방법 모두 ${nm(u[0])}${josa(nm(u[0]), "이", "가")} 1등이에요. 마음이 한쪽으로 크게 모이면 세는 법이 달라도 1등이 같아요.`); }
+    if (!ch[2] && R[3].cycle && !G.every((g, k) => g.n === NEXT[k].n && g.o.join() === NEXT[k].o.join())) { ch[2] = true; got.push("도전 3 성공! 둘씩 붙이면 화살표가 한 바퀴 도는 반이에요. 이런 반에서는 무엇부터 겨루느냐가 1등을 정해요."); }
+    if (got.length) { saveCh(); say(got.join(" ")); }
+    root.querySelectorAll("#vtCh li").forEach(li => li.classList.toggle("done", ch[+li.dataset.c]));
+  }
+  function say(t){ $v("vtMsg").textContent = t; }
+  function drawAll(){ drawCards(); drawStage(); drawSum(); checkCh(); }
+
+  // ---------- 누르기 ----------
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
+    if (b.classList.contains("vt-pm")) {
+      const k = +b.dataset.k, d = +b.dataset.d;
+      G[k].n = Math.max(0, Math.min(MAXN, G[k].n + d));
+      say(`${NAMES[k]}${josa(NAMES[k], "은", "는")} 이제 ${G[k].n}명이에요.`);
+      drawAll(); return;
+    }
+    if (b.classList.contains("vt-sw")) {
+      const k = +b.dataset.k, s = +b.dataset.s, o = G[k].o;
+      [o[s], o[s + 1]] = [o[s + 1], o[s]];
+      say(`${NAMES[k]}의 순위를 바꿨어요: ${o.map(nm).join(" > ")}`);
+      drawAll(); return;
+    }
+    if (b.dataset.w !== undefined) {
+      way = +b.dataset.w; seen[way] = true;
+      root.querySelectorAll("#vtWays button").forEach(x => x.classList.toggle("on", x === b));
+      say("");
+      drawStage(); drawSum(); checkCh(); return;
+    }
+    if (b.id === "vtReset") { G = START.map(g => ({n: g.n, o: g.o.slice()})); say("처음 반(10명·11명·3명)으로 돌아왔어요."); drawAll(); return; }
+    if (b.id === "vtNext") { G = NEXT.map(g => ({n: g.n, o: g.o.slice()})); way = 3; seen[3] = true; root.querySelectorAll("#vtWays button").forEach(x => x.classList.toggle("on", x.dataset.w === "3")); say("옆 반이에요. 8명씩 세 묶음이 서로 다르게 적었어요. ④ 둘씩 붙이기로 세어 봤어요."); drawAll(); return; }
+  });
+  drawAll();
+}
+document.getElementById("simMount").innerHTML = voteSimHtml();
+bindVoteSim();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 880" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="리만 가설 167년 연표">
+<rect width="720" height="880" fill="#FBF8F1"/>
+<text x="360" y="46" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">리만 가설, 167년의 길</text>
+<text x="360" y="80" font-size="18" font-weight="400" fill="#6B655C" text-anchor="middle">간격은 실제 햇수에 비례하지 않아요 · 12월 4일까지 알려진 것</text>
+<line x1="92" y1="130" x2="92" y2="714" stroke="#1C1A17" stroke-width="4"/>
+<line x1="92" y1="674" x2="92" y2="714" stroke="#FBF8F1" stroke-width="4" stroke-dasharray="6 6"/>
+<circle cx="92" cy="130" r="15" fill="#1C1A17" stroke="#1C1A17" stroke-width="4" />
+<text x="128" y="122" font-size="21" font-weight="900" fill="#1C1A17" text-anchor="start">1859년</text>
+<text x="128" y="152" font-size="23" font-weight="900" fill="#1C1A17" text-anchor="start">리만의 예상</text>
+<text x="128" y="182" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">독일 수학자 리만이 '소수가 흩어진 모습에</text>
+<text x="128" y="209" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">깊은 질서가 숨어 있다'는 예상을 내놓아요.</text>
+<circle cx="92" cy="276" r="15" fill="#1C1A17" stroke="#1C1A17" stroke-width="4" />
+<text x="128" y="268" font-size="21" font-weight="900" fill="#1C1A17" text-anchor="start">2000년</text>
+<text x="128" y="298" font-size="23" font-weight="900" fill="#1C1A17" text-anchor="start">상금 100만 달러</text>
+<text x="128" y="328" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">미국 클레이 수학 연구소가 어려운 일곱 문제를</text>
+<text x="128" y="355" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">고르고, 리만 가설에도 상금을 걸어요.</text>
+<circle cx="92" cy="422" r="15" fill="#C8372D" stroke="#C8372D" stroke-width="4" />
+<text x="128" y="414" font-size="21" font-weight="900" fill="#C8372D" text-anchor="start">2026년 11월 20일</text>
+<text x="128" y="444" font-size="23" font-weight="900" fill="#1C1A17" text-anchor="start">같은 날 두 증명이 나와요</text>
+<text x="128" y="474" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">① AI와 함께 만든 증명(컴퓨터 언어로 약 1,740만 줄)</text>
+<text x="128" y="501" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">② AI 없이 사람만 쓴 증명의 초고(다듬기 전 원고)</text>
+<circle cx="92" cy="568" r="15" fill="#1F3A5F" stroke="#1F3A5F" stroke-width="4" />
+<text x="128" y="560" font-size="21" font-weight="900" fill="#1F3A5F" text-anchor="start">11월 21일부터</text>
+<text x="128" y="590" font-size="23" font-weight="900" fill="#1C1A17" text-anchor="start">컴퓨터 검사</text>
+<text x="128" y="620" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">①: 여러 검사 프로그램이 틀린 단계를 찾지 못했어요.</text>
+<text x="128" y="647" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">②: 아직 고치는 중이고, 빈 곳을 찾아 적고 있어요.</text>
+<circle cx="92" cy="714" r="15" fill="#FBF8F1" stroke="#6B655C" stroke-width="4" stroke-dasharray="5 4"/>
+<text x="128" y="706" font-size="21" font-weight="900" fill="#6B655C" text-anchor="start">지금</text>
+<text x="128" y="736" font-size="23" font-weight="900" fill="#1C1A17" text-anchor="start">학술지와 기다림</text>
+<text x="128" y="766" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">사람이 읽을 설명이 학술지에 실리고 적어도 2년이</text>
+<text x="128" y="793" font-size="18.5" font-weight="400" fill="#1C1A17" text-anchor="start">지나야 상을 심사해요. 상을 누구에게 줄지는 미정.</text>
+<text x="360" y="858" font-size="15" font-weight="400" fill="#6B655C" text-anchor="middle">출처: Nature, Scientific American, 미주중앙일보, BBC, 린 공동체(2026년 11~12월)</text>
+</svg>
