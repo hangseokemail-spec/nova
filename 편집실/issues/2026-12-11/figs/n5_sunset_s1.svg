@@ -1,0 +1,119 @@
+<svg viewBox="0 0 720 915" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="11월부터 1월까지 날마다의 낮 막대가 짧아지며 오른쪽으로 미끄러지는 그림">
+<rect width="720" height="915" fill="#FBF8F1"/>
+<text x="360" y="46" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">줄어들며 미끄러지는 낮 막대</text>
+<text x="360" y="80" font-size="19" fill="#6B655C" text-anchor="middle">서울, 해돋이(왼쪽 끝)부터 해넘이(오른쪽 끝)까지</text>
+<text x="217.5" y="110" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">해돋이 쪽</text>
+<text x="405.0" y="110" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">한낮 쪽</text>
+<text x="574.5" y="110" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">해넘이 쪽</text>
+<line x1="150.0" y1="158" x2="150.0" y2="724" stroke="#E4E0D8" stroke-width="1.5"/>
+<text x="150.0" y="756" font-size="22" fill="#6B655C" text-anchor="middle">7:00</text>
+<line x1="240.0" y1="158" x2="240.0" y2="724" stroke="#E4E0D8" stroke-width="1.5"/>
+<text x="240.0" y="756" font-size="22" fill="#6B655C" text-anchor="middle">7:30</text>
+<line x1="405.0" y1="158" x2="405.0" y2="724" stroke="#E4E0D8" stroke-width="1.5"/>
+<text x="405.0" y="756" font-size="22" fill="#6B655C" text-anchor="middle">12:30</text>
+<line x1="540.0" y1="158" x2="540.0" y2="724" stroke="#E4E0D8" stroke-width="1.5"/>
+<text x="540.0" y="756" font-size="22" fill="#6B655C" text-anchor="middle">17:20</text>
+<line x1="630.0" y1="158" x2="630.0" y2="724" stroke="#E4E0D8" stroke-width="1.5"/>
+<text x="630.0" y="756" font-size="22" fill="#6B655C" text-anchor="middle">17:50</text>
+<line x1="291.0" y1="158" x2="291.0" y2="724" stroke="#C8372D" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="291.0" y="152" font-size="22" font-weight="700" fill="#C8372D" text-anchor="middle">7:47</text>
+<line x1="519.0" y1="158" x2="519.0" y2="724" stroke="#C8372D" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="519.0" y="152" font-size="22" font-weight="700" fill="#C8372D" text-anchor="middle">17:13</text>
+<text x="696" y="110" font-size="18" font-weight="700" fill="#1F3A5F" text-anchor="end">낮 길이</text>
+<text x="8" y="222" font-size="23" font-weight="500" fill="#1C1A17">11월 1일</text>
+<rect x="141.0" y="200" width="441.0" height="28" fill="#F2D9A6" stroke="#1C1A17" stroke-width="1.6"/>
+<rect x="321.0" y="197" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M321.0 197 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M339 197 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="330.0" y="220" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<rect x="471.0" y="197" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M471.0 197 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M489 197 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="480.0" y="220" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<line x1="361.9999999999999" y1="195" x2="361.9999999999999" y2="233" stroke="#1F3A5F" stroke-width="3.5"/>
+<text x="149.0" y="192" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="end" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">6:57</text>
+<text x="574.0" y="192" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17:34</text>
+<text x="700" y="223" font-size="23" font-weight="500" fill="#1C1A17" text-anchor="end">10:37</text>
+<text x="8" y="318" font-size="23" font-weight="500" fill="#1C1A17">12월 1일</text>
+<rect x="234.0" y="296" width="288.0" height="28" fill="#F2D9A6" stroke="#1C1A17" stroke-width="1.6"/>
+<rect x="321.0" y="293" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M321.0 293 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M339 293 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="330.0" y="316" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<rect x="471.0" y="293" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M471.0 293 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M489 293 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="480.0" y="316" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<line x1="377.9000000000001" y1="291" x2="377.9000000000001" y2="329" stroke="#1F3A5F" stroke-width="3.5"/>
+<text x="242.0" y="288" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="end" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7:28</text>
+<text x="514.0" y="288" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17:14</text>
+<text x="700" y="319" font-size="23" font-weight="500" fill="#1C1A17" text-anchor="end">9:46</text>
+<text x="8" y="414" font-size="23" font-weight="900" fill="#C8372D">12월 7일</text>
+<rect x="249.0" y="392" width="270.0" height="28" fill="#F2D9A6" stroke="#1C1A17" stroke-width="1.6"/>
+<rect x="321.0" y="389" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M321.0 389 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M339 389 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="330.0" y="412" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<rect x="471.0" y="389" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M471.0 389 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M489 389 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="480.0" y="412" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<line x1="385.1" y1="387" x2="385.1" y2="425" stroke="#1F3A5F" stroke-width="3.5"/>
+<text x="257.0" y="384" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="end" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7:33</text>
+<text x="511.0" y="384" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17:13</text>
+<text x="700" y="415" font-size="23" font-weight="500" fill="#1C1A17" text-anchor="end">9:40</text>
+<circle cx="519.0" cy="406.0" r="10" fill="#C8372D" stroke="#fff" stroke-width="2.5"/>
+<text x="8" y="510" font-size="23" font-weight="900" fill="#C8372D">12월 21일</text>
+<rect x="279.0" y="488" width="252.0" height="28" fill="#F2D9A6" stroke="#1C1A17" stroke-width="1.6"/>
+<rect x="321.0" y="485" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M321.0 485 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M339 485 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="330.0" y="508" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<rect x="471.0" y="485" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M471.0 485 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M489 485 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="480.0" y="508" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<line x1="404.95000000000005" y1="483" x2="404.95000000000005" y2="521" stroke="#1F3A5F" stroke-width="3.5"/>
+<text x="287.0" y="480" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="end" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7:43</text>
+<text x="523.0" y="480" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17:17</text>
+<text x="700" y="511" font-size="23" font-weight="900" fill="#C8372D" text-anchor="end">9:34</text>
+<ellipse cx="675" cy="503" rx="37" ry="22" fill="none" stroke="#C8372D" stroke-width="3"/>
+<text x="8" y="606" font-size="23" font-weight="900" fill="#C8372D">1월 6일</text>
+<rect x="291.0" y="584" width="273.0" height="28" fill="#F2D9A6" stroke="#1C1A17" stroke-width="1.6"/>
+<rect x="321.0" y="581" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M321.0 581 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M339 581 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="330.0" y="604" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<rect x="471.0" y="581" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M471.0 581 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M489 581 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="480.0" y="604" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<line x1="427.9999999999999" y1="579" x2="427.9999999999999" y2="617" stroke="#1F3A5F" stroke-width="3.5"/>
+<text x="299.0" y="576" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="end" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7:47</text>
+<text x="556.0" y="576" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17:28</text>
+<text x="700" y="607" font-size="23" font-weight="500" fill="#1C1A17" text-anchor="end">9:41</text>
+<circle cx="291.0" cy="598.0" r="10" fill="#C8372D" stroke="#fff" stroke-width="2.5"/>
+<text x="8" y="702" font-size="23" font-weight="500" fill="#1C1A17">1월 31일</text>
+<rect x="261.0" y="680" width="381.0" height="28" fill="#F2D9A6" stroke="#1C1A17" stroke-width="1.6"/>
+<rect x="321.0" y="677" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M321.0 677 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M339 677 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="330.0" y="700" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<rect x="471.0" y="677" width="18.0" height="34" fill="#FBF8F1"/>
+<path d="M471.0 677 l-5 8.5 l5 8.5 l-5 8.5 l5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<path d="M489 677 l5 8.5 l-5 8.5 l5 8.5 l-5 8.5" fill="none" stroke="#1C1A17" stroke-width="1.4"/>
+<text x="480.0" y="700" font-size="16" fill="#6B655C" text-anchor="middle">≈</text>
+<line x1="451.19999999999993" y1="675" x2="451.19999999999993" y2="713" stroke="#1F3A5F" stroke-width="3.5"/>
+<text x="269.0" y="672" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="end" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">7:37</text>
+<text x="634.0" y="672" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start" stroke="#FBF8F1" stroke-width="6" paint-order="stroke" stroke-linejoin="round">17:54</text>
+<text x="700" y="703" font-size="23" font-weight="500" fill="#1C1A17" text-anchor="end">10:17</text>
+<circle cx="24" cy="798" r="10" fill="#C8372D"/>
+<text x="42" y="806" font-size="22" fill="#1C1A17">가장 이른 해넘이·가장 늦은 해돋이</text>
+<ellipse cx="456" cy="798" rx="20" ry="13" fill="none" stroke="#C8372D" stroke-width="3"/>
+<text x="484" y="806" font-size="22" fill="#1C1A17">가장 짧은 낮</text>
+<line x1="24" y1="822" x2="24" y2="852" stroke="#1F3A5F" stroke-width="4"/>
+<text x="42" y="846" font-size="22" fill="#1C1A17">한낮(날마다 오른쪽으로)</text>
+<text x="400" y="846" font-size="24" fill="#6B655C" text-anchor="middle">≈</text>
+<text x="420" y="846" font-size="22" fill="#1C1A17">줄여 그린 곳</text>
+<text x="360" y="901" font-size="15" fill="#6B655C" text-anchor="middle">시각: 한국천문연구원 생활천문관 서울 표 · 그림: Nova 편집부</text>
+</svg>

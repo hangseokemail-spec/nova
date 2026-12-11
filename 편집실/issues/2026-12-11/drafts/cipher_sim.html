@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자음 암호 바퀴 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .cp- 부분만 템플릿에 실림(build load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.cp-sim *{box-sizing:border-box}
+.cp-sim button{font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--ink);border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;border-radius:0;touch-action:manipulation}
+.cp-sim button:focus-visible,.cp-sim input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.cp-part{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:15px;margin:14px 14px 6px;padding-top:10px;border-top:1px solid var(--line)}
+.cp-wheelbox{display:flex;justify-content:center;margin:4px 14px 0}
+.cp-wheelbox svg{width:100%;max-width:300px;height:auto;display:block}
+.cp-keyrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 14px 0;font-family:'Noto Sans KR',sans-serif}
+.cp-keyrow button{min-width:88px;min-height:44px;font-size:15px;padding:6px 10px}
+.cp-key{min-width:104px;text-align:center;font-size:15px;font-weight:700;color:var(--navy)}
+.cp-key b{font-size:22px;color:var(--red);margin:0 2px}
+.cp-lab{display:block;font-family:'Noto Sans KR',sans-serif;font-size:14.5px;font-weight:700;margin:12px 14px 4px}
+.cp-in{display:block;width:calc(100% - 28px);margin:0 14px;font-size:19px;padding:9px 10px;border:1.5px solid var(--ink);background:#fff;font-family:'Noto Sans KR',sans-serif;border-radius:0}
+.cp-quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 14px 0}
+.cp-quick button{font-size:14.5px;min-height:40px;padding:4px 12px;background:#fff}
+.cp-out{font-family:'Noto Sans KR',sans-serif;font-size:15px;margin:10px 14px 0;padding:9px 11px;border:1.5px dashed var(--navy);background:#fff;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.cp-out b{font-size:21px;color:var(--red);letter-spacing:.04em}
+.cp-steps{list-style:none;margin:8px 14px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-family:'Noto Sans KR',sans-serif}
+.cp-steps li{border:1px solid var(--line);background:var(--paper);padding:5px 8px;font-size:14px;line-height:1.45;text-align:center}
+.cp-steps li b{color:var(--red)}
+.cp-steps li small{display:block;color:var(--gray);font-size:12.5px}
+.cp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 14px}
+.cp-tabs button{min-height:46px;font-size:15px;padding:4px 4px;line-height:1.25}
+.cp-tabs button small{display:block;font-size:12px;font-weight:400;color:var(--gray)}
+.cp-tabs button.on{background:var(--ink);color:var(--paper)}
+.cp-tabs button.on small{color:#E9E2D2}
+.cp-tabs button .cp-ok{color:var(--red);font-weight:900}
+.cp-tabs button.on .cp-ok{color:#F3B5AE}
+.cp-q{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:10px 14px 0;color:#3a3631}
+.cp-ct{font-family:'Noto Sans KR',sans-serif;font-size:20px;font-weight:700;letter-spacing:.05em;line-height:1.7;margin:6px 14px 0;padding:10px 12px;background:#fff;border:1.5px solid var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.cp-countbtn{display:block;margin:10px 14px 0;min-height:44px;font-size:15px;padding:6px 14px}
+.cp-chart{margin:10px 14px 0;border:1px solid var(--line);background:#fff;padding:8px 6px 4px}
+.cp-bars{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:2px solid var(--ink)}
+.cp-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-family:'Noto Sans KR',sans-serif}
+.cp-bar i{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);line-height:1.2}
+.cp-bar span{display:block;width:100%;background:#9DB0C6;border:1px solid var(--navy);border-bottom:0}
+.cp-bar.top span{background:var(--red);border-color:var(--red)}
+.cp-bar.top i{color:var(--red)}
+.cp-labs{display:flex;gap:3px;font-family:'Noto Sans KR',sans-serif}
+.cp-labs b{flex:1 1 0;min-width:0;text-align:center;font-size:15px;padding-top:3px}
+.cp-labs b.top{color:var(--red)}
+.cp-chartnote{font-family:'Noto Sans KR',sans-serif;font-size:13.5px;color:var(--navy);margin:6px 2px 2px;line-height:1.5}
+.cp-dec{font-family:'Noto Sans KR',sans-serif;font-size:15px;margin:10px 14px 0;padding:9px 11px;border:1.5px dashed var(--navy);background:#fff;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.cp-dec b{font-size:19px;letter-spacing:.03em}
+.cp-dec.solved{border:2px solid var(--red);background:#FFF6F3}
+.cp-dec.solved b{color:var(--red)}
+.cp-tried{font-family:'Noto Sans KR',sans-serif;font-size:13.5px;color:var(--gray);margin:6px 14px 0;min-height:18px}
+.cp-msg{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:10px 14px 0;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:24px}
+.cp-sim p.cp-note{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);margin:8px 14px 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제5호 수학 「'노바'가 '모자'로 변했다?」 시뮬레이터 시험판(기자2 수학부). 편찬 때 template_v4.html의 SIMS 방식(build load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 자음 암호 바퀴 (cipherSimHtml / bindCipherSim, id 접두사 cp) ---------- */
+function cipherSimHtml(){
+  return `<div class="sim cp-sim" id="cipherSim">
+    <div class="sim-head">직접 해 보기 · 자음 암호 바퀴</div>
+    <p class="sim-goal">바깥 바퀴는 원래 첫소리, 안쪽 바퀴는 암호 첫소리예요. 안쪽 바퀴를 돌려 <b>열쇠</b>(미는 칸 수)를 정하고 낱말을 넣어 보세요. 아래에는 편집부가 숨겨 둔 <b>암호 문제 셋</b>이 있어요.</p>
+    <div class="cp-part">① 바퀴를 돌려 암호 만들기</div>
+    <div class="cp-wheelbox"><svg id="cpWheel" viewBox="0 0 320 320" role="img" aria-label="두 겹 자음 바퀴"></svg></div>
+    <div class="cp-keyrow">
+      <button type="button" id="cpL" aria-label="안쪽 바퀴를 거꾸로 한 칸">◀ 한 칸</button>
+      <div class="cp-key" aria-live="polite">열쇠 <b id="cpK">3</b>칸</div>
+      <button type="button" id="cpR" aria-label="안쪽 바퀴를 한 칸 더">한 칸 ▶</button>
+    </div>
+    <label class="cp-lab" for="cpIn">비밀로 바꿀 말(한글)</label>
+    <input id="cpIn" class="cp-in" type="text" value="노바" maxlength="24" autocomplete="off" spellcheck="false">
+    <div class="cp-quick" id="cpQuick">
+      <button type="button" data-w="노바">노바</button>
+      <button type="button" data-w="산타">산타</button>
+      <button type="button" data-w="눈사람">눈사람</button>
+      <button type="button" data-w="아빠">아빠</button>
+    </div>
+    <div class="cp-out" aria-live="polite">암호: <b id="cpOut"></b></div>
+    <ul class="cp-steps" id="cpSteps"></ul>
+    <div class="cp-part">② 암호 풀기 문제</div>
+    <div class="cp-tabs" id="cpTabs">
+      <button type="button" data-p="0">문제 1<small>쪽지 한 장</small></button>
+      <button type="button" data-p="1">문제 2<small>열쇠가 달라요</small></button>
+      <button type="button" data-p="2">문제 3<small>아주 짧은 암호</small></button>
+    </div>
+    <p class="cp-q" id="cpQ"></p>
+    <div class="cp-ct" id="cpCt"></div>
+    <button type="button" class="cp-countbtn" id="cpCount">글자 세기 (첫소리 막대그래프)</button>
+    <div class="cp-chart" id="cpChart" style="display:none"></div>
+    <div class="cp-keyrow">
+      <button type="button" id="cpDL" aria-label="거꾸로 한 칸 덜">◀ 덜</button>
+      <div class="cp-key" aria-live="polite">거꾸로 <b id="cpDK">0</b>칸</div>
+      <button type="button" id="cpDR" aria-label="거꾸로 한 칸 더">더 ▶</button>
+    </div>
+    <div class="cp-dec" id="cpDecBox" aria-live="polite">풀어 보면: <b id="cpDec"></b></div>
+    <div class="cp-tried" id="cpTried"></div>
+    <div class="cp-msg" id="cpMsg"></div>
+    <p class="cp-note">된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)와 가운뎃소리·끝소리는 그대로 둬요. 푼 문제는 이 기기에만 기록돼요.</p>
+  </div>`;
+}
+function bindCipherSim(){
+  const root = document.getElementById("cipherSim"); if (!root || root.dataset.bound) return;
+  root.dataset.bound = "1";
+  const $c = id => document.getElementById(id);
+  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  const W = "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ";
+  const N = 14, STEP = 360 / N, KEY = "nova-cp-solved";
+  const PROB = [
+    {k: 3, plain: "오늘 저녁 우리 집 앞 놀이터에서 만나요. 이 쪽지는 읽고 나서 꼭 접어 두세요.",
+     q: "친구가 건넨 쪽지예요. 로마의 카이사르처럼 몇 칸 밀었을 거예요. [글자 세기]를 눌러 가장 높은 막대를 찾고, 그 글자가 ㅇ이 되도록 거꾸로 돌려 보세요."},
+    {k: 5, plain: "내일 아침 운동장 은행나무 아래에서 기다릴게요. 우산을 잊지 말아요.",
+     q: "이번에는 열쇠가 세 칸이 아니에요. 그래도 방법은 같아요. 글자를 세어 열쇠를 찾아보세요."},
+    {k: 9, plain: "생일 축하해",
+     q: "아주 짧은 암호예요. 글자를 세어 보고, 가장 높은 막대를 ㅇ 자리로 돌려 보세요. 그래도 안 풀리면 어떻게 할까요?"}
+  ];
+  const reduce = (() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+  let key = 3, ang = 3 * STEP, anim = 0;
+  let cur = 0, back = 0, counted = [false, false, false];
+  const tried = [new Set(), new Set(), new Set()];
+  let solved = [false, false, false];
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(s) && s.length === 3) solved = s.map(Boolean); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} };
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+  // ---------- 한글 나누고 합치기 ----------
+  // 글자 하나의 첫소리를 k칸 민다. 기본 자음 14개가 아니면(된소리, 모음, 영어, 숫자) 그대로.
+  function shiftCh(ch, k){
+    const x = ch.charCodeAt(0) - 0xAC00;
+    if (x >= 0 && x < 11172) {
+      const c = Math.floor(x / 588), rest = x % 588, j = W.indexOf(CHO[c]);
+      if (j < 0) return ch;
+      return String.fromCharCode(0xAC00 + CHO.indexOf(W[(j + k) % N]) * 588 + rest);
+    }
+    const j = W.indexOf(ch);                 // 자판에서 아직 덜 쓴 낱자(ㄴ 등)
+    return j < 0 ? ch : W[(j + k) % N];
+  }
+  const shift = (s, k) => Array.from(s).map(ch => shiftCh(ch, ((k % N) + N) % N)).join("");
+  function firstOf(ch){
+    const x = ch.charCodeAt(0) - 0xAC00;
+    if (x >= 0 && x < 11172) return CHO[Math.floor(x / 588)];
+    return W.indexOf(ch) >= 0 ? ch : "";
+  }
+
+  // ---------- 바퀴 그리기 ----------
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = $c("cpWheel");
+  const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
+  const C = 160, RO = 150, RM = 108, RI = 66;
+  const pos = (deg, r) => [C + r * Math.sin(deg * Math.PI / 180), C - r * Math.cos(deg * Math.PI / 180)];
+  svg.innerHTML = "";
+  svg.appendChild(el("circle", {cx: C, cy: C, r: RO, fill: "#FBF8F1", stroke: "#1C1A17", "stroke-width": 2}));
+  svg.appendChild(el("circle", {cx: C, cy: C, r: RM, fill: "#EEF2F6", stroke: "#1F3A5F", "stroke-width": 2}));
+  svg.appendChild(el("circle", {cx: C, cy: C, r: 34, fill: "#FBF8F1", stroke: "#1F3A5F", "stroke-width": 1.5}));
+  const keyTxt = el("text", {x: C, y: C + 7, "text-anchor": "middle", "font-family": "'Noto Sans KR',sans-serif", "font-size": 19, "font-weight": 900, fill: "#C8372D"}, "3칸");
+  svg.appendChild(keyTxt);
+  for (let i = 0; i < N; i++) {
+    const a = (i + 0.5) * STEP, [x1, y1] = pos(a, RM), [x2, y2] = pos(a, RO);
+    svg.appendChild(el("line", {x1, y1, x2, y2, stroke: "#CFC7B6", "stroke-width": 1}));
+  }
+  // 맨 위 칸 표시
+  const [tx1, ty1] = pos(-STEP / 2, RO), [tx2, ty2] = pos(STEP / 2, RO), [bx1, by1] = pos(STEP / 2, 40), [bx2, by2] = pos(-STEP / 2, 40);
+  svg.appendChild(el("path", {d: `M${tx1},${ty1} A${RO},${RO} 0 0 1 ${tx2},${ty2} L${bx1},${by1} A40,40 0 0 0 ${bx2},${by2} Z`, fill: "rgba(200,55,45,.10)", stroke: "#C8372D", "stroke-width": 2}));
+  const outer = [], inner = [];
+  for (let i = 0; i < N; i++) {
+    const [x, y] = pos(i * STEP, 129);
+    const t = el("text", {x, y: y + 7, "text-anchor": "middle", "font-family": "'Noto Sans KR',sans-serif", "font-size": 20, "font-weight": 700, fill: "#1C1A17"}, W[i]);
+    svg.appendChild(t); outer.push(t);
+  }
+  for (let j = 0; j < N; j++) {
+    const t = el("text", {"text-anchor": "middle", "font-family": "'Noto Sans KR',sans-serif", "font-size": 19, "font-weight": 700, fill: "#1F3A5F"}, W[j]);
+    svg.appendChild(t); inner.push(t);
+  }
+  function placeInner(a){
+    for (let j = 0; j < N; j++) {
+      const [x, y] = pos(j * STEP - a, 88);
+      inner[j].setAttribute("x", x.toFixed(1)); inner[j].setAttribute("y", (y + 7).toFixed(1));
+    }
+  }
+  function turnTo(target){
+    cancelAnimationFrame(anim);
+    if (reduce) { ang = target; placeInner(ang); return; }
+    const from = ang, t0 = performance.now(), dur = 280;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      ang = from + (target - from) * e; placeInner(ang);
+      if (p < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function mark(){
+    const used = new Set(Array.from($c("cpIn").value).map(firstOf).filter(Boolean));
+    for (let i = 0; i < N; i++) {
+      const on = used.has(W[i]);
+      outer[i].setAttribute("fill", on ? "#C8372D" : "#1C1A17");
+      outer[i].setAttribute("font-weight", on ? 900 : 700);
+      const j = (i + key) % N;
+      inner[j].setAttribute("fill", on ? "#C8372D" : "#1F3A5F");
+      inner[j].setAttribute("font-weight", on ? 900 : 700);
+    }
+  }
+
+  // ---------- 암호 만들기 ----------
+  function drawMake(){
+    const v = $c("cpIn").value;
+    $c("cpK").textContent = key; keyTxt.textContent = key + "칸";
+    $c("cpOut").textContent = v.trim() ? shift(v, key) : "(위 칸에 한글을 넣어 보세요)";
+    const ul = $c("cpSteps"); ul.innerHTML = "";
+    Array.from(v).filter(ch => { const x = ch.charCodeAt(0) - 0xAC00; return x >= 0 && x < 11172; }).slice(0, 6).forEach(ch => {
+      const f = firstOf(ch), g = W.indexOf(f) >= 0 ? W[(W.indexOf(f) + key) % N] : f;
+      const li = document.createElement("li");
+      li.innerHTML = W.indexOf(f) >= 0
+        ? `${esc(ch)} → <b>${esc(shiftCh(ch, key))}</b><small>${f} → ${g}</small>`
+        : `${esc(ch)} → <b>${esc(ch)}</b><small>${f}은 그대로</small>`;
+      ul.appendChild(li);
+    });
+    mark();
+  }
+  function setKey(k){
+    const d = k - key; key = ((k % N) + N) % N;
+    turnTo(ang + d * STEP);
+    drawMake();
+  }
+
+  // ---------- 암호 풀기 ----------
+  const cipherOf = p => shift(PROB[p].plain, PROB[p].k);
+  function freq(s){
+    const c = new Array(N).fill(0);
+    Array.from(s).forEach(ch => { const f = firstOf(ch); if (f && W.indexOf(f) >= 0) c[W.indexOf(f)]++; });
+    return c;
+  }
+  function drawChart(){
+    const box = $c("cpChart");
+    if (!counted[cur]) { box.style.display = "none"; return; }
+    const c = freq(cipherOf(cur)), mx = Math.max(...c), topN = c.filter(v => v === mx).length;
+    const topJ = c.indexOf(mx);
+    let h = '<div class="cp-bars" role="img" aria-label="암호 첫소리 막대그래프">';
+    c.forEach((v, j) => { const t = v === mx ? " top" : ""; h += `<div class="cp-bar${t}"><i>${v || ""}</i><span style="height:${mx ? Math.round(v / mx * 96) : 0}px"></span></div>`; });
+    h += '</div><div class="cp-labs">' + Array.from(W).map((w, j) => `<b class="${c[j] === mx ? "top" : ""}">${w}</b>`).join("") + "</div>";
+    const now = W[((topJ - back) % N + N) % N];
+    h += `<p class="cp-chartnote">${topN > 1 ? "가장 높은 막대가 여럿이에요. " : `가장 높은 막대는 <b>${W[topJ]}</b>(${mx}번)예요. `}지금 거꾸로 ${back}칸이면 ${W[topJ]}은 <b>${now}</b>${now === "ㅇ" ? "이 돼요." : (now === "ㄹ" ? "로" : "으로") + " 바뀌어요."}</p>`;
+    box.innerHTML = h; box.style.display = "";
+  }
+  function say(t){ $c("cpMsg").textContent = t; }
+  function drawSolve(){
+    const p = PROB[cur], ct = cipherOf(cur), dec = shift(ct, N - back);
+    root.querySelectorAll("#cpTabs button").forEach(b => {
+      const i = +b.dataset.p; b.classList.toggle("on", i === cur);
+      let ok = b.querySelector(".cp-ok");
+      if (solved[i] && !ok) { ok = document.createElement("span"); ok.className = "cp-ok"; ok.textContent = " ✓"; b.firstChild.after(ok); }
+    });
+    $c("cpQ").textContent = p.q;
+    $c("cpCt").textContent = ct;
+    $c("cpDK").textContent = back;
+    $c("cpDec").textContent = dec;
+    const win = dec === p.plain;
+    $c("cpDecBox").classList.toggle("solved", win);
+    if (cur === 2) $c("cpTried").textContent = `돌려 본 열쇠 ${tried[2].size}가지 / 모두 13가지`;
+    else $c("cpTried").textContent = "";
+    drawChart();
+    return win;
+  }
+  function onBack(){
+    tried[cur].add(back);
+    const win = drawSolve(), p = PROB[cur];
+    if (win) {
+      const first = !solved[cur]; solved[cur] = true; save(); drawSolve();
+      if (cur === 0) say(`풀었어요! 열쇠는 ${p.k}칸이었어요. 암호에서 가장 많던 ㅋ이 사실은 ㅇ이었어요.`);
+      else if (cur === 1) say(`풀었어요! 이번 열쇠는 ${p.k}칸이에요. 가장 높은 막대 ㅍ을 ㅇ 자리로 돌리니 풀렸어요.`);
+      else say(`풀었어요! 열쇠는 ${p.k}칸이었어요. 짧은 암호는 세기만으로는 안 풀렸지만, 열쇠가 13가지뿐이라 하나씩 다 돌려 보면 풀려요.`);
+      if (first && solved.every(Boolean)) say($c("cpMsg").textContent + " 세 문제를 모두 풀었어요.");
+      return;
+    }
+    if (cur === 2 && counted[2] && back === 1) { say("말이 안 되지요? 짧은 암호에서는 가장 많은 글자가 ㅇ이 아닐 수도 있어요. 다른 열쇠도 하나씩 돌려 보세요."); return; }
+    if (cur === 2 && tried[2].size >= 6) { say("하나씩 다 돌려 보는 것도 좋은 방법이에요. 열쇠는 13가지뿐이니까요."); return; }
+    say("");
+  }
+
+  // ---------- 누르기 ----------
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
+    if (b.id === "cpL") { setKey(key - 1); return; }
+    if (b.id === "cpR") { setKey(key + 1); return; }
+    if (b.dataset.w) { $c("cpIn").value = b.dataset.w; drawMake(); return; }
+    if (b.dataset.p !== undefined) { cur = +b.dataset.p; back = 0; say(""); drawSolve(); return; }
+    if (b.id === "cpCount") {
+      counted[cur] = true; drawSolve();
+      say(cur === 2 ? "막대가 모두 낮고 비슷해요. 글자가 적으면 세어도 잘 드러나지 않아요." : "빨간 막대가 가장 많이 나온 첫소리예요. 우리말 글에서는 ㅇ이 가장 많이 나와요.");
+      return;
+    }
+    if (b.id === "cpDL") { back = (back + N - 1) % N; onBack(); return; }
+    if (b.id === "cpDR") { back = (back + 1) % N; onBack(); return; }
+  });
+  $c("cpIn").addEventListener("input", drawMake);
+  placeInner(ang); drawMake(); drawSolve();
+}
+document.getElementById("simMount").innerHTML = cipherSimHtml();
+bindCipherSim();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 960" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="Nova 제4호 기사 첫소리 막대그래프, ㅇ이 가장 많음">
+<rect width="720" height="960" fill="#FBF8F1"/>
+<text x="360.0" y="48.0" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">첫소리를 세어 봤어요</text>
+<text x="360.0" y="84.0" font-size="19" font-weight="400" fill="#6B655C" text-anchor="middle">Nova 제4호 기사 12편, 한글 20,128글자</text>
+<text x="360.0" y="116.0" font-size="20" font-weight="700" fill="#C8372D" text-anchor="middle">ㅇ이 5,869번, 100글자마다 약 29글자예요</text>
+<text x="128.0" y="180.0" font-size="26" font-weight="900" fill="#C8372D" text-anchor="end">ㅇ</text>
+<rect x="150" y="158" width="430.0" height="30" fill="#C8372D" stroke="#C8372D" stroke-width="1.5"/>
+<text x="590.0" y="180.0" font-size="19" font-weight="900" fill="#C8372D" text-anchor="start">5,869</text>
+<text x="128.0" y="224.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㄱ</text>
+<rect x="150" y="202" width="177.5" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="337.5" y="224.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">2,423</text>
+<text x="128.0" y="268.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㄹ</text>
+<rect x="150" y="246" width="114.5" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="274.5" y="268.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">1,563</text>
+<text x="128.0" y="312.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅈ</text>
+<rect x="150" y="290" width="107.7" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="267.7" y="312.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">1,470</text>
+<text x="128.0" y="356.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㄴ</text>
+<rect x="150" y="334" width="106.5" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="266.5" y="356.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">1,453</text>
+<text x="128.0" y="400.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅅ</text>
+<rect x="150" y="378" width="104.5" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="264.5" y="400.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">1,426</text>
+<text x="128.0" y="444.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㄷ</text>
+<rect x="150" y="422" width="103.2" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="263.2" y="444.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">1,408</text>
+<text x="128.0" y="488.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅁ</text>
+<rect x="150" y="466" width="80.4" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="240.4" y="488.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">1,098</text>
+<text x="128.0" y="532.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅎ</text>
+<rect x="150" y="510" width="68.4" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="228.4" y="532.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">933</text>
+<text x="128.0" y="576.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅂ</text>
+<rect x="150" y="554" width="65.1" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="225.1" y="576.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">888</text>
+<text x="128.0" y="620.0" font-size="19" font-weight="900" fill="#6B655C" text-anchor="end">된소리</text>
+<rect x="150" y="598" width="55.8" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="215.8" y="620.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">762</text>
+<text x="128.0" y="664.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅊ</text>
+<rect x="150" y="642" width="23.6" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="183.6" y="664.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">322</text>
+<text x="128.0" y="708.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅍ</text>
+<rect x="150" y="686" width="13.0" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="173.0" y="708.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">178</text>
+<text x="128.0" y="752.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅌ</text>
+<rect x="150" y="730" width="12.9" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="172.9" y="752.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">176</text>
+<text x="128.0" y="796.0" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="end">ㅋ</text>
+<rect x="150" y="774" width="11.6" height="30" fill="#9DB0C6" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="171.6" y="796.0" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">159</text>
+<line x1="150" y1="150" x2="150" y2="810" stroke="#1C1A17" stroke-width="2"/>
+<text x="360.0" y="850.0" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">세 칸 밀면 ㅇ은 ㅋ이 돼요. 그래서 평소 가장 드문 ㅋ이</text>
+<text x="360.0" y="882.0" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">세 칸 민 암호에서는 가장 많이 나와요.</text>
+<text x="360.0" y="918.0" font-size="18" font-weight="400" fill="#6B655C" text-anchor="middle">기사의 제목·부제·본문에 나온 한글을 셌어요.</text>
+<text x="360.0" y="946.0" font-size="18" font-weight="400" fill="#6B655C" text-anchor="middle">된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)는 한데 모았어요.</text>
+</svg>

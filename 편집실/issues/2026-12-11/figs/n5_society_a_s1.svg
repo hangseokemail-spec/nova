@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1080" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="영상 하나에서 조회수, 손님, 전국의 가게를 거쳐 일하는 사람들에게 돌아온 것까지 이어진 흐름">
+<defs><marker id="n5sa1-arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6B655C"/></marker></defs>
+<rect width="720" height="1080" fill="#FBF8F1"/>
+<text x="30" y="46" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start">영상 하나에서, 일하는 사람까지</text>
+<text x="30" y="76" font-size="16" font-weight="500" fill="#1F3A5F" text-anchor="start">영상 한 편이 손님과 가게를 거쳐 사람에게 돌아오기까지</text>
+<line x1="30" y1="96" x2="690" y2="96" stroke="#1C1A17" stroke-width="1.5"/>
+<rect x="60" y="118" width="600" height="112" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2.5"/>
+<circle cx="104" cy="174.0" r="24" fill="#1F3A5F"/>
+<text x="104" y="182.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="146" y="164" font-size="23" font-weight="700" fill="#1F3A5F" text-anchor="start">영상 하나</text>
+<text x="146" y="194" font-size="17" font-weight="400" fill="#1C1A17" text-anchor="start">11월 25일 · 일하는 눈높이로 찍은 15분</text>
+<line x1="360" y1="234" x2="360" y2="264" stroke="#6B655C" stroke-width="3" marker-end="url(#n5sa1-arr)"/>
+<rect x="60" y="272" width="600" height="112" rx="12" fill="#FFFFFF" stroke="#C8372D" stroke-width="2.5"/>
+<circle cx="104" cy="328.0" r="24" fill="#C8372D"/>
+<text x="104" y="336.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="146" y="318" font-size="23" font-weight="700" fill="#C8372D" text-anchor="start">조회수 2,956만 번</text>
+<text x="146" y="348" font-size="17" font-weight="400" fill="#1C1A17" text-anchor="start">두 영상을 더한 수(12월 11일 오후 2시쯤)</text>
+<text x="146" y="372" font-size="15" font-weight="500" fill="#6B655C" text-anchor="start">본 사람 수와는 달라요</text>
+<line x1="360" y1="388" x2="360" y2="418" stroke="#6B655C" stroke-width="3" marker-end="url(#n5sa1-arr)"/>
+<rect x="60" y="426" width="600" height="112" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2.5"/>
+<circle cx="104" cy="482.0" r="24" fill="#1F3A5F"/>
+<text x="104" y="490.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="146" y="472" font-size="23" font-weight="700" fill="#1F3A5F" text-anchor="start">손님이 늘었어요</text>
+<text x="146" y="502" font-size="17" font-weight="400" fill="#1C1A17" text-anchor="start">입소문 · “보고 사 먹었어요” 후기</text>
+<line x1="360" y1="542" x2="360" y2="572" stroke="#6B655C" stroke-width="3" marker-end="url(#n5sa1-arr)"/>
+<rect x="60" y="580" width="600" height="112" rx="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2.5"/>
+<circle cx="104" cy="636.0" r="24" fill="#1F3A5F"/>
+<text x="104" y="644.0" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="146" y="626" font-size="23" font-weight="700" fill="#1F3A5F" text-anchor="start">같은 이름 가게, 전국 898곳</text>
+<text x="146" y="656" font-size="17" font-weight="400" fill="#1C1A17" text-anchor="start">가맹점 890곳 + 직영점 8곳(2025년 말)</text>
+<line x1="360" y1="696" x2="360" y2="726" stroke="#6B655C" stroke-width="3" marker-end="url(#n5sa1-arr)"/>
+<rect x="30" y="734" width="660" height="290" rx="14" fill="#F3EDE0" stroke="#1C1A17" stroke-width="1.5"/>
+<circle cx="74" cy="774" r="24" fill="#C8372D"/>
+<text x="74" y="782" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="116" y="783" font-size="23" font-weight="700" fill="#C8372D" text-anchor="start">일하는 사람에게 돌아온 것</text>
+<rect x="48" y="814" width="196" height="190" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="146.0" y="850" font-size="18" font-weight="700" fill="#1F3A5F" text-anchor="middle">영상 주인공</text>
+<line x1="68" y1="864" x2="224" y2="864" stroke="#1F3A5F" stroke-width="1"/>
+<text x="146.0" y="906" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">포상금 500만 원</text>
+<text x="146.0" y="936" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">+ 상장</text>
+<text x="146.0" y="986" font-size="15" font-weight="400" fill="#6B655C" text-anchor="middle">12월 4일 알림</text>
+<rect x="256" y="814" width="196" height="190" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="354.0" y="850" font-size="18" font-weight="700" fill="#1F3A5F" text-anchor="middle">전국의 가게</text>
+<line x1="276" y1="864" x2="432" y2="864" stroke="#1F3A5F" stroke-width="1"/>
+<text x="354.0" y="906" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">홍삼 선물 세트</text>
+<text x="354.0" y="936" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">7,000만 원어치</text>
+<text x="354.0" y="986" font-size="15" font-weight="400" fill="#6B655C" text-anchor="middle">12월 9일</text>
+<rect x="464" y="814" width="196" height="190" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="562.0" y="850" font-size="18" font-weight="700" fill="#1F3A5F" text-anchor="middle">어떤 가게</text>
+<line x1="484" y1="864" x2="640" y2="864" stroke="#1F3A5F" stroke-width="1"/>
+<text x="562.0" y="906" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">“성과급을</text>
+<text x="562.0" y="936" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">주겠어요”</text>
+<text x="562.0" y="986" font-size="15" font-weight="400" fill="#6B655C" text-anchor="middle">가게 주인의 댓글</text>
+<text x="30" y="1058" font-size="13" font-weight="400" fill="#6B655C" text-anchor="start">출처: 한겨레·중앙일보·매일경제·마이데일리 보도(2026년 12월), 조회수는 Nova가 직접 확인</text>
+</svg>

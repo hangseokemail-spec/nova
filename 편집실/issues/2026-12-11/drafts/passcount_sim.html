@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패스 세기 체험 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .pc- 부분만 템플릿에 실림(build_v6.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.pc-sim .pc-stage{position:relative;box-sizing:border-box;width:calc(100% - 28px);max-width:560px;margin:0 auto;border:1.5px solid var(--ink);background:#EFE8D8;aspect-ratio:4/3;overflow:hidden}
+.pc-sim .pc-stage canvas{display:block;width:100%;height:100%}
+.pc-sim .pc-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(251,248,241,.9);padding:12px;text-align:center;font-family:'Noto Sans KR',sans-serif}
+.pc-sim .pc-cover[hidden]{display:none}
+.pc-sim .pc-cover p{margin:0;font-size:15px;line-height:1.6;color:var(--ink);max-width:30em}
+.pc-sim .pc-btn{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:16px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 18px;min-height:48px;min-width:96px;cursor:pointer;border-radius:0;touch-action:manipulation}
+.pc-sim .pc-btn.pc-main{background:var(--ink);color:var(--paper)}
+.pc-sim .pc-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.pc-sim .pc-btn[disabled]{opacity:.45;cursor:default}
+.pc-sim .pc-btn.pc-main[disabled]{opacity:1}
+.pc-sim .pc-bar{height:6px;width:calc(100% - 28px);max-width:560px;margin:8px auto 0;background:#E2DACA}
+.pc-sim .pc-bar i{display:block;height:100%;width:0;background:var(--navy)}
+.pc-sim .pc-step{display:none;margin:12px 14px 0;font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.65}
+.pc-sim .pc-step.show{display:block}
+.pc-sim .pc-q{font-weight:900;font-size:16px;color:var(--navy);margin:0 0 8px;text-align:center}
+.pc-sim .pc-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pc-sim .pc-num{width:72px;min-height:48px;box-sizing:border-box;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:22px;text-align:center;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
+.pc-sim .pc-num:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.pc-sim .pc-pm{min-width:48px;padding:8px 0}
+.pc-sim .pc-ans{background:#FFF3D6;border-left:4px solid var(--red);padding:9px 11px;margin:10px 0 0}
+.pc-sim .pc-ans b{color:var(--red)}
+.pc-sim .pc-two{display:flex;gap:10px}
+.pc-sim .pc-two .pc-btn{flex:1 1 0;min-width:0}
+.pc-sim .pc-reveal{border:1.5px dashed var(--navy);background:#fff;padding:9px 11px;margin:10px 0 0}
+.pc-sim .pc-frames{display:none;margin:8px 14px 0;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:var(--gray);text-align:center}
+.pc-sim .pc-frames.show{display:flex;gap:8px;justify-content:center;align-items:center}
+.pc-sim p.pc-note{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);margin:10px 14px 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제5호 사람 ⓑ 「패스는 모두 몇 번일까요?」 패스 세기 체험 시험판(기자4). 편찬 때 template_v4.html의 SIMS 방식(build_v6.py load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 패스 세기 체험 (passcountSimHtml / bindPasscountSim, id·클래스 접두사 pc) ---------- */
+function passcountSimHtml(){
+  return `<div class="sim pc-sim" id="pcSim">
+    <div class="sim-head">직접 해 보기 · 패스를 세어 봐요</div>
+    <p class="sim-goal"><b>흰 동그라미 팀</b>이 공을 주고받는 횟수를 마음속으로 세어 보세요. 검은 동그라미 팀의 패스는 세지 않아요. 20초쯤 걸려요.</p>
+    <div class="pc-stage" id="pcStage">
+      <canvas id="pcCanvas" aria-label="흰 팀과 검은 팀이 공을 주고받는 그림" role="img"></canvas>
+      <div class="pc-cover" id="pcCover">
+        <p>흰 팀 패스만 세어요. 한 번 시작하면 끝까지 지켜봐 주세요.</p>
+        <button type="button" class="pc-btn pc-main" id="pcStart">시작</button>
+      </div>
+    </div>
+    <div class="pc-bar" id="pcBar" aria-hidden="true"><i id="pcBarIn"></i></div>
+    <div class="pc-frames" id="pcFrames">
+      <button type="button" class="pc-btn" id="pcPrev">‹ 앞</button>
+      <span id="pcFrameNo">1 / 4</span>
+      <button type="button" class="pc-btn pc-main" id="pcNext">다음 ›</button>
+    </div>
+    <div class="pc-step" id="pcStep1" aria-live="polite">
+      <div class="pc-q">흰 팀의 패스는 모두 몇 번이었나요?</div>
+      <div class="pc-row">
+        <button type="button" class="pc-btn pc-pm" id="pcMinus" aria-label="하나 빼기">−</button>
+        <input class="pc-num" id="pcNum" type="number" inputmode="numeric" min="0" max="60" value="0" aria-label="패스 수">
+        <button type="button" class="pc-btn pc-pm" id="pcPlus" aria-label="하나 더하기">+</button>
+        <button type="button" class="pc-btn pc-main" id="pcCheck">확인</button>
+      </div>
+      <div class="pc-ans" id="pcAns" hidden></div>
+    </div>
+    <div class="pc-step" id="pcStep2" aria-live="polite">
+      <div class="pc-q">그리고… 세는 동안 화면을 지나간 것을 봤나요?</div>
+      <div class="pc-two">
+        <button type="button" class="pc-btn" data-pc="yes">봤어요</button>
+        <button type="button" class="pc-btn" data-pc="no">못 봤어요</button>
+      </div>
+      <div class="pc-reveal" id="pcReveal" hidden></div>
+    </div>
+    <div class="pc-step" id="pcStep3">
+      <div class="pc-row"><button type="button" class="pc-btn" id="pcAgain">다시 보기</button></div>
+    </div>
+    <p class="pc-note">편집부가 그린 그림으로 만든 체험이에요. 답은 이 기기에만 남고, 어디에도 보내지 않아요.</p>
+  </div>`;
+}
+function bindPasscountSim(){
+  const root = document.getElementById("pcSim");
+  if (!root || root.dataset.pcBound) return;
+  root.dataset.pcBound = "1";
+  const $p = id => root.querySelector("#" + id);
+  const cv = $p("pcCanvas"), ctx = cv.getContext && cv.getContext("2d");
+  if (!ctx) return;
+  const KEY = "nova-pc-passcount-v1";
+  const W = 400, H = 300, DUR = 20;          // 그림 좌표(가로 400 × 세로 300), 길이 20초
+  const SNOW = [6.5, 15.5];                   // 눈사람이 화면을 가로지르는 때(초)
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  /* 선수 여섯: 흰 팀 0~2, 검은 팀 3~5. 느린 물결처럼 제자리 둘레를 돌아다녀요 */
+  const P = [
+    {x:95, y:95, ax:40, ay:26, wx:.31, wy:.23, f:0.0, team:"w"},
+    {x:300,y:105,ax:42, ay:30, wx:.27, wy:.35, f:1.7, team:"w"},
+    {x:200,y:225,ax:60, ay:22, wx:.22, wy:.29, f:3.1, team:"w"},
+    {x:170,y:80, ax:46, ay:24, wx:.25, wy:.33, f:2.2, team:"b"},
+    {x:315,y:215,ax:36, ay:28, wx:.33, wy:.21, f:0.6, team:"b"},
+    {x:85, y:205,ax:38, ay:32, wx:.29, wy:.26, f:4.0, team:"b"}
+  ];
+  const pos = (i, t) => { const p = P[i]; return [p.x + p.ax * Math.sin(p.wx * t * 2 + p.f), p.y + p.ay * Math.sin(p.wy * t * 2 + p.f * 1.3)]; };
+  /* 패스 시간표(시작 초). 공은 0.85초 동안 날아가요. 흰 팀 순서 0→1→2→0… 검은 팀 3→4→5→3… */
+  const FLY = 0.85;
+  const WT = [1.0, 2.4, 3.6, 5.1, 6.3, 7.9, 9.2, 10.5, 12.0, 13.2, 14.8, 16.1, 17.5, 18.6];
+  const BT = [0.5, 1.8, 3.1, 4.4, 5.8, 7.0, 8.5, 9.9, 11.2, 12.6, 13.9, 15.3, 16.8, 18.1];
+  const ANSWER = WT.filter(s => s + FLY <= DUR).length;   // 끝나기 전에 받은 패스만 셈 → 14
+  function ballAt(times, team, t){
+    const base = team === "w" ? 0 : 3;
+    let held = 0, k = 0;
+    for (; k < times.length; k++){
+      const s = times[k];
+      if (t < s) break;
+      if (t < s + FLY){
+        const a = pos(base + held, t), b = pos(base + (held + 1) % 3, t), u = (t - s) / FLY;
+        const lift = (k % 3 === 1) ? -Math.sin(Math.PI * u) * 34 : Math.abs(Math.sin(Math.PI * u * 2)) * -10;  // 높이 던지기 / 튀겨 주기
+        return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + lift];
+      }
+      held = (held + 1) % 3;
+    }
+    const h = pos(base + held, t);
+    return [h[0] + 13, h[1] - 9];
+  }
+  function snowman(t){
+    if (t < SNOW[0] || t > SNOW[1]) return null;
+    const u = (t - SNOW[0]) / (SNOW[1] - SNOW[0]);
+    return [-70 + u * (W + 140), 168 + Math.sin(u * Math.PI * 6) * 2];
+  }
+  let sc = 1;
+  function fit(){
+    const r = cv.getBoundingClientRect(); if (!r.width) return false;
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.width * 0.75 * d);
+    sc = cv.width / W; return true;
+  }
+  function circ(x, y, r, fill, stroke, lw){ ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); if (stroke){ ctx.lineWidth = lw || 2; ctx.strokeStyle = stroke; ctx.stroke(); } }
+  function drawSnow(s){
+    const [x, y] = s;
+    ctx.save(); ctx.globalAlpha = .93;
+    circ(x, y + 48, 44, "#F7F5F0", "#9A9285", 2);
+    circ(x, y - 12, 32, "#F7F5F0", "#9A9285", 2);
+    circ(x, y - 64, 23, "#F7F5F0", "#9A9285", 2);
+    ctx.fillStyle = "#1F3A5F"; ctx.fillRect(x - 26, y - 44, 52, 9);               // 목도리
+    circ(x - 8, y - 68, 2.6, "#1C1A17"); circ(x + 8, y - 68, 2.6, "#1C1A17");     // 눈
+    ctx.beginPath(); ctx.moveTo(x, y - 62); ctx.lineTo(x + 14, y - 59); ctx.lineTo(x, y - 57); ctx.closePath(); ctx.fillStyle = "#D9893B"; ctx.fill();  // 당근 코
+    circ(x, y - 14, 2.6, "#6B655C"); circ(x, y + 2, 2.6, "#6B655C");              // 단추
+    ctx.lineWidth = 2.5; ctx.strokeStyle = "#7A6A55"; ctx.beginPath(); ctx.moveTo(x - 30, y - 16); ctx.lineTo(x - 58, y - 34); ctx.moveTo(x + 30, y - 16); ctx.lineTo(x + 58, y - 34); ctx.stroke();  // 나뭇가지 팔
+    ctx.restore();
+  }
+  function arrow(a, b, col){
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash(col === "#1C1A17" ? [] : [6, 4]);
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    const s = [a[0] + ux * 20, a[1] + uy * 20], e = [b[0] - ux * 22, b[1] - uy * 22];
+    ctx.beginPath(); ctx.moveTo(s[0], s[1]); ctx.lineTo(e[0], e[1]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(e[0] + ux * 8, e[1] + uy * 8); ctx.lineTo(e[0] - uy * 6, e[1] + ux * 6); ctx.lineTo(e[0] + uy * 6, e[1] - ux * 6); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  function draw(t, opt){
+    opt = opt || {};
+    ctx.setTransform(sc, 0, 0, sc, 0, 0);
+    ctx.fillStyle = "#EFE8D8"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#D8CFBC"; ctx.lineWidth = 2; ctx.strokeRect(14, 14, W - 28, H - 28);
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, 38, 0, Math.PI * 2); ctx.stroke();
+    const s = opt.snow === false ? null : snowman(t);
+    if (s) drawSnow(s);                                                      // 눈사람은 선수들 뒤로 지나가요
+    if (opt.arrows) opt.arrows.forEach(a => arrow(pos(a[0], t), pos(a[1], t), a[0] < 3 ? "#1C1A17" : "#6B655C"));
+    for (let i = 0; i < 6; i++){ const q = pos(i, t); if (P[i].team === "w") circ(q[0], q[1], 17, "#FFFFFF", "#1C1A17", 2.2); else circ(q[0], q[1], 17, "#34302B", "#1C1A17", 2.2); }
+    if (!opt.arrows){ [ballAt(WT, "w", t), ballAt(BT, "b", t)].forEach(b => circ(b[0], b[1], 6.5, "#C9772E", "#7A4A1E", 1.5)); }
+  }
+  /* 움직임 줄이기: 그림 넉 장. 장마다 흰 팀 패스 화살표(검은 실선)와 검은 팀 패스(회색 점선) */
+  const FR = [
+    {t:2.0,  a:[[0,1],[1,2],[2,0],[3,4],[4,5]]},
+    {t:8.4,  a:[[0,1],[1,2],[2,0],[5,3],[3,4]]},
+    {t:12.6, a:[[1,2],[2,0],[0,1],[4,5],[5,3]]},
+    {t:17.8, a:[[1,2],[2,0],[3,4],[4,5]]}
+  ];
+  const FR_ANSWER = FR.reduce((n, f) => n + f.a.filter(a => a[0] < 3).length, 0);   // 3+3+3+2 = 11
+  let raf = 0, t0 = 0, last = 0, tt = 0, frame = 0, mode = reduce ? "frames" : "play";
+  const answer = () => mode === "frames" ? FR_ANSWER : ANSWER;
+  function setBar(u){ $p("pcBarIn").style.width = Math.round(Math.max(0, Math.min(1, u)) * 100) + "%"; }
+  function alive(){ return document.body.contains(root); }
+  function tick(now){
+    if (!alive()){ raf = 0; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;    // 화면이 가려지면 시간도 멈춰요
+    draw(Math.min(tt, DUR)); setBar(tt / DUR);
+    if (tt >= DUR){ raf = 0; finish(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+  function showFrame(){
+    draw(FR[frame].t, {arrows: FR[frame].a, snow: frame === 1 || frame === 2 ? undefined : false});
+    $p("pcFrameNo").textContent = (frame + 1) + " / 4";
+    $p("pcPrev").disabled = frame === 0;
+    $p("pcNext").textContent = frame === 3 ? "다 셌어요" : "다음 ›";
+    setBar((frame + 1) / 4);
+  }
+  function resetSteps(){
+    ["pcStep1", "pcStep2", "pcStep3"].forEach(id => $p(id).classList.remove("show"));
+    $p("pcAns").hidden = true; $p("pcReveal").hidden = true; $p("pcCheck").disabled = false;
+    root.querySelectorAll("[data-pc]").forEach(b => { b.disabled = false; b.classList.remove("pc-main"); });
+    $p("pcNum").value = "0";
+  }
+  function start(){
+    if (!fit()) return;
+    resetSteps(); $p("pcCover").hidden = true;
+    if (mode === "frames"){ frame = 0; $p("pcFrames").classList.add("show"); showFrame(); return; }
+    tt = 0; last = performance.now(); setBar(0);
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(tick);
+  }
+  function finish(){
+    draw(DUR, {snow: false});
+    $p("pcFrames").classList.remove("show");
+    $p("pcStep1").classList.add("show");
+    try { $p("pcNum").focus({preventScroll: true}); } catch(e) {}
+  }
+  function num(){ const v = parseInt($p("pcNum").value, 10); return isNaN(v) ? 0 : Math.max(0, Math.min(60, v)); }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(Object.assign({t: Date.now()}, o))); } catch(e) {} }
+  $p("pcStart").addEventListener("click", start);
+  $p("pcMinus").addEventListener("click", () => { $p("pcNum").value = String(Math.max(0, num() - 1)); });
+  $p("pcPlus").addEventListener("click", () => { $p("pcNum").value = String(Math.min(60, num() + 1)); });
+  $p("pcNum").addEventListener("keydown", e => { if (e.key === "Enter") $p("pcCheck").click(); });
+  $p("pcCheck").addEventListener("click", () => {
+    const v = num(), a = answer(), d = Math.abs(v - a);
+    const msg = d === 0 ? "딱 맞혔어요! 끝까지 집중해서 셌네요." : d <= 2 ? "거의 맞혔어요. 공이 빠르게 오가서 헷갈리기 쉬워요." : "공이 여러 개 오가서 세기 쉽지 않았지요.";
+    $p("pcAns").innerHTML = "흰 팀의 패스는 <b>" + a + "번</b>이었어요. 내가 센 수는 " + v + "번. " + msg;
+    $p("pcAns").hidden = false; $p("pcCheck").disabled = true;
+    $p("pcStep2").classList.add("show");
+    save({count: v, answer: a});
+  });
+  root.querySelectorAll("[data-pc]").forEach(b => b.addEventListener("click", () => {
+    const saw = b.dataset.pc === "yes";
+    root.querySelectorAll("[data-pc]").forEach(x => { x.disabled = true; x.classList.toggle("pc-main", x === b); });
+    const when = mode === "frames" ? "둘째와 셋째 그림에서" : "시작하고 6초쯤부터 9초 동안";
+    $p("pcReveal").innerHTML = (saw ? "<b>잘 봤어요.</b> " : "<b>못 봤어도 괜찮아요.</b> ") +
+      "커다란 <b>눈사람</b>이 " + when + " 화면을 왼쪽에서 오른쪽으로 천천히 가로질렀어요. " +
+      (saw ? "세는 데 마음을 쏟으면서도 알아챘다니, 아래 기사 속 실험에서는 이렇게 알아챈 사람이 절반쯤이었어요." : "세는 일에 마음을 쏟으면, 눈앞을 지나가는 커다란 것도 놓치곤 해요. 아래 기사에서 그 까닭을 알아봐요.") +
+      " '다시 보기'로 이번에는 눈사람을 찾아보세요.";
+    $p("pcReveal").hidden = false;
+    $p("pcStep3").classList.add("show");
+    try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); o.saw = saw; localStorage.setItem(KEY, JSON.stringify(o)); } catch(e) {}
+  }));
+  $p("pcAgain").addEventListener("click", start);
+  $p("pcPrev").addEventListener("click", () => { if (frame > 0){ frame--; showFrame(); } });
+  $p("pcNext").addEventListener("click", () => { if (frame < 3){ frame++; showFrame(); } else finish(); });
+  if (mode === "frames") $p("pcCover").querySelector("p").textContent = "그림 넉 장을 넘기며 흰 팀의 패스(검은 실선 화살표)만 세어요. 회색 점선은 검은 팀 패스예요.";
+  if (fit()) draw(0, {snow: false});
+  const onResize = () => { if (!alive()){ window.removeEventListener("resize", onResize); return; } if (raf) return; if (fit()){ if (mode === "frames" && $p("pcFrames").classList.contains("show")) showFrame(); else draw(mode === "frames" ? 0 : Math.min(tt, DUR), {snow: false}); } };
+  window.addEventListener("resize", onResize);
+}
+document.getElementById("simMount").innerHTML = passcountSimHtml();
+bindPasscountSim();
+</script>
+</body>
+</html>

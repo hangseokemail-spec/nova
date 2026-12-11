@@ -1,0 +1,69 @@
+<svg viewBox="0 0 720 1070" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="바깥에 원래 자음, 안쪽에 세 칸 돌린 자음이 적힌 두 겹 바퀴">
+<rect width="720" height="1070" fill="#FBF8F1"/>
+<text x="360.0" y="48.0" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">두 겹 자음 바퀴: 세 칸 밀기</text>
+<text x="360.0" y="86.0" font-size="23" font-weight="400" fill="#6B655C" text-anchor="middle">바깥 바퀴는 원래 첫소리, 안쪽 바퀴는 암호 첫소리</text>
+<circle cx="360" cy="430" r="290" fill="#fff" stroke="#1C1A17" stroke-width="3"/>
+<circle cx="360" cy="430" r="205" fill="#EEF2F6" stroke="#1F3A5F" stroke-width="3"/>
+<circle cx="360" cy="430" r="92" fill="#FBF8F1" stroke="#1F3A5F" stroke-width="2"/>
+<line x1="380.5" y1="340.3" x2="424.5" y2="147.3" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="417.4" y1="358.1" x2="540.8" y2="203.3" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="442.9" y1="390.1" x2="621.3" y2="304.2" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="452.0" y1="430.0" x2="650.0" y2="430.0" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="442.9" y1="469.9" x2="621.3" y2="555.8" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="417.4" y1="501.9" x2="540.8" y2="656.7" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="380.5" y1="519.7" x2="424.5" y2="712.7" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="339.5" y1="519.7" x2="295.5" y2="712.7" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="302.6" y1="501.9" x2="179.2" y2="656.7" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="277.1" y1="469.9" x2="98.7" y2="555.8" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="268.0" y1="430.0" x2="70.0" y2="430.0" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="277.1" y1="390.1" x2="98.7" y2="304.2" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="302.6" y1="358.1" x2="179.2" y2="203.3" stroke="#CFC7B6" stroke-width="1.5"/>
+<line x1="339.5" y1="340.3" x2="295.5" y2="147.3" stroke="#CFC7B6" stroke-width="1.5"/>
+<text x="360.0" y="195.0" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㄱ</text>
+<text x="360.0" y="292.0" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㄹ</text>
+<path d="M424.5,147.3 A290,290 0 0 1 540.8,203.3 L417.4,358.1 A92,92 0 0 0 380.5,340.3 Z" fill="#F6DCD8" fill-opacity=".75" stroke="#C8372D" stroke-width="2.5"/>
+<text x="467.6" y="219.6" font-size="36" font-weight="900" fill="#C8372D" text-anchor="middle">ㄴ</text>
+<text x="425.1" y="306.9" font-size="32" font-weight="900" fill="#C8372D" text-anchor="middle">ㅁ</text>
+<text x="553.9" y="288.4" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㄷ</text>
+<text x="477.3" y="348.5" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅂ</text>
+<text x="601.8" y="387.8" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㄹ</text>
+<text x="506.2" y="408.6" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅅ</text>
+<text x="601.8" y="498.2" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅁ</text>
+<text x="506.2" y="475.4" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅇ</text>
+<path d="M621.3,555.8 A290,290 0 0 1 540.8,656.7 L417.4,501.9 A92,92 0 0 0 442.9,469.9 Z" fill="#F6DCD8" fill-opacity=".75" stroke="#C8372D" stroke-width="2.5"/>
+<text x="553.9" y="597.6" font-size="36" font-weight="900" fill="#C8372D" text-anchor="middle">ㅂ</text>
+<text x="477.3" y="535.5" font-size="32" font-weight="900" fill="#C8372D" text-anchor="middle">ㅈ</text>
+<path d="M540.8,656.7 A290,290 0 0 1 424.5,712.7 L380.5,519.7 A92,92 0 0 0 417.4,501.9 Z" fill="#DCE4EE" fill-opacity=".75" stroke="#1F3A5F" stroke-width="2.5"/>
+<text x="467.6" y="666.4" font-size="36" font-weight="900" fill="#1F3A5F" text-anchor="middle">ㅅ</text>
+<text x="425.1" y="577.1" font-size="32" font-weight="900" fill="#1F3A5F" text-anchor="middle">ㅊ</text>
+<text x="360.0" y="691.0" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅇ</text>
+<text x="360.0" y="592.0" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅋ</text>
+<text x="252.4" y="666.4" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅈ</text>
+<text x="294.9" y="577.1" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅌ</text>
+<text x="166.1" y="597.6" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅊ</text>
+<text x="242.7" y="535.5" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅍ</text>
+<text x="118.2" y="498.2" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅋ</text>
+<text x="213.8" y="475.4" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅎ</text>
+<path d="M70.0,430.0 A290,290 0 0 1 98.7,304.2 L277.1,390.1 A92,92 0 0 0 268.0,430.0 Z" fill="#DCE4EE" fill-opacity=".75" stroke="#1F3A5F" stroke-width="2.5"/>
+<text x="118.2" y="387.8" font-size="36" font-weight="900" fill="#1F3A5F" text-anchor="middle">ㅌ</text>
+<text x="213.8" y="408.6" font-size="32" font-weight="900" fill="#1F3A5F" text-anchor="middle">ㄱ</text>
+<text x="166.1" y="288.4" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅍ</text>
+<text x="242.7" y="348.5" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㄴ</text>
+<text x="252.4" y="219.6" font-size="36" font-weight="700" fill="#1C1A17" text-anchor="middle">ㅎ</text>
+<text x="294.9" y="306.9" font-size="32" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㄷ</text>
+<text x="360.0" y="424.0" font-size="20" font-weight="700" fill="#6B655C" text-anchor="middle">열쇠</text>
+<text x="360.0" y="460.0" font-size="34" font-weight="900" fill="#C8372D" text-anchor="middle">3칸</text>
+<path d="M514.7,159.0 A312,312 0 0 1 668.3,478.0" fill="none" stroke="#C8372D" stroke-width="3"/>
+<path d="M668.3,478.0 l12.8,9.1 l2.2,-13.8 Z" fill="#C8372D"/>
+<rect x="40" y="750" width="640" height="112" fill="#fff" stroke="#C8372D" stroke-width="2"/>
+<text x="250.0" y="798.0" font-size="36" font-weight="900" fill="#1C1A17" text-anchor="end">노바</text>
+<text x="360.0" y="796.0" font-size="32" font-weight="700" fill="#6B655C" text-anchor="middle">→</text>
+<text x="470.0" y="798.0" font-size="36" font-weight="900" fill="#C8372D" text-anchor="start">모자</text>
+<text x="360.0" y="842.0" font-size="26" font-weight="700" fill="#C8372D" text-anchor="middle">ㄴ → ㅁ,  ㅂ → ㅈ</text>
+<rect x="40" y="878" width="640" height="112" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+<text x="250.0" y="926.0" font-size="36" font-weight="900" fill="#1C1A17" text-anchor="end">산타</text>
+<text x="360.0" y="924.0" font-size="32" font-weight="700" fill="#6B655C" text-anchor="middle">→</text>
+<text x="470.0" y="926.0" font-size="36" font-weight="900" fill="#1F3A5F" text-anchor="start">찬가</text>
+<text x="360.0" y="970.0" font-size="26" font-weight="700" fill="#1F3A5F" text-anchor="middle">ㅅ → ㅊ,  ㅌ → ㄱ (ㅎ 다음은 다시 ㄱ)</text>
+<text x="360.0" y="1040.0" font-size="24" font-weight="400" fill="#6B655C" text-anchor="middle">모음·받침과 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)는 그대로예요.</text>
+</svg>
