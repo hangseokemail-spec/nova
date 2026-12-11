@@ -1491,7 +1491,7 @@ function comicHtml(){
   else if (imgs.length === M.panels.length) mid = `<div class="strip gpt">${M.panels.map((p,i)=>`<div class="pnl img ${(M.panels.length%2===1&&i===M.panels.length-1)?"wide":""}"><img src="${IM["comic_"+(i+1)]}" alt="${i+1}번째 칸" style="width:100%;display:block"><div class="bubs">${p.lines.map(bub).join("")}</div><span class="pno">${i+1}</span></div>`).join("")}</div>`;
   else mid = `<div class="comic-wait">이번 호 만화는 그림을 <b>GPT 이미지 모델</b>에게 맡겼어요. 그림이 도착하면 이 쪽에 실려요. 그동안 이야기(콘티)를 먼저 읽어 보세요.</div>
     <div class="conti">${M.panels.map((p,i)=>`<div class="ct-p"><span class="pn">${i+1}</span>${p.lines.map(l=>`<div class="ln ${l.who==="해설"?"nar":l.who==="효과음"?"fx":""}">${l.who==="해설"||l.who==="효과음"?"":`<b>${esc(l.who==="나"?"마스코트":l.who)}</b>`}${esc(l.say)}</div>`).join("")}</div>`).join("")}</div>`;
-  return head + mid + `${M.after?`<div class="box"><div class="bt">만화 속 과학</div><div class="bb">${esc(M.after)}</div></div>`:""}
+  return head + mid + `${M.after?`<div class="box"><div class="bt">${esc(M.afterTitle||"만화 속 과학")}</div><div class="bb">${esc(M.after)}</div></div>`:""}
     <div class="note">${(IM.comic_page||imgs.length)?(M.credit?esc(M.credit):"그림: GPT 이미지 모델(Nova 편집부 의뢰)"):"그림 준비 중: GPT 이미지 모델에 의뢰"} · 마스코트는 서아가 그린 캐릭터예요.</div>${endHtml("comic")}${rateHtml("comic", "이 만화 별점")}${reactHtml("comic")}</article>`;
 }
 
