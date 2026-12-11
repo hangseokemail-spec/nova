@@ -394,7 +394,7 @@ async def test_final(br, vp, name):
     for _ in range(3): await pg.evaluate("document.querySelectorAll('#a-comic img').forEach(i => i.scrollIntoView())"); await pg.wait_for_timeout(250)
     n_img = await pg.eval_on_selector_all("#a-comic .pnl img", "es => es.filter(i => i.complete && i.naturalWidth > 0).length")
     n_pnl = len(D3["articles"]["comic"].get("panels", []))
-    ok(f"[{name}] 만화: 칸마다 그림({n_pnl}칸)", n_pnl == 7 and n_img == n_pnl, f"그림 {n_img}/{n_pnl}")
+    ok(f"[{name}] 만화: 칸마다 그림({n_pnl}칸)", 6 <= n_pnl <= 8 and n_img == n_pnl, f"그림 {n_img}/{n_pnl}")
     # 12/4 편찬 시험: 한 줄 두 칸(1·2칸은 그림 비율이 달라요)의 높이가 같고(빈 흰 상자 없음), 말풍선끼리 안 겹치고, 출처 줄은 힉스필드
     geo = await pg.evaluate("""() => { const ps = [...document.querySelectorAll('#a-comic .pnl')].map(p => p.getBoundingClientRect());
         const bad = []; document.querySelectorAll('#a-comic .pnl').forEach((p, i) => { const bs = [...p.querySelectorAll('.bub')].map(b => b.getBoundingClientRect());

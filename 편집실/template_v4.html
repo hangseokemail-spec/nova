@@ -1487,6 +1487,8 @@ function comicHtml(){
   const hasPlace = M.panels.some(p => p.place || p.caption);
   let mid;
   if (IM.comic_page) mid = `<div class="comic-img"><img src="${IM.comic_page}" alt="${esc(M.title)}"></div>`;
+  // 2026-12-11: 말풍선을 그림 안에 그린 웹툰판(M.inImage): 칸 그림만 차례로(휴대폰 한 줄 한 칸, PC 두 칸), 대사는 그림 설명(alt)으로만
+  else if (imgs.length === M.panels.length && M.inImage) mid = `<div class="strip gpt inimg">${M.panels.map((p,i)=>`<div class="pnl img"><img src="${IM["comic_"+(i+1)]}" alt="${i+1}번째 칸: ${esc(p.lines.map(l => l.say).join(" "))}" style="width:100%;display:block"></div>`).join("")}</div>`;
   else if (imgs.length === M.panels.length && hasPlace) mid = `<div class="strip gpt ovs${M.panels.some(p => p.w)?" ar":""}">${M.panels.map(ovPanel).join("")}</div>`;
   else if (imgs.length === M.panels.length) mid = `<div class="strip gpt">${M.panels.map((p,i)=>`<div class="pnl img ${(M.panels.length%2===1&&i===M.panels.length-1)?"wide":""}"><img src="${IM["comic_"+(i+1)]}" alt="${i+1}번째 칸" style="width:100%;display:block"><div class="bubs">${p.lines.map(bub).join("")}</div><span class="pno">${i+1}</span></div>`).join("")}</div>`;
   else mid = `<div class="comic-wait">이번 호 만화는 그림을 <b>GPT 이미지 모델</b>에게 맡겼어요. 그림이 도착하면 이 쪽에 실려요. 그동안 이야기(콘티)를 먼저 읽어 보세요.</div>
