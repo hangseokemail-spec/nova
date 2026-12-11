@@ -24,6 +24,8 @@ def prepare():
     if os.path.exists(TMP): shutil.rmtree(TMP)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(TMP, "assets"))
     shutil.copytree(SITE, TMP, dirs_exist_ok=True)
+    _tf = os.path.join(os.path.dirname(ROOT), "hangseokemail-spec.github.io", "core", "ui", "textfit.js")   # 공용 글자 맞춤(seoks.app /core/ui/textfit.js)을 시험 서버 같은 자리에
+    if os.path.exists(_tf): os.makedirs(os.path.join(TMP, "core", "ui"), exist_ok=True); shutil.copy(_tf, os.path.join(TMP, "core", "ui", "textfit.js"))
     os.makedirs(SHOT, exist_ok=True)
 
 def wait_port(p):

@@ -389,7 +389,12 @@ for x in idx["issues"]:
     try:
         x["arts"] = arts_of({"sections": SECTIONS, "articles": A}) if x["date"] == DATE else arts_of(json.load(open(os.path.join(ROOT, "editions", x["file"]), encoding="utf-8")))
     except Exception as e: print("업적용 기사 요약을 못 만듦:", x.get("file"), e)
-idx["issues"] = [{k: x[k] for k in ("no", "date", "label", "dateText", "publishAt", "title", "file", "arts") if k in x} for x in idx["issues"]]
+# 가판대 카드 요약(2026-12-05 선생님 결정: 발행 때 그 호 항목 summary에 해요체 한 문장 — 가판대가 그대로 읽음)
+CARD_SUMMARY = {"2026-12-04": "물이 마르기 전에 이미 준비를 마친 물곰처럼, 일이 닥치기 전에 미리 해 두면 무엇이 달라지는지 여러 분야에서 살펴봐요.",
+                DATE: ED.get("cardSummary") or "깊은 바다 고둥이 조개껍데기를 골라 붙였다는 사실처럼, 짐작 대신 하나하나 세어 봐야 보이는 것들을 따라가요."}
+for x in idx["issues"]:
+    if x["date"] in CARD_SUMMARY and not (x.get("summary") and x["date"] != DATE): x["summary"] = CARD_SUMMARY[x["date"]]
+idx["issues"] = [{k: x[k] for k in ("no", "date", "label", "dateText", "publishAt", "title", "summary", "file", "arts") if k in x} for x in idx["issues"]]
 SITE_URL = "https://hangseokemail-spec.github.io/nova/"
 
 # 데이터 업적(editions/achievements.json, 저장소 것이 원본): 조립 때 검사하고 사이트에 복사, 한 파일 미리보기에는 내장

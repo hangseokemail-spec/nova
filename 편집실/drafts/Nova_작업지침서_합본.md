@@ -1,4 +1,4 @@
-# Nova 작업 지침서 (최신, 2026-12-03 20:45 한국 시각)
+# Nova 작업 지침서 (최신, 2026-12-11 15:31 한국 시각)
 정식 원본은 깃허브 저장소 hangseokemail-spec/nova 의 CLAUDE.md와 편집실/drafts/README_*.md 예요. 이 문서는 그 합본 사본이고, 지침이 바뀔 때마다 새로 올려요.
 
 ---
@@ -111,6 +111,8 @@ Nova는 초등학교 4학년 서아가 기획한 주간 과학 교양지예요. 
 - build_v4.py 조립 순서와 저장소 반영 순서: 편집실/build_v4.py 머리 주석과 README_오퍼스4인.md. comic_slice.py는 출력이 편집실/comic_gpt 로 고정이라, 자른 뒤 옮기고 `git checkout 편집실/comic_gpt`로 되돌려요.
 - 새 호 만들기: 편집실을 작업 폴더로 복사 → 새 원고 폴더(예: issues/2026-11-20/) → build_v3.py를 복사해 새 호용으로 고쳐요(원고 폴더, SECTIONS의 원고 id, 표지·차례, issue 정보: no, label '제N호', date, dateText, dateShort, publishAt '날짜T22:00:00+09:00').
 - 저장소에 넣을 때: editions/<날짜>.json을 더하고, editions/index.json의 issues 목록에 새 호를 '덧붙여요'(지난 호를 지우지 않아요). 새 그림은 assets/img/에 겹치지 않는 이름으로(예: n2_art_0.jpg). index.html·config.js는 새 템플릿이면 바꿔요. (새 템플릿으로 바꿀 때도 맨 끝의 '가판대로 돌아가는 단추' 줄 — https://hangseokemail-spec.github.io/home.js, data-lift="60" — 은 그대로 남겨요.) 화면은 publishAt이 지난 호만 보여 주므로, 미리 올려도 금요일 밤 10시에 나타나요. 지난 호는 주소 뒤 ?d=날짜.
+- 가판대 카드 요약(2026-12-05 선생님 결정, 전략실 공지): 발행 때 editions/index.json 그 호 항목 `summary`에 그 호를 관통하는 핵심 한 문장(해요체, 60~80자, 말줄임표·'~를 다뤄요' 금지, 제목 되풀이 금지)을 넣어요. build_v7.py의 CARD_SUMMARY(또는 final/editor.json의 cardSummary)에 쓰면 조립이 넣어요.
+- 본문 문단은 공용 core/ui/textfit.js 한 줄로 짜요(template_v4.html 맨 끝 `<script src="/core/ui/textfit.js?v=3" defer>` — 지우지 말 것, 2026-12-10 석스님 "앞으로 모든글 적용", 제5호부터).
 - 깃 올리기: main 가지에 커밋하고 git push. 커밋 메시지는 한국어로.
 - 클로드 아티팩트로도 한 파일 HTML을 올려 편집인이 미리 볼 수 있게 해요(새 아티팩트, 제목 'Nova 제N호').
 - 드라이브: 02_발행본에 '제N호 (날짜)' 폴더 → 원고 모음 문서, 한 파일 HTML, 사이트 묶음. 01_기획·운영에 운영 기록(결정, 오케스트레이션 결과, 검수에서 고친 것).
