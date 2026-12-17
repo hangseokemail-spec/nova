@@ -194,17 +194,24 @@ def _api_keys():
 
 
 def _post_messages(payload, timeout):
-    """Messages API를 키를 바꿔 가며 불러요. 키 문제(401·403)나 잔액·한도(400 credit·429)면 다음 키로."""
+    """Messages API를 키를 바꿔 가며 불러요. 키 문제(401·403)나 잔액·한도(400 credit·429)면 다음 키로.
+    ANTHROPIC_WORKSPACE_ID(옛 Nova 전용 콘솔 키용)가 있어도 공용 키에는 맞지 않을 수 있어,
+    그 머리말을 붙여 거절되면(400·401·403·404) 머리말 없이 한 번 더 해 봐요."""
     keys = _api_keys()
     if not keys:
         raise KeyError("nokey")
     body = json.dumps(payload).encode("utf-8")
-    last = None
-    for i, key in enumerate(keys):
-        headers = {"content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION}
-        ws = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()   # 워크스페이스에 묶이지 않은 콘솔 키일 때만 필요(wrkspc_...)
+    ws = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
+    tries = []
+    for k in keys:
         if ws:
-            headers["anthropic-workspace-id"] = ws
+            tries.append((k, ws))
+        tries.append((k, ""))
+    last = None
+    for i, (key, w) in enumerate(tries):
+        headers = {"content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION}
+        if w:
+            headers["anthropic-workspace-id"] = w
         req = urllib.request.Request(API_URL, data=body, method="POST", headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -216,12 +223,14 @@ def _post_messages(payload, timeout):
                 msg = e.read().decode("utf-8", "ignore")[:400]
             except Exception:
                 pass
-            swap = e.code in (401, 403, 429) or (e.code == 400 and "credit" in msg.lower())
-            if not swap or i == len(keys) - 1:
+            if w:
+                swap = e.code in (400, 401, 403, 404)
+            else:
+                swap = e.code in (401, 403, 429) or (e.code == 400 and "credit" in msg.lower())
+            if not swap or i == len(tries) - 1:
                 raise
-            print(f"키 {i + 1}번 거절({e.code}) → 다음 키로", flush=True)
+            print(f"시도 {i + 1} 거절({e.code}{', 워크스페이스 머리말' if w else ''}) → 다음 방법으로", flush=True)
     raise last
-
 
 def call_claude_raw(system, user, max_tokens):
     """Messages API를 불러 글자만 돌려줘요(소크라테스 대화용). 실패하면 예외."""
