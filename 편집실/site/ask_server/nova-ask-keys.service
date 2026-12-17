@@ -1,0 +1,6 @@
+[Unit]
+Description=Nova 질문 서버 다시 켜기(공용 키가 바뀌었을 때)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl try-restart nova-ask.service

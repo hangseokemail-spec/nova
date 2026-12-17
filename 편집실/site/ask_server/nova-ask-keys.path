@@ -1,0 +1,9 @@
+[Unit]
+Description=서버 공용 키 파일(/etc/seoks/secrets.env)이 바뀌면 Nova 질문 서버를 다시 켜요(새 키를 바로 쓰게)
+
+[Path]
+PathChanged=/etc/seoks/secrets.env
+Unit=nova-ask-keys.service
+
+[Install]
+WantedBy=multi-user.target

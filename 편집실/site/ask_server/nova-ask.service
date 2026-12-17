@@ -7,6 +7,11 @@ Wants=network-online.target
 Type=simple
 # 키와 설정은 /etc/nova-ask.env (root만 읽을 수 있게 권한 600). systemd가 root로 읽어 넘겨 줘요.
 EnvironmentFile=/etc/nova-ask.env
+# 2026-12-17: Anthropic 키는 서버 공용 키(/etc/seoks/secrets.env, 전략실이 관리·감시)를 같이 써요.
+# 시작 직전에 root로(+) 그 파일에서 키 두 줄(ANTHROPIC_API_KEY, ANTHROPIC_API_KEY_B)만 뽑아 /run/nova-ask-keys/keys.env에 두고,
+# 아래 줄이 그걸 읽어요(뒤에 읽는 쪽이 이겨요 → 공용 키가 있으면 공용 키, 없으면 nova-ask.env의 옛 키). 다른 비밀값은 넘기지 않아요.
+ExecStartPre=+/bin/sh -c 'install -d -m 700 /run/nova-ask-keys; umask 077; grep -E "^ANTHROPIC_API_KEY(_B)?=" /etc/seoks/secrets.env > /run/nova-ask-keys/keys.env 2>/dev/null || : > /run/nova-ask-keys/keys.env'
+EnvironmentFile=-/run/nova-ask-keys/keys.env
 Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 /opt/nova-ask/nova_ask.py
 Restart=on-failure

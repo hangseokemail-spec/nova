@@ -36,6 +36,19 @@ curl -fsSL "https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8
 B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/install.sh?v=$(date +%s)" -o /tmp/nova_install.sh && grep -qF 'NOVA_NO_HTTPS=1; o80=' /tmp/nova_install.sh && sudo cp /tmp/nova_install.sh /opt/nova-ask-src/install.sh; sudo install -m 644 /opt/nova-ask-src/nova_ask.py /opt/nova-ask/nova_ask.py && sudo systemctl restart nova-ask && sleep 2 && curl -s -X POST https://3-34-169-45.sslip.io/ask/socrates -H 'Origin: https://seoks.app' -H 'Content-Type: text/plain' -d '{"mode":"pick","q":"바꾸겠니?","a":"정들어서 안 바꿔요","options":[{"k":"a","label":"바꿀래요","hint":"바꾼다"},{"k":"b","label":"정들어서 안 바꿔요","hint":"정 추억"}]}'; echo
 ```
 
+## 키를 서버 공용 키로 바꾸기 (2026-12-17 — Nova 전용 키를 따로 넣지 않게)
+
+석스님: "api키 만료가 거의 다 돼서… 키 매번 넣기 귀찮은데." → Nova 질문 서버가 **서버 공용 키**(`/etc/seoks/secrets.env`의 `ANTHROPIC_API_KEY`·`ANTHROPIC_API_KEY_B`, 전략실이 관리하고 key-health가 매일 살펴요)를 같이 쓰게 했어요. 공용 키 한 번만 바꾸면 Nova도 저절로 새 키로 다시 켜져요(`nova-ask-keys.path`가 파일이 바뀌는 걸 지켜봐요). 첫 키가 거절되면(401·403·429·잔액 부족) 둘째 키로 넘어가요. 공용 파일에서 키 두 줄만 뽑아 넘기고, 다른 비밀값은 Nova에 넘기지 않아요.
+
+```bash
+B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; for f in nova_ask.py nova-ask.service nova-ask-keys.path nova-ask-keys.service install.sh; do sudo curl -fsSL "$B/$f?v=$(date +%s)" -o "/tmp/na_$f" || echo "받기 실패: $f"; done && grep -q _api_keys /tmp/na_nova_ask.py && grep -q nova-ask-keys /tmp/na_nova-ask.service && sudo install -m 644 /tmp/na_nova_ask.py /opt/nova-ask-src/nova_ask.py && sudo install -m 644 /tmp/na_nova_ask.py /opt/nova-ask/nova_ask.py && sudo install -m 644 /tmp/na_install.sh /opt/nova-ask-src/install.sh && for u in nova-ask.service nova-ask-keys.path nova-ask-keys.service; do sudo install -m 644 "/tmp/na_$u" "/opt/nova-ask-src/$u" && sudo install -m 644 "/tmp/na_$u" "/etc/systemd/system/$u"; done && sudo systemctl daemon-reload && sudo systemctl enable --now nova-ask-keys.path && sudo systemctl restart nova-ask && sleep 2 && echo "공용 키 줄 수: $(sudo grep -cE '^ANTHROPIC_API_KEY(_B)?=.' /etc/seoks/secrets.env)" && curl -s http://127.0.0.1:8787/ask/health; echo
+```
+
+- 끝에 `공용 키 줄 수: 2`와 `{"ok": true, … "keys": 2 …}`가 보이면 성공이에요. 이 화면을 Claude에게 보내 주세요.
+- `grep`에서 멈추면(아무것도 안 나옴) seoks.app에 새 파일이 아직 안 올라온 것이니 10분쯤 뒤 다시 붙여 넣어요.
+- `공용 키 줄 수: 0`이면 공용 키가 다른 곳에 있는 것이라 Nova는 지금처럼 `/etc/nova-ask.env`의 옛 키를 써요(망가지지 않아요). 그때는 Claude에게 알려 주세요.
+- 이제 `install.sh set-key`로 Nova 전용 키를 넣을 필요가 없어요(공용 키가 없을 때만 예비로 쓰여요).
+
 ## 서버 갱신하기 (2026-12-02 저녁: 노바와 생각 산책 새 방식 · 질문 2000자)
 
 노바가 아이 말을 보고 다음 질문을 그때그때 만드는 기능(`/ask/socrates` mode `next`)과 질문 2000자를 켜는 한 줄이에요. 새 `nova_ask.py`를 seoks.app에서 받아 바꾸고 서비스만 다시 켜요(Caddy·API 키·별점은 그대로).

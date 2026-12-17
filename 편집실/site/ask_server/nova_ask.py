@@ -182,21 +182,52 @@ def _clip(s, n):
     return s[:n]
 
 
+def _api_keys():
+    """쓸 수 있는 Anthropic 키들(앞에서부터). 서버 공용 키(ANTHROPIC_API_KEY)가 다하면 예비 키(ANTHROPIC_API_KEY_B)로.
+    2026-12-17: 공용 키는 서버 /etc/seoks/secrets.env(전략실이 관리·감시)에서 systemd가 키 두 줄만 넘겨 줘요."""
+    out = []
+    for n in ("ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY_B"):
+        k = os.environ.get(n, "").strip()
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
+def _post_messages(payload, timeout):
+    """Messages API를 키를 바꿔 가며 불러요. 키 문제(401·403)나 잔액·한도(400 credit·429)면 다음 키로."""
+    keys = _api_keys()
+    if not keys:
+        raise KeyError("nokey")
+    body = json.dumps(payload).encode("utf-8")
+    last = None
+    for i, key in enumerate(keys):
+        headers = {"content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION}
+        ws = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()   # 워크스페이스에 묶이지 않은 콘솔 키일 때만 필요(wrkspc_...)
+        if ws:
+            headers["anthropic-workspace-id"] = ws
+        req = urllib.request.Request(API_URL, data=body, method="POST", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            last = e
+            msg = ""
+            try:
+                msg = e.read().decode("utf-8", "ignore")[:400]
+            except Exception:
+                pass
+            swap = e.code in (401, 403, 429) or (e.code == 400 and "credit" in msg.lower())
+            if not swap or i == len(keys) - 1:
+                raise
+            print(f"키 {i + 1}번 거절({e.code}) → 다음 키로", flush=True)
+    raise last
+
+
 def call_claude_raw(system, user, max_tokens):
     """Messages API를 불러 글자만 돌려줘요(소크라테스 대화용). 실패하면 예외."""
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    if not key:
-        raise KeyError("nokey")
-    body = json.dumps({"model": os.environ.get("NOVA_SOC_MODEL") or os.environ.get("NOVA_MODEL", "claude-sonnet-5-5"),
-                       "max_tokens": max_tokens, "thinking": {"type": "between_tools"},
-                       "system": system, "messages": [{"role": "user", "content": user}]}).encode("utf-8")
-    headers = {"content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION}
-    ws = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
-    if ws:
-        headers["anthropic-workspace-id"] = ws
-    req = urllib.request.Request(API_URL, data=body, method="POST", headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        j = json.loads(r.read().decode("utf-8"))
+    j = _post_messages({"model": os.environ.get("NOVA_SOC_MODEL") or os.environ.get("NOVA_MODEL", "claude-sonnet-5-5"),
+                        "max_tokens": max_tokens, "thinking": {"type": "between_tools"},
+                        "system": system, "messages": [{"role": "user", "content": user}]}, 30)
     return "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text").strip()
 
 
@@ -271,24 +302,14 @@ def call_claude(q, titles):
     """Anthropic Messages API를 불러 답 글자를 돌려줍니다. 실패하면 예외."""
     if os.environ.get("NOVA_FAKE") == "1":
         return f"(시험용 답이에요) '{q[:40]}'에 대한 질문을 잘 받았어요. 서버와 화면이 잘 이어져 있어요. 진짜 답은 API 키를 넣고 NOVA_FAKE를 끄면 나와요."
-    key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-    if not key:
-        raise KeyError("nokey")
-    body = json.dumps({
+    j = _post_messages({
         "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-5"),
         "max_tokens": env_int("NOVA_MAX_TOKENS", 700),
         # 속으로 생각하는 단계에 토큰을 다 써서 답이 비는 일을 막아요(11/20 서버에서 확인하고 고친 설정)
         "thinking": {"type": "between_tools"},
         "system": build_system(titles),
         "messages": [{"role": "user", "content": q}],
-    }).encode("utf-8")
-    headers = {"content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION}
-    ws = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()   # 워크스페이스에 묶이지 않은 콘솔 키일 때만 필요(wrkspc_...)
-    if ws:
-        headers["anthropic-workspace-id"] = ws
-    req = urllib.request.Request(API_URL, data=body, method="POST", headers=headers)
-    with urllib.request.urlopen(req, timeout=40) as r:
-        j = json.loads(r.read().decode("utf-8"))
+    }, 40)
     text = "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text").strip()
     if not text:
         raise ValueError("빈 답")
@@ -454,7 +475,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self._path() in ("/ask/health", "/health"):
             return self._json(200, {"ok": True, "fake": os.environ.get("NOVA_FAKE") == "1",
-                                    "key": bool(os.environ.get("ANTHROPIC_API_KEY", "").strip()),
+                                    "key": bool(_api_keys()), "keys": len(_api_keys()),
                                     "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-5")})
         if self._path() == "/ask/ratings":   # 서아 별점 전체(숫자만, 누구나 읽기)
             b = json.dumps({"ratings": self.store.ratings()}, ensure_ascii=False).encode("utf-8")
@@ -632,7 +653,7 @@ def main():
     h, p = srv.server_address[:2]
     log(f"Nova 질문 서버 시작: http://{h}:{p}/ask",
         "| 가짜 답 모드" if os.environ.get("NOVA_FAKE") == "1" else "",
-        "| 키 있음" if os.environ.get("ANTHROPIC_API_KEY", "").strip() else "| 키 없음(답 못 함)")
+        f"| 키 {len(_api_keys())}개" if _api_keys() else "| 키 없음(답 못 함)")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

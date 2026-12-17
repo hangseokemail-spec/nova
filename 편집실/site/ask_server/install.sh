@@ -132,6 +132,8 @@ README.md의 '이미 nginx나 apache를 쓰고 있다면' 부분의 몇 줄을 �
   install -d -m 755 "$APPD"
   install -m 644 "$HERE/nova_ask.py" "$APPD/nova_ask.py"
   install -m 644 "$HERE/nova-ask.service" /etc/systemd/system/nova-ask.service
+  # 2026-12-17: 서버 공용 키가 바뀌면 다시 켜는 감시(있을 때만)
+  for u in nova-ask-keys.path nova-ask-keys.service; do [ -f "$HERE/$u" ] && install -m 644 "$HERE/$u" "/etc/systemd/system/$u"; done
   if [ ! -f "$ENVF" ]; then
     ( umask 077; cat > "$ENVF" <<'EOF'
 # Nova 질문 서버 설정 (root만 읽을 수 있어요: 권한 600)
@@ -149,6 +151,7 @@ EOF
   chown root:root "$ENVF"; chmod 600 "$ENVF"
   systemctl daemon-reload
   systemctl enable --now nova-ask
+  [ -f /etc/systemd/system/nova-ask-keys.path ] && systemctl enable --now nova-ask-keys.path || true
   systemctl restart nova-ask
   sleep 1
   curl -s --max-time 5 http://127.0.0.1:8787/ask/health >/dev/null && echo "서버 프로그램이 127.0.0.1:8787에서 켜졌어요." || die "서버가 켜지지 않았어요: sudo journalctl -u nova-ask -n 30"
