@@ -1,0 +1,6 @@
+[
+{"kind": "article", "section": "수학", "title": "1, 2, 4, 8, 16… 다음은 32가 아니라 31?… 동그라미 위 점을 이어 조각 세기", "keywords": ["원", "점 잇기", "조각", "규칙 찾기", "함정", "31", "직접 세기", "케이크"], "urls": ["https://en.wikipedia.org/wiki/Dividing_a_circle_into_areas", "https://mathworld.wolfram.com/CircleDivisionbyChords.html", "https://pressbooks.oer.hawaii.edu/mathforelementaryteachers/chapter/beware-of-patterns/"]},
+{"kind": "article", "section": "수학", "title": "내가 자르고 네가 골라… 다투지 않고 케이크를 나누는 수학", "keywords": ["공평하게 나누기", "케이크", "자르기", "고르기", "시샘", "좋아하는 것", "셋이 나누기"], "urls": ["https://www.quantamagazine.org/new-algorithm-solves-cake-cutting-problem-20161006/", "https://arxiv.org/abs/1508.05143"]},
+{"kind": "article", "section": "수학", "title": "노래 속 선물을 다 세면 364개… 열두 날의 선물 계단 쌓기", "keywords": ["열두 날", "선물", "364", "계단", "삼각수", "덧셈", "연말", "노래"], "urls": ["https://abc6onyourside.com/news/offbeat/what-do-12-days-of-christmas-gifts-cost-price-2026-increase-gifts"]},
+{"kind": "article", "section": "수학", "title": "우리 반에 생일이 같은 친구가 있을까?… 23명이면 반반이라는 놀라운 계산", "keywords": ["생일", "같은 생일", "23명", "짝", "가능성", "반반", "우리 반"], "urls": ["https://www.scientificamerican.com/article/bring-science-home-probability-birthday-paradox/"]}
+]
