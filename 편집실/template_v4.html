@@ -265,6 +265,7 @@ body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2
 /* 작품 그림 */
 .artimg{margin:20px 0}
 .artimg img{width:100%;display:block;border:1px solid var(--ink);background:#fff}
+.artimg img{max-height:86vh;width:auto;max-width:100%;margin:0 auto}   /* 2026-12-18: 세로로 긴 그림(까치호랑이)이 화면 높이를 넘지 않게. 가로 그림은 그대로 꽉 참 */
 .artimg .cap{font-family:'Noto Sans KR';font-size:12.5px;color:var(--gray);margin-top:7px;line-height:1.55}
 .artimg .cap b{color:var(--ink)}
 .artimg .zoomhint{font-family:'Noto Sans KR';font-size:12px;color:var(--red);margin-top:3px}
@@ -1460,7 +1461,7 @@ function booksHtml(bid){
     ${(B.intro||[]).map(x=>`<p class="bintro">${esc(x.x)}</p>`).join("")}
     ${B.books.map(b=>`<div class="book"><div>${b.img?`<img src="${b.img}" alt="${esc(b.title)} 표지" loading="lazy">`:""}</div><div>
       <h4>${esc(b.title)}${seoaBadge(bookId(b))}</h4><div class="bm">${esc(b.field)} · ${esc(b.by)} · ${esc(b.pub)}</div>${b.caution && !String(b.about||"").startsWith(String(b.caution).slice(0, 12)) ? `<p class="bcaution">${esc(b.caution)}</p>` : ""}<p>${esc(b.about)}</p><p class="why">${isC ? "<b>추천 이유</b> " : ""}${esc(b.why)}</p>
-      ${b.metrics?`<div class="bscore">${b.metrics.aladin?`<a href="${esc(b.metrics.aladin.url)}" target="_blank" rel="noopener">알라딘 <b>★ ${b.metrics.aladin.star.toFixed(1)}</b> <span class="nw">리뷰 ${b.metrics.aladin.reviews.toLocaleString()}개</span> · <span class="nw">세일즈포인트 ${b.metrics.aladin.salesPoint.toLocaleString()}</span></a>`:""}${b.metrics.yes24?`<a href="${esc(b.metrics.yes24.url)}" target="_blank" rel="noopener">예스24 <b>★ ${b.metrics.yes24.star.toFixed(1)}</b> <span class="nw">${esc(b.metrics.yes24.reviewsLabel || "리뷰")} ${b.metrics.yes24.reviews.toLocaleString()}개</span> · <span class="nw">판매지수 ${b.metrics.yes24.salesIndex.toLocaleString()}</span></a>`:""}</div>`:""}
+      ${b.metrics?`<div class="bscore">${b.metrics.aladin?`<a href="${esc(b.metrics.aladin.url)}" target="_blank" rel="noopener">알라딘 <b>★ ${b.metrics.aladin.star.toFixed(1)}</b> <span class="nw">${esc(b.metrics.aladin.reviewsLabel || "리뷰")} ${b.metrics.aladin.reviews.toLocaleString()}개${b.metrics.aladin.reviewsDetail ? "(" + esc(b.metrics.aladin.reviewsDetail) + ")" : ""}</span> · <span class="nw">세일즈포인트 ${b.metrics.aladin.salesPoint.toLocaleString()}</span></a>`:""}${b.metrics.yes24?`<a href="${esc(b.metrics.yes24.url)}" target="_blank" rel="noopener">예스24 <b>★ ${b.metrics.yes24.star.toFixed(1)}</b> <span class="nw">${esc(b.metrics.yes24.reviewsLabel || "리뷰")} ${b.metrics.yes24.reviews.toLocaleString()}개</span> · <span class="nw">판매지수 ${b.metrics.yes24.salesIndex.toLocaleString()}</span></a>`:""}</div>`:""}
       ${b.metricsNote?`<div class="bmnote">${esc(b.metricsNote)}</div>`:""}
       <a class="sbtn" href="${esc(b.url)}" target="_blank" rel="noopener">${isC ? "만화책 정보 보기" : "책 정보 보기"} ↗</a>${rateHtml(bookId(b), isC ? "이 만화 별점" : "이 책 별점")}</div></div>`).join("")}
     ${(B.method&&B.method.length)?`<div class="box bmethod"><div class="bt">어떻게 골랐나요?</div><div class="bb">${B.method.map((x,i)=>`<p>${esc(i===0?String(x.x||x).replace(/^어떻게 골랐나요\?\s*/,""):(x.x||x))}</p>`).join("")}</div></div>`:""}

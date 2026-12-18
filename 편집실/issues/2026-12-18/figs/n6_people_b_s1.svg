@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 604" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="1974년 실험에서 고등학생 두 모둠이 5초 안에 곱셈을 어림한 값의 가운데값이에요. 1×2×…×8을 본 모둠은 512, 8×7×…×1을 본 모둠은 2,250이었고, 정답은 40,320이에요. 2,250짜리 칸을 18칸쯤 이어야 정답이에요.">
+<rect width="720" height="604" fill="#FBF8F1"/>
+<text x="360" y="42" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">같은 답인데, 어림은 이렇게 달랐어요</text>
+<text x="360" y="76" font-size="19" font-weight="500" fill="#6B655C" text-anchor="middle">1974년, 고등학생 두 모둠이 5초 안에 어림한 값의 가운데값</text>
+<text x="60" y="130" font-size="23" font-weight="900" fill="#1C1A17">1 × 2 × 3 × 4 × 5 × 6 × 7 × 8</text>
+<rect x="60" y="146" width="7.6" height="34" fill="#6B655C"/>
+<text x="79.6" y="172" font-size="24" font-weight="900" fill="#1C1A17">512</text>
+<text x="60" y="232" font-size="23" font-weight="900" fill="#1C1A17">8 × 7 × 6 × 5 × 4 × 3 × 2 × 1</text>
+<rect x="60" y="248" width="33.5" height="34" fill="#1F3A5F"/>
+<text x="105.5" y="274" font-size="24" font-weight="900" fill="#1C1A17">2,250</text>
+<text x="60" y="340" font-size="23" font-weight="900" fill="#C8372D">정답</text>
+<rect x="60" y="356" width="600" height="32" fill="#C8372D"/>
+<line x1="93.5" y1="356" x2="93.5" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="127.0" y1="356" x2="127.0" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="160.4" y1="356" x2="160.4" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="193.9" y1="356" x2="193.9" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="227.4" y1="356" x2="227.4" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="260.9" y1="356" x2="260.9" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="294.4" y1="356" x2="294.4" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="327.9" y1="356" x2="327.9" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="361.3" y1="356" x2="361.3" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="394.8" y1="356" x2="394.8" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="428.3" y1="356" x2="428.3" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="461.8" y1="356" x2="461.8" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="495.3" y1="356" x2="495.3" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="528.8" y1="356" x2="528.8" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="562.2" y1="356" x2="562.2" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="595.7" y1="356" x2="595.7" y2="388" stroke="#FBF8F1" stroke-width="2"/><line x1="629.2" y1="356" x2="629.2" y2="388" stroke="#FBF8F1" stroke-width="2"/>
+<text x="660" y="418" font-size="24" font-weight="900" fill="#C8372D" text-anchor="end">40,320</text>
+<text x="60" y="418" font-size="18" fill="#6B655C">한 칸이 2,250이에요. 18칸쯤 이어야 정답이에요.</text>
+<rect x="24" y="448" width="672" height="136" fill="#F4EFE4" stroke="#CFC7B6" stroke-width="1.5"/>
+<text x="360" y="482" font-size="19" font-weight="900" fill="#1C1A17" text-anchor="middle">5초 동안 앞의 몇 걸음만 곱해 보면</text>
+<text x="360" y="518" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">8 × 7 × 6 = 336</text>
+<text x="360" y="548" font-size="20" font-weight="700" fill="#6B655C" text-anchor="middle">1 × 2 × 3 × 4 = 24</text>
+<text x="360" y="572" font-size="17" fill="#6B655C" text-anchor="middle">처음 계산한 값에서 조금만 늘려 어림하기 쉬워요</text>
+</svg>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케이크 나누기 놀이 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .cake- 부분만 실림(build_v7.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.cake-sim{box-sizing:border-box;max-width:100%;overflow:hidden}
+.cake-sim *{box-sizing:border-box}
+.cake-sim button{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px;min-width:44px;padding:6px 8px;cursor:pointer;border-radius:0;touch-action:manipulation;word-break:keep-all;line-height:1.25}
+.cake-sim button:disabled{opacity:.35;cursor:default}
+.cake-sim button.cake-on{background:var(--ink);color:var(--paper)}
+.cake-sim button.cake-go{background:var(--red);border-color:var(--red);color:#fff}
+.cake-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 14px 10px}
+.cake-st{border:1.5px dashed var(--line);background:#fff;padding:6px 4px 8px;text-align:center;font-family:'Noto Sans KR',sans-serif;min-height:84px}
+.cake-stt{font-size:12.5px;line-height:1.35;color:var(--gray);font-weight:700;word-break:keep-all}
+.cake-stv{font-size:15px;font-weight:900;margin-top:6px;color:#B0A99B}
+.cake-st.cake-got{border:3px double var(--red);background:#FFF7F5}
+.cake-st.cake-got .cake-stt,.cake-st.cake-got .cake-stv{color:var(--red)}
+.cake-lab{font-family:'Noto Sans KR',sans-serif;font-size:13.5px;font-weight:900;color:var(--navy);margin:8px 14px 4px}
+.cake-row{display:flex;gap:6px;margin:0 14px 6px;flex-wrap:wrap}
+.cake-row button{flex:1 1 0;min-width:0}
+.cake-tastes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 14px 4px}
+.cake-tastes button{font-size:14px;padding:4px 2px}
+.cake-menu{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);margin:0 14px 6px;min-height:18px;line-height:1.5}
+.cake-pic{margin:8px 14px 2px;border:1px solid var(--line);background:#fff;padding:4px 2px}
+.cake-pic svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.cake-knife{display:flex;align-items:center;gap:6px;margin:4px 14px 2px}
+.cake-range{flex:1;min-width:0;accent-color:#1F3A5F;height:34px}
+.cake-eyes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 14px 6px}
+.cake-card{border:1px solid var(--line);background:#fff;padding:6px 8px;font-family:'Noto Sans KR',sans-serif;text-align:center}
+.cake-card .cake-k{font-size:12.5px;color:var(--gray);font-weight:700}
+.cake-card .cake-v{font-size:22px;font-weight:900;line-height:1.35}
+.cake-bars{margin:8px 14px 4px;font-family:'Noto Sans KR',sans-serif}
+.cake-bar{display:grid;grid-template-columns:42px 1fr 112px;align-items:center;gap:8px;margin:6px 0}
+.cake-who{font-weight:900;font-size:15px}
+.cake-track{position:relative;height:24px;border:1.5px solid var(--ink);background:#fff}
+.cake-fill{position:absolute;left:0;top:0;bottom:0;width:0}
+.cake-half{position:absolute;left:50%;top:-5px;bottom:-5px;border-left:2px dashed var(--red)}
+.cake-num{font-weight:900;font-size:14.5px;line-height:1.25}
+.cake-num small{display:block;font-size:12px;font-weight:700;color:var(--gray)}
+.cake-num small.cake-more{color:var(--red)}
+.cake-msg{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:8px 14px 8px;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:24px;word-break:keep-all}
+@media (min-width:600px){.cake-stt{font-size:13.5px}.cake-tastes button{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제6호 수학 「내가 자르고 네가 골라… 다투지 않고 케이크를 나누는 수학」 시뮬레이터 시험판(수학부). 편찬 때 template_v4.html의 SIMS 방식(build_v7.py load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 케이크 나누기 놀이 (cakeSimHtml / bindCakeSim, id·클래스 접두사 cake) ---------- */
+/* 케이크 띠 20칸: 0~10칸 딸기, 10~20칸 초콜릿. 입맛 = 칸 하나의 점수(딸기, 초콜릿). 칼은 반 칸씩 움직여요. */
+const CAKE_T = [
+  {n: "딸기만", s: 1, c: 0},
+  {n: "딸기 더", s: 2, c: 1},
+  {n: "똑같이", s: 1, c: 1},
+  {n: "초코 더", s: 1, c: 2}
+];
+function cakeSimHtml(){
+  const st = (i, t) => `<div class="cake-st" id="cakeSt${i}"><div class="cake-stt">${t}</div><div class="cake-stv" id="cakeStv${i}">?</div></div>`;
+  const tb = (who) => CAKE_T.map((t, k) => `<button type="button" data-cake-${who}="${k}">${t.n}</button>`).join("");
+  return `<div class="sim cake-sim" id="cakeSim">
+    <div class="sim-head">직접 해 보기 · 케이크 나누기 놀이</div>
+    <p class="sim-goal">한 사람이 자르고, 다른 사람이 먼저 골라요. 칼을 밀어 자를 자리를 정하면 친구(컴퓨터)가 마음에 드는 조각을 먼저 가져가요. 세 도장을 모아 보세요.</p>
+    <div class="cake-stamps">${st(0, "① 손해 보지<br>않는 자리 찾기")}${st(1, "② 고르는 사람이<br>반보다 많이")}${st(2, "③ 입맛이 같은<br>친구와 나누기")}</div>
+    <div class="cake-lab">누가 자를까요?</div>
+    <div class="cake-row"><button type="button" id="cakeMeCut">내가 자르기</button><button type="button" id="cakeFrCut">친구가 자르기</button></div>
+    <div class="cake-lab">내 입맛</div>
+    <div class="cake-tastes">${tb("me")}</div>
+    <div class="cake-menu" id="cakeMeTxt"></div>
+    <div class="cake-lab">친구 입맛</div>
+    <div class="cake-tastes">${tb("fr")}</div>
+    <div class="cake-menu" id="cakeFrTxt"></div>
+    <div class="cake-pic"><svg id="cakeSvg" viewBox="0 0 340 112" role="img" aria-label="딸기 10칸과 초콜릿 10칸으로 된 케이크 띠와 칼"></svg></div>
+    <div class="cake-knife" id="cakeKnife"><button type="button" id="cakeL" aria-label="칼을 왼쪽으로 반 칸">◀</button><input class="cake-range" id="cakeRange" type="range" min="1" max="39" value="20" aria-label="칼 자리 고르기"><button type="button" id="cakeR" aria-label="칼을 오른쪽으로 반 칸">▶</button></div>
+    <div class="cake-eyes">
+      <div class="cake-card"><div class="cake-k">왼쪽 조각 · 내 눈에</div><div class="cake-v" id="cakeVL"></div></div>
+      <div class="cake-card"><div class="cake-k">오른쪽 조각 · 내 눈에</div><div class="cake-v" id="cakeVR"></div></div>
+    </div>
+    <div class="cake-row" id="cakeAct"></div>
+    <div class="cake-bars">
+      <div class="cake-bar"><span class="cake-who">나</span><div class="cake-track"><div class="cake-fill" id="cakeFm" style="background:#E79AA4"></div><i class="cake-half"></i></div><span class="cake-num" id="cakeNm">?</span></div>
+      <div class="cake-bar"><span class="cake-who">친구</span><div class="cake-track"><div class="cake-fill" id="cakeFf" style="background:#B08566"></div><i class="cake-half"></i></div><span class="cake-num" id="cakeNf">?</span></div>
+    </div>
+    <div class="cake-msg" id="cakeMsg" aria-live="polite"></div>
+    <div class="cake-row"><button type="button" id="cakeAgain">다시 하기</button><button type="button" id="cakeReset">도장 지우기</button></div>
+  </div>`;
+}
+function bindCakeSim(){
+  const root = document.getElementById("cakeSim"); if (!root || root.dataset.bound) return;
+  root.dataset.bound = "1";
+  const $c = id => root.querySelector("#" + id);
+  const NS = "http://www.w3.org/2000/svg";
+  const KEY = "nova6-cake-stamps";
+  let me = 0, fr = 3, mode = "me", k = 20, done = null, got = [0, 0, 0];
+  try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(g) && g.length === 3) got = g; } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} }
+  const cum = (t, x) => t.s * Math.min(x, 10) + t.c * Math.max(0, x - 10);
+  const val = (t, a, b) => cum(t, b) - cum(t, a);
+  const tot = t => val(t, 0, 20);
+  const halfK = t => { for (let q = 1; q < 40; q++) if (2 * cum(t, q / 2) === tot(t)) return q; return 20; };
+  const pt = v => (v % 1 ? (v < 1 ? "반 점" : Math.floor(v) + "점 반") : v + "점");
+  const kTxt = q => (q % 2 ? Math.floor(q / 2) + "칸 반" : q / 2 + "칸") + "째";
+  const say = t => { $c("cakeMsg").innerHTML = t; };
+  function tasteTxt(t){ return `딸기 1칸 ${t.s}점 · 초콜릿 1칸 ${t.c}점 → 모두 ${tot(t)}점`; }
+  function el(tag, at, txt){ const e = document.createElementNS(NS, tag); for (const a in at) e.setAttribute(a, at[a]); if (txt != null) e.textContent = txt; return e; }
+  const X = x => 10 + x * 16;
+  function draw(){
+    const svg = $c("cakeSvg"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const x = k / 2, y = 34;
+    for (let i = 0; i < 20; i++){
+      svg.appendChild(el("rect", {x: X(i), y: y, width: 16, height: 34, fill: i < 10 ? "#F3C6CB" : "#7A4E33", stroke: "#FBF8F1", "stroke-width": 1}));
+      if (i < 10) svg.appendChild(el("circle", {cx: X(i) + 8, cy: y + 17, r: 4, fill: "#C8372D"}));
+      else svg.appendChild(el("rect", {x: X(i) + 4, y: y + 11, width: 8, height: 12, rx: 1.5, fill: "#5E3A25"}));
+    }
+    if (done){   // 가져간 조각 테두리
+      const L = {x: X(0), w: X(x) - X(0)}, R = {x: X(x), w: X(20) - X(x)};
+      const mine = done.mine === "L" ? L : R, frs = done.mine === "L" ? R : L;
+      svg.appendChild(el("rect", {x: mine.x + 1, y: y - 1, width: mine.w - 2, height: 36, fill: "none", stroke: "#C8372D", "stroke-width": 3}));
+      svg.appendChild(el("rect", {x: frs.x + 1, y: y - 1, width: frs.w - 2, height: 36, fill: "none", stroke: "#1F3A5F", "stroke-width": 3, "stroke-dasharray": "5 3"}));
+      const lx = (X(0) + X(x)) / 2, rx = (X(x) + X(20)) / 2;
+      const lab = (cx, txt, col) => svg.appendChild(el("text", {x: Math.max(28, Math.min(312, cx)), y: 22, "text-anchor": "middle", "font-size": 12.5, "font-weight": 900, fill: col, "font-family": "Noto Sans KR, sans-serif"}, txt));
+      lab(lx, done.mine === "L" ? "나" : "친구", done.mine === "L" ? "#C8372D" : "#1F3A5F");
+      lab(rx, done.mine === "R" ? "나" : "친구", done.mine === "R" ? "#C8372D" : "#1F3A5F");
+    }
+    svg.appendChild(el("rect", {x: X(0), y: y, width: 320, height: 34, fill: "none", stroke: "#1C1A17", "stroke-width": 1.6}));
+    svg.appendChild(el("line", {x1: X(x), y1: y - 12, x2: X(x), y2: y + 42, stroke: "#1F3A5F", "stroke-width": 3}));
+    svg.appendChild(el("path", {d: `M${X(x) - 6},${y - 20} L${X(x) + 6},${y - 20} L${X(x)},${y - 11} Z`, fill: "#1F3A5F"}));
+    [0, 5, 10, 15, 20].forEach(c => svg.appendChild(el("text", {x: X(c), y: y + 56, "text-anchor": "middle", "font-size": 11, fill: "#6B655C", "font-family": "Noto Sans KR, sans-serif"}, String(c))));
+    svg.appendChild(el("text", {x: X(2.5), y: y + 72, "text-anchor": "middle", "font-size": 11, fill: "#6B655C", "font-family": "Noto Sans KR, sans-serif"}, "딸기 쪽"));
+    svg.appendChild(el("text", {x: X(17.5), y: y + 72, "text-anchor": "middle", "font-size": 11, fill: "#6B655C", "font-family": "Noto Sans KR, sans-serif"}, "초콜릿 쪽"));
+    svg.appendChild(el("text", {x: X(10), y: y + 72, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#1F3A5F", "font-family": "Noto Sans KR, sans-serif"}, "칼: " + kTxt(k)));
+  }
+  function bars(){
+    const T = CAKE_T[me], F = CAKE_T[fr];
+    if (!done){
+      $c("cakeFm").style.width = "0"; $c("cakeFf").style.width = "0";
+      $c("cakeNm").innerHTML = `? / ${tot(T)}점`; $c("cakeNf").innerHTML = `? / ${tot(F)}점`; return;
+    }
+    const note = (v, t) => 2 * v > tot(t) ? `<small class="cake-more">반보다 많아요</small>` : (2 * v === tot(t) ? `<small>꼭 반</small>` : `<small>반보다 적어요</small>`);
+    $c("cakeFm").style.width = (100 * done.m / tot(T)) + "%"; $c("cakeFf").style.width = (100 * done.f / tot(F)) + "%";
+    $c("cakeNm").innerHTML = `${pt(done.m)} / ${tot(T)}점${note(done.m, T)}`;
+    $c("cakeNf").innerHTML = `${pt(done.f)} / ${tot(F)}점${note(done.f, F)}`;
+  }
+  function drawStamps(){
+    for (let q = 0; q < 3; q++){
+      $c("cakeSt" + q).classList.toggle("cake-got", !!got[q]);
+      $c("cakeStv" + q).textContent = got[q] ? "찾았어요" : "?";
+    }
+  }
+  let fresh = false;
+  function stamp(q){ if (got[q]) return false; got[q] = 1; fresh = true; save(); drawStamps(); return true; }
+  function show(){
+    const T = CAKE_T[me], x = k / 2;
+    root.querySelectorAll("[data-cake-me]").forEach(b => b.classList.toggle("cake-on", +b.dataset.cakeMe === me));
+    root.querySelectorAll("[data-cake-fr]").forEach(b => b.classList.toggle("cake-on", +b.dataset.cakeFr === fr));
+    $c("cakeMeCut").classList.toggle("cake-on", mode === "me"); $c("cakeFrCut").classList.toggle("cake-on", mode === "fr");
+    $c("cakeMeTxt").textContent = tasteTxt(T); $c("cakeFrTxt").textContent = tasteTxt(CAKE_T[fr]);
+    $c("cakeRange").value = k;
+    const lock = mode === "fr" || !!done;
+    $c("cakeRange").disabled = lock; $c("cakeL").disabled = lock || k <= 1; $c("cakeR").disabled = lock || k >= 39;
+    $c("cakeVL").textContent = pt(val(T, 0, x)); $c("cakeVR").textContent = pt(val(T, x, 20));
+    const act = $c("cakeAct");
+    if (done) act.innerHTML = "";
+    else if (mode === "me") act.innerHTML = `<button type="button" class="cake-go" id="cakeCut">여기서 자르기</button>`;
+    else act.innerHTML = `<button type="button" class="cake-go" data-cake-pick="L">왼쪽 고르기</button><button type="button" class="cake-go" data-cake-pick="R">오른쪽 고르기</button>`;
+    draw(); bars();
+  }
+  function start(){
+    done = null;
+    if (mode === "fr"){
+      k = halfK(CAKE_T[fr]);
+      const F = CAKE_T[fr], h = tot(F) / 2;
+      show();
+      say(`친구가 <b>${kTxt(k)}</b>에서 잘랐어요. 친구 눈에는 ${pt(h)} : ${pt(h)}, 똑같은 두 조각이에요. 이제 내가 먼저 골라요. 위의 '내 눈에' 점수를 보고 고르세요.`);
+    } else {
+      show();
+      say(`칼을 밀어 자를 자리를 정하고 [여기서 자르기]를 눌러요. 그러면 친구가 <b>먼저</b> 마음에 드는 조각을 가져가요. 친구가 어느 쪽을 가져가도 나는 손해가 없게 자를 수 있을까요?`);
+    }
+  }
+  function sameTaste(){ return me === fr; }
+  function cut(){
+    const T = CAKE_T[me], F = CAKE_T[fr], x = k / 2;
+    const fL = val(F, 0, x), fR = val(F, x, 20);
+    const frTakes = fL >= fR ? "L" : "R";
+    const mine = frTakes === "L" ? "R" : "L";
+    const m = mine === "L" ? val(T, 0, x) : val(T, x, 20), f = Math.max(fL, fR);
+    done = {mine, m, f}; show();
+    const mL = val(T, 0, x), mR = val(T, x, 20), h = tot(T) / 2;
+    let t = (fL === fR ? `친구 눈에는 두 조각이 똑같아서 왼쪽을 가져갔어요. ` : `친구는 자기 눈에 더 큰 <b>${frTakes === "L" ? "왼쪽" : "오른쪽"}</b>(${pt(f)})을 먼저 가져갔어요. `);
+    if (mL === mR){
+      const first = stamp(0);
+      t += `내 눈에 두 조각이 ${pt(mL)}씩 똑같으니, 친구가 무엇을 가져가도 나는 <b>꼭 반</b>이에요. 이것이 손해 보지 않는 자리예요.`;
+      if (sameTaste() && 2 * f === tot(F)){ const s2 = stamp(2); t += ` 입맛이 같으니 친구도 꼭 반이에요. 입맛이 같으면 둘 다 반씩, 다르면 고른 사람이 반보다 많이 가질 수 있어요.`; if (s2 && !first) t += ` <b>도장을 찍었어요.</b>`; }
+      else if (2 * f > tot(F)) t += ` 친구는 반보다 많이 가졌어요. 둘 다 샘낼 까닭이 없어요.`;
+      if (first) t += ` <b>도장을 찍었어요.</b>`;
+    } else if (2 * m < tot(T)){
+      t += `나에게 남은 조각은 ${pt(m)}, 반(${pt(h)})보다 적어요. 칼을 옮겨 다시 해 보세요.`;
+    } else {
+      t += `남은 조각이 ${pt(m)}이어서 이번에는 반보다 많아요. 하지만 친구 입맛이 달랐다면 내 눈에 큰 쪽을 가져갔을 거예요. 친구가 어느 쪽을 가져가도 괜찮은 자리를 찾아보세요.`;
+    }
+    say(t + nextHint());
+  }
+  function pick(side){
+    const T = CAKE_T[me], F = CAKE_T[fr], x = k / 2;
+    const m = side === "L" ? val(T, 0, x) : val(T, x, 20), f = side === "L" ? val(F, x, 20) : val(F, 0, x);
+    const other = side === "L" ? val(T, x, 20) : val(T, 0, x);
+    done = {mine: side, m, f}; show();
+    let t = `나는 ${side === "L" ? "왼쪽" : "오른쪽"}(${pt(m)})을 골랐어요. 친구는 남은 조각을 가져가요. 친구 눈에는 두 조각이 똑같으니 친구도 손해가 없어요. `;
+    if (2 * m > tot(T)){
+      const first = stamp(1);
+      t += `나는 반보다 많아요. 입맛이 서로 다르면 먼저 고르는 사람이 반보다 많이 가질 수 있어요.` + (first ? ` <b>도장을 찍었어요.</b>` : "");
+    } else if (m < other){
+      t += `그런데 내 눈에 더 작은 쪽을 골랐어요(다른 쪽은 ${pt(other)}). 먼저 고르는 사람은 내 눈에 큰 쪽을 가져가면 돼요. 다시 해 보세요.`;
+    } else {
+      t += `내 눈에도 두 조각이 똑같아서 꼭 반이에요.`;
+      if (sameTaste()){ if (stamp(2)) t += ` 입맛이 같으면 둘 다 꼭 반씩이에요. <b>도장을 찍었어요.</b>`; }
+      else t += ` 입맛이 다르면 보통은 한쪽이 더 좋아 보여요.`;
+    }
+    say(t + nextHint());
+  }
+  function nextHint(){
+    const f = fresh; fresh = false;
+    if (got[0] && got[1] && got[2]) return !f ? "" : " <b>세 도장을 다 모았어요.</b> 자른 사람은 꼭 반, 먼저 고른 사람은 반 이상이에요. 아무도 샘내지 않아요.";
+    if (!got[0]) return mode === "me" ? "" : " [내가 자르기]로 바꿔 손해 보지 않는 자리도 찾아보세요.";
+    if (!got[1]) return " 이번에는 [친구가 자르기]로 바꿔, 고르는 사람이 되어 보세요.";
+    return " 마지막 도장: 내 입맛과 친구 입맛을 똑같이 골라 나눠 보세요.";
+  }
+  root.querySelectorAll("[data-cake-me]").forEach(b => b.onclick = () => { me = +b.dataset.cakeMe; start(); });
+  root.querySelectorAll("[data-cake-fr]").forEach(b => b.onclick = () => { fr = +b.dataset.cakeFr; start(); });
+  $c("cakeMeCut").onclick = () => { if (mode !== "me"){ mode = "me"; k = 20; } start(); };
+  $c("cakeFrCut").onclick = () => { mode = "fr"; start(); };
+  $c("cakeL").onclick = () => { if (!done && mode === "me" && k > 1){ k--; show(); } };
+  $c("cakeR").onclick = () => { if (!done && mode === "me" && k < 39){ k++; show(); } };
+  $c("cakeRange").addEventListener("input", e => { if (!done && mode === "me"){ k = +e.target.value; show(); } });
+  $c("cakeAct").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "cakeCut") cut();
+    else if (b.dataset.cakePick) pick(b.dataset.cakePick);
+  });
+  $c("cakeAgain").onclick = () => start();
+  $c("cakeReset").onclick = () => { got = [0, 0, 0]; save(); drawStamps(); mode = "me"; k = 20; start(); say("도장을 지웠어요. 칼을 밀어 손해 보지 않는 자리부터 다시 찾아보세요."); };
+  drawStamps(); start();
+}
+document.getElementById("simMount").innerHTML = cakeSimHtml();
+bindCakeSim();
+</script>
+</body>
+</html>

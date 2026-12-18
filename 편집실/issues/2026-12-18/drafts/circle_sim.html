@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점 잇기 원판 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .cc- 부분만 템플릿에 실림(build_v7.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.cc-sim{box-sizing:border-box;max-width:100%;overflow:hidden}
+.cc-sim *{box-sizing:border-box}
+.cc-sim button{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px;min-width:44px;padding:6px 10px;cursor:pointer;border-radius:0;touch-action:manipulation}
+.cc-sim button:disabled{opacity:.35;cursor:default}
+.cc-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 14px 10px}
+.cc-st{border:1.5px dashed var(--line);background:#fff;padding:6px 4px 8px;text-align:center;font-family:'Noto Sans KR',sans-serif;min-height:78px}
+.cc-stt{font-size:12.5px;line-height:1.35;color:var(--gray);font-weight:700;word-break:keep-all}
+.cc-stv{font-size:15px;font-weight:900;margin-top:6px;color:#B0A99B}
+.cc-st.cc-got{border:3px double var(--red);background:#FFF7F5}
+.cc-st.cc-got .cc-stt,.cc-st.cc-got .cc-stv{color:var(--red)}
+.cc-board{margin:4px 14px 6px;border:1px solid var(--line);background:#fff;padding:6px 0}
+.cc-board svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.cc-tip{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;color:var(--gray);text-align:center;margin:2px 8px 0;line-height:1.45}
+.cc-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 14px 6px}
+.cc-card{border:1px solid var(--line);background:#fff;padding:5px 2px;font-family:'Noto Sans KR',sans-serif;text-align:center}
+.cc-k{font-size:12.5px;color:var(--gray);font-weight:700}
+.cc-v{font-size:22px;font-weight:900;line-height:1.3}
+.cc-card.cc-big{border:1.5px solid var(--navy);background:#F3F5F8}
+.cc-card.cc-big .cc-v{color:var(--red)}
+.cc-eq{margin:0 14px 6px;border:1.5px solid var(--navy);background:#F3F5F8;padding:7px 8px;text-align:center;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:16px;color:var(--navy);line-height:1.55;word-break:keep-all}
+.cc-eq b{color:var(--red)}
+.cc-eq small{display:block;font-size:12.5px;font-weight:700;color:var(--gray)}
+.cc-pred{display:flex;align-items:center;gap:6px;margin:0 14px 6px;font-family:'Noto Sans KR',sans-serif;font-size:14px;flex-wrap:wrap;border:1px dashed var(--line);background:#fff;padding:6px 8px}
+.cc-pred label{flex:1 1 100%;line-height:1.45;font-weight:700}
+.cc-pred button{flex:1 1 120px}
+.cc-pred input{width:76px;min-height:44px;font-size:18px;font-weight:900;text-align:center;border:1.5px solid var(--ink);background:var(--paper2);font-family:'Noto Sans KR',sans-serif;border-radius:0}
+.cc-msg{font-family:'Noto Sans KR',sans-serif;font-size:14.5px;line-height:1.6;margin:8px 14px 8px;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:24px}
+.cc-row{display:flex;gap:6px;margin:0 14px 6px;flex-wrap:wrap}
+.cc-row button{flex:1 1 120px}
+@media (min-width:600px){.cc-stt{font-size:13.5px}.cc-eq{font-size:18px}.cc-board svg{max-width:360px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제6호 수학 「1, 2, 4, 8, 16… 다음은 32가 아니라 31?」 시뮬레이터 시험판(수학부). 편찬 때 template_v4.html의 SIMS 방식(build_v7.py load_sim)으로 실려요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 점 잇기 원판 (circleSimHtml / bindCircleSim, id·클래스 접두사 cc) ---------- */
+/* 조각 수: 오일러 셈(꼭짓점 V = 둘레의 점 + 안쪽에서 만나는 곳, 변 E = 호 + 선 토막, 원 안 조각 = E − V + 1).
+   색칠: 호를 잘게 나눈 평면 그래프에서 면을 따라 돌아 찾은 조각(notes/circle_count.py와 같은 방법). */
+function ccCount(A){
+  const n = A.length, P = A.map(a => [Math.cos(a), Math.sin(a)]);
+  const res = {n: n, lines: n * (n - 1) / 2, pairs: 0, places: [], F: 1, lost: 0, faces: [], P: P};
+  if (n < 2) return res;
+  const ch = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) ch.push([i, j]);
+  const X = [];                      // 서로 다른 만나는 곳 [x, y, 지나는 선 번호 집합]
+  const onC = ch.map(() => []);      // 선마다 [t, 만나는 곳 번호]
+  const E9 = 1e-9;
+  for (let a = 0; a < ch.length; a++) for (let b = a + 1; b < ch.length; b++){
+    const [i, j] = ch[a], [k, l] = ch[b];
+    if (i === k || i === l || j === k || j === l) continue;
+    const p = P[i], q = P[j], r = P[k], s = P[l];
+    const d = (q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0]);
+    if (Math.abs(d) < 1e-14) continue;
+    const t = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / d;
+    const u = ((r[0] - p[0]) * (q[1] - p[1]) - (r[1] - p[1]) * (q[0] - p[0])) / d;
+    if (!(t > E9 && t < 1 - E9 && u > E9 && u < 1 - E9)) continue;
+    res.pairs++;
+    const x = p[0] + t * (q[0] - p[0]), y = p[1] + t * (q[1] - p[1]);
+    let m = X.findIndex(z => Math.abs(z[0] - x) < 1e-7 && Math.abs(z[1] - y) < 1e-7);
+    if (m < 0){ X.push([x, y, new Set()]); m = X.length - 1; }
+    X[m][2].add(a); X[m][2].add(b);
+    const ta = Math.hypot(x - p[0], y - p[1]) / Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const tb = Math.hypot(x - r[0], y - r[1]) / Math.hypot(s[0] - r[0], s[1] - r[1]);
+    if (!onC[a].some(z => z[1] === m)) onC[a].push([ta, m]);
+    if (!onC[b].some(z => z[1] === m)) onC[b].push([tb, m]);
+  }
+  res.places = X.map(z => ({x: z[0], y: z[1], m: z[2].size}));
+  res.places.forEach(z => { if (z.m > 2) res.lost += z.m * (z.m - 1) / 2 - (z.m - 1); });
+  const V = n + X.length;
+  let Ec = n; onC.forEach(L => { Ec += L.length + 1; });
+  res.F = Ec - V + 1;
+  // ---- 면 따라 돌기(색칠용) ----
+  const VV = P.map(p => p.slice()); X.forEach(z => VV.push([z[0], z[1]]));
+  const adj = VV.map(() => new Set());
+  const link = (u, v) => { if (u !== v){ adj[u].add(v); adj[v].add(u); } };
+  ch.forEach((c, a) => {
+    const L = onC[a].slice().sort((s1, s2) => s1[0] - s2[0]).map(z => n + z[1]);
+    const ids = [c[0]].concat(L, [c[1]]);
+    for (let k = 0; k + 1 < ids.length; k++) link(ids[k], ids[k + 1]);
+  });
+  const order = A.map((a, i) => [((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI), i]).sort((s1, s2) => s1[0] - s2[0]);
+  for (let s = 0; s < n; s++){
+    const [a0, ia] = order[s], [b0, ib] = order[(s + 1) % n];
+    let a1 = b0; if (a1 <= a0) a1 += 2 * Math.PI;
+    const m = Math.max(2, Math.ceil((a1 - a0) / 0.05));
+    let prev = ia;
+    for (let k = 1; k < m; k++){
+      const t = a0 + (a1 - a0) * k / m;
+      VV.push([Math.cos(t), Math.sin(t)]); adj.push(new Set());
+      link(prev, VV.length - 1); prev = VV.length - 1;
+    }
+    link(prev, ib);
+  }
+  const nb = adj.map((S, v) => Array.from(S).sort((w1, w2) => Math.atan2(VV[w1][1] - VV[v][1], VV[w1][0] - VV[v][0]) - Math.atan2(VV[w2][1] - VV[v][1], VV[w2][0] - VV[v][0])));
+  const used = new Map(), faces = [];
+  nb.forEach((L0, u) => L0.forEach(v => {
+    const key0 = u + "," + v; if (used.has(key0)) return;
+    const poly = [], dirs = []; let a = u, b = v, guard = 0;
+    while (!used.has(a + "," + b) && guard++ < 20000){
+      used.set(a + "," + b, faces.length); poly.push(VV[a]); dirs.push(a + "," + b);
+      const L = nb[b], i = L.indexOf(a), c = L[(i - 1 + L.length) % L.length];
+      a = b; b = c;
+    }
+    let ar = 0; for (let i = 0; i < poly.length; i++){ const p = poly[i], q = poly[(i + 1) % poly.length]; ar += p[0] * q[1] - q[0] * p[1]; }
+    faces.push({poly: poly, area: ar / 2, dirs: dirs});
+  }));
+  const inner = faces.map((f, i) => i).filter(i => faces[i].area > 1e-20);
+  // 이웃(같은 변을 반대쪽에서 쓰는 면)과 다른 빛으로
+  const col = {};
+  inner.slice().sort((x, y) => faces[y].dirs.length - faces[x].dirs.length).forEach(i => {
+    const bad = new Set();
+    faces[i].dirs.forEach(dk => { const [x, y] = dk.split(","); const j = used.get(y + "," + x); if (j !== undefined && col[j] !== undefined) bad.add(col[j]); });
+    let c = 0; while (bad.has(c) && c < 4) c++;
+    col[i] = c;
+  });
+  res.faces = inner.map(i => ({poly: faces[i].poly, c: col[i]}));
+  return res;
+}
+function circleSimHtml(){
+  const st = (i, t) => `<div class="cc-st" id="ccSt${i}"><div class="cc-stt">${t}</div><div class="cc-stv" id="ccStv${i}">?</div></div>`;
+  const card = (k, id, big) => `<div class="cc-card${big ? " cc-big" : ""}"><div class="cc-k">${k}</div><div class="cc-v" id="${id}">0</div></div>`;
+  return `<div class="sim cc-sim" id="ccSim">
+    <div class="sim-head">직접 해 보기 · 점 잇기 원판</div>
+    <p class="sim-goal">동그라미 둘레를 눌러 점을 찍으면 모든 점이 곧은 선으로 이어지고, 조각마다 색이 칠해져요. 점을 더 찍기 전에 <b>조각 수를 먼저 예상</b>해 보세요.</p>
+    <div class="cc-stamps">${st(0, "① 점 6개 이상에서<br>예상 맞히기")}${st(1, "② 점 6개로<br>31조각")}${st(2, "③ 점 6개로<br>30조각")}</div>
+    <div class="cc-board"><svg id="ccSvg" viewBox="0 0 320 320" role="img" aria-label="점 잇기 원판"></svg>
+      <div class="cc-tip">둘레를 누르면 점이 찍혀요(8개까지). 찍은 점은 끌어서 옮길 수 있어요.</div></div>
+    <div class="cc-nums">${card("점", "ccN")}${card("선", "ccL")}${card("만나는 곳", "ccX")}${card("조각", "ccF", true)}</div>
+    <div class="cc-eq" id="ccEq" aria-live="polite"></div>
+    <div class="cc-pred"><label for="ccPredIn" id="ccPredLab">점을 하나 더 찍으면 조각은 몇 개?</label><input id="ccPredIn" type="number" inputmode="numeric" min="1" max="999" aria-label="내 예상"><button id="ccPredBtn">예상 적기</button></div>
+    <div class="cc-msg" id="ccMsg"></div>
+    <div class="cc-row"><button id="ccAdd">점 더하기</button><button id="ccDel">점 빼기</button></div>
+    <div class="cc-row"><button id="ccEven">고르게 놓기</button><button id="ccReset">처음부터</button></div>
+  </div>`;
+}
+function bindCircleSim(){
+  const root = document.getElementById("ccSim"); if (!root || root.dataset.bound) return;
+  root.dataset.bound = "1";
+  const $c = id => root.querySelector("#" + id);
+  const NS = "http://www.w3.org/2000/svg", CX = 160, CY = 160, R = 128, MAX = 8;
+  const PAL = ["#F6D3C2", "#CFE0F0", "#DCE9C8", "#F5E3A8", "#E2D6EE"];
+  const KEY = "nova6-circle-stamps";
+  const TOP = Math.PI / 2;
+  const best = n => { const c = (a, b) => { if (b < 0 || b > a) return 0; let r = 1; for (let i = 0; i < b; i++) r = r * (a - i) / (i + 1); return Math.round(r); }; return c(n, 4) + c(n, 2) + 1; };
+  const dbl = n => Math.pow(2, n - 1);
+  let A = [TOP], res = null, pred = null, drag = -1, got = [0, 0, 0];
+  try { const g = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(g) && g.length === 3) got = g; } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} }
+  function say(t){ $c("ccMsg").innerHTML = t; }
+  function el(tag, at, txt){ const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+  const sx = p => CX + R * p[0], sy = p => CY - R * p[1];
+  function drawStamps(){
+    for (let k = 0; k < 3; k++){
+      $c("ccSt" + k).classList.toggle("cc-got", !!got[k]);
+      $c("ccStv" + k).textContent = got[k] ? ["맞혔어요", "31조각", "30조각"][k] : "?";
+    }
+  }
+  function draw(){
+    res = ccCount(A);
+    const svg = $c("ccSvg"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (A.length < 2) svg.appendChild(el("circle", {cx: CX, cy: CY, r: R, fill: PAL[0]}));
+    res.faces.forEach(f => {
+      svg.appendChild(el("path", {d: "M" + f.poly.map(p => sx(p).toFixed(2) + "," + sy(p).toFixed(2)).join("L") + "Z", fill: PAL[f.c % PAL.length], stroke: "none"}));
+    });
+    const P = res.P;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++)
+      svg.appendChild(el("line", {x1: sx(P[i]), y1: sy(P[i]), x2: sx(P[j]), y2: sy(P[j]), stroke: "#1F3A5F", "stroke-width": 1.5}));
+    svg.appendChild(el("circle", {cx: CX, cy: CY, r: R, fill: "none", stroke: "#1C1A17", "stroke-width": 2.2}));
+    res.places.forEach(z => { if (z.m > 2) svg.appendChild(el("circle", {cx: sx([z.x, z.y]), cy: sy([z.x, z.y]), r: 8, fill: "none", stroke: "#C8372D", "stroke-width": 2.6})); });
+    P.forEach((p, i) => {
+      svg.appendChild(el("circle", {cx: sx(p), cy: sy(p), r: i === drag ? 9 : 7, fill: "#C8372D", stroke: "#FBF8F1", "stroke-width": 1.8}));
+    });
+    $c("ccN").textContent = res.n; $c("ccL").textContent = res.lines; $c("ccX").textContent = res.places.length; $c("ccF").textContent = res.F;
+    let eq;
+    if (res.lost > 0){
+      eq = `세 선이 한 점에 모이지 않았다면 1 + 선 ${res.lines} + 만나는 곳 ${res.pairs} = ${res.F + res.lost}<small>빨간 동그라미에서 세 선 이상이 한 점에 모여 만나는 곳이 ${res.places.length}곳이 되고, ${res.lost}조각이 줄었어요 → <b>${res.F}</b>조각</small>`;
+    } else {
+      eq = `1 + 선 ${res.lines} + 만나는 곳 ${res.places.length} = <b>${res.F}</b>조각`;
+      if (res.n >= 2) eq += `<small>두 배씩 늘었다면 ${dbl(res.n)}조각</small>`;
+    }
+    $c("ccEq").innerHTML = eq;
+    $c("ccAdd").disabled = A.length >= MAX; $c("ccDel").disabled = A.length <= 1;
+    $c("ccEven").disabled = A.length < 2;
+    $c("ccPredLab").textContent = A.length >= MAX ? "점이 8개예요. 점을 빼고 다시 예상해 보세요." : (pred === null ? `점을 ${A.length + 1}개로 늘리면 조각은 몇 개?` : `점 ${A.length + 1}개 예상: ${pred}조각 (점을 찍어 확인해요)`);
+    $c("ccPredBtn").disabled = A.length >= MAX;
+  }
+  // 세 도장 확인. fresh면 알림 글을 돌려줌
+  function check(){
+    let t = "";
+    if (res.n === 6 && res.F === 31 && !got[1]){ got[1] = 1; t += " <b>도장 ②</b> 점 6개로 31조각을 만들었어요."; }
+    if (res.n === 6 && res.F === 30 && !got[2]){ got[2] = 1; t += " <b>도장 ③</b> 세 선이 한 점에서 만나는 30조각을 찾았어요."; }
+    if (t){ save(); drawStamps(); }
+    return t;
+  }
+  function about(){
+    const n = res.n, F = res.F;
+    if (n === 6 && F === 31) return "31조각이에요. 두 배였다면 32였을 텐데 하나가 모자라요. 선 15개가 15곳에서 만나서 1 + 15 + 15 = 31이에요.";
+    if (n === 6 && F === 30) return "30조각이에요. 빨간 동그라미에서 세 선이 한 점에서 만나, 작은 세모 조각 하나가 사라졌어요.";
+    if (n === 7 && res.lost === 0) return "점 7개면 57조각이에요. 두 배였다면 64였을 거예요.";
+    if (n === 8 && res.lost === 0) return "점 8개면 99조각까지 나와요. 두 배씩이었다면 128이었을 거예요.";
+    if (res.lost > 0) return `세 선 이상이 한 점에서 만난 곳이 있어 ${res.lost}조각이 줄었어요. 점을 조금 끌어 옮기면 조각이 늘어나는지 보세요.`;
+    if (n <= 5) return `점 ${n}개, ${F}조각이에요. ${n >= 2 ? "지금까지는 두 배씩 늘었어요. " : ""}다음은 몇 조각일까요?`;
+    return `점 ${n}개, ${F}조각이에요.`;
+  }
+  // 점이 새로 하나 늘었을 때
+  function afterAdd(){
+    draw();
+    let t = "";
+    if (pred !== null){
+      if (pred === res.F){
+        t = `예상 ${pred}, 실제 ${res.F}조각. 맞혔어요!`;
+        if (res.n >= 6 && !got[0]){ got[0] = 1; save(); drawStamps(); t += " <b>도장 ①</b>"; }
+      } else {
+        t = `내 예상은 ${pred}, 실제로는 ${res.F}조각이에요.`;
+      }
+      if (res.lost === 0 && res.n >= 2) t += ` 선 ${res.lines}개가 ${res.places.length}곳에서 만나서 1 + ${res.lines} + ${res.places.length} = ${res.F}이에요.`;
+      else t += " " + about();
+      pred = null; $c("ccPredIn").value = ""; draw();
+    } else t = about();
+    say(t + check());
+  }
+  function gapAngle(){
+    // 가장 넓은 빈틈 안에서, 세 선이 한 점에 모이지 않는 자리
+    const s = A.map(a => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).sort((x, y) => x - y);
+    let g0 = s[0], g = 0;
+    for (let i = 0; i < s.length; i++){
+      const a = s[i], b = i + 1 < s.length ? s[i + 1] : s[0] + 2 * Math.PI;
+      if (b - a > g){ g = b - a; g0 = a; }
+    }
+    if (s.length === 1){ g0 = s[0]; g = 2 * Math.PI; }
+    const want = best(A.length + 1);
+    for (const f of [0.5, 0.41, 0.59, 0.33, 0.67, 0.45, 0.55, 0.37, 0.63]){
+      const a = g0 + g * f;
+      if (ccCount(A.concat([a])).F === want) return a;
+    }
+    return g0 + g * 0.43;
+  }
+  const near = (a, ex) => A.some((b, i) => i !== ex && Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 0.07);
+  function pos(e){
+    const svg = $c("ccSvg"), r = svg.getBoundingClientRect();
+    return [(e.clientX - r.left) * 320 / r.width, (e.clientY - r.top) * 320 / r.height];
+  }
+  const svg = $c("ccSvg");
+  svg.addEventListener("pointerdown", e => {
+    const [x, y] = pos(e);
+    let k = -1, dm = 24;
+    res.P.forEach((p, i) => { const d = Math.hypot(sx(p) - x, sy(p) - y); if (d < dm){ dm = d; k = i; } });
+    if (k >= 0){
+      drag = k; try { svg.setPointerCapture(e.pointerId); } catch (er) {}
+      e.preventDefault(); draw(); return;
+    }
+    const d = Math.hypot(x - CX, y - CY);
+    if (Math.abs(d - R) < 30){
+      e.preventDefault();
+      if (A.length >= MAX){ say("점은 8개까지 찍을 수 있어요. [점 빼기]로 하나를 빼 보세요."); return; }
+      const a = Math.atan2(CY - y, x - CX);
+      if (near(a, -1)){ say("다른 점과 너무 가까워요. 조금 떨어진 곳을 눌러 보세요."); return; }
+      A.push(a); afterAdd();
+    }
+  });
+  svg.addEventListener("pointermove", e => {
+    if (drag < 0) return;
+    const [x, y] = pos(e);
+    const a = Math.atan2(CY - y, x - CX);
+    if (near(a, drag)) return;
+    A[drag] = a; draw();
+  });
+  const end = () => {
+    if (drag < 0) return;
+    drag = -1; draw();
+    say(about() + check());
+  };
+  svg.addEventListener("pointerup", end);
+  svg.addEventListener("pointercancel", end);
+  $c("ccAdd").onclick = () => { if (A.length < MAX){ A.push(gapAngle()); afterAdd(); } };
+  $c("ccDel").onclick = () => { if (A.length > 1){ A.pop(); draw(); say(about()); } };
+  $c("ccEven").onclick = () => {
+    const n = A.length; A = A.map((a, i) => TOP + 2 * Math.PI * i / n); draw();
+    let t = `점 ${n}개를 고르게 놓았어요. ${res.F}조각이에요.`;
+    if (res.lost > 0) t += ` 세 선 이상이 한 점에서 만나 ${res.lost}조각이 줄었어요.`;
+    else if (n >= 2) t += " 세 선이 한 점에서 만나는 곳은 없어요.";
+    say(t + check());
+  };
+  $c("ccReset").onclick = () => {
+    A = [TOP]; pred = null; $c("ccPredIn").value = ""; draw();
+    say("점 하나에서 다시 시작해요. 둘레를 눌러 점을 찍어 보세요.");
+  };
+  $c("ccPredBtn").onclick = () => {
+    const v = parseInt($c("ccPredIn").value, 10);
+    if (!(v >= 1 && v <= 999)){ say("1부터 999까지의 수로 적어 주세요."); return; }
+    pred = v; draw();
+    say(`예상 ${v}조각을 적어 두었어요. 이제 둘레를 누르거나 [점 더하기]로 점 ${A.length + 1}개를 만들어 보세요.`);
+  };
+  $c("ccPredIn").addEventListener("keydown", e => { if (e.key === "Enter") $c("ccPredBtn").click(); });
+  drawStamps(); draw();
+  say("동그라미 둘레를 눌러 점을 찍어 보세요. 점을 하나 더 찍기 전에 [예상 적기]에 조각 수를 먼저 적어 보세요.");
+}
+document.getElementById("simMount").innerHTML = circleSimHtml();
+bindCircleSim();
+</script>
+</body>
+</html>

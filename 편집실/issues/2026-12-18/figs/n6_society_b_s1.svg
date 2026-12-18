@@ -1,0 +1,65 @@
+<svg viewBox="0 0 720 1008" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="모두의 AI를 쓰는 다섯 가지 길과 할 수 있다고 알린 일, 그리고 첫날 한 신문사 기자들이 써 보며 걸린 시간">
+<defs><marker id="n6sb1-arr" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6B655C"/></marker></defs>
+<rect width="720" height="1008" fill="#FBF8F1"/>
+<text x="30" y="46" font-size="24" font-weight="700" fill="#1C1A17" text-anchor="start">누구나 쓰는 인공지능, 첫날의 기록</text>
+<text x="30" y="76" font-size="17" font-weight="500" fill="#1F3A5F" text-anchor="start">여러 길로 들어와, 여러 일을 돕겠다고 한 서비스</text>
+<line x1="30" y1="96" x2="690" y2="96" stroke="#1C1A17" stroke-width="1.5"/>
+<text x="109" y="134" font-size="18" font-weight="700" fill="#1F3A5F" text-anchor="middle">쓰는 길</text>
+<text x="611" y="134" font-size="18" font-weight="700" fill="#1F3A5F" text-anchor="middle">할 수 있다고 알린 일</text>
+<rect x="24" y="152" width="170" height="50" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="109" y="184.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">앱·누리집</text>
+<rect x="24" y="216" width="170" height="50" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="109" y="248.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">전화</text>
+<rect x="24" y="280" width="170" height="50" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="109" y="312.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">문자</text>
+<rect x="24" y="344" width="170" height="50" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="109" y="376.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">대화 앱</text>
+<rect x="24" y="408" width="170" height="50" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="109" y="440.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">TV</text>
+<rect x="526" y="163.0" width="170" height="56" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="611" y="198.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">궁금한 것 묻기</text>
+<rect x="526" y="239.0" width="170" height="56" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="611" y="274.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">기차표 예매</text>
+<rect x="526" y="315.0" width="170" height="56" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="611" y="350.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">증명서 받기</text>
+<rect x="526" y="391.0" width="170" height="56" rx="10" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+<text x="611" y="426.0" font-size="19" font-weight="700" fill="#1C1A17" text-anchor="middle">대신 전화 걸기</text>
+<rect x="262" y="225.0" width="196" height="160" rx="14" fill="#FFFFFF" stroke="#C8372D" stroke-width="3"/>
+<text x="360" y="277.0" font-size="26" font-weight="700" fill="#C8372D" text-anchor="middle">모두의 AI</text>
+<text x="360" y="315.0" font-size="17" font-weight="400" fill="#1C1A17" text-anchor="middle">세 회사가 만든</text>
+<text x="360" y="339.0" font-size="17" font-weight="400" fill="#1C1A17" text-anchor="middle">세 가지 서비스</text>
+<text x="360" y="367.0" font-size="16" font-weight="700" fill="#1F3A5F" text-anchor="middle">돈을 내지 않아요</text>
+<line x1="196" y1="177.0" x2="256" y2="260.2" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="196" y1="241.0" x2="256" y2="282.6" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="196" y1="305.0" x2="256" y2="305.0" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="196" y1="369.0" x2="256" y2="327.4" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="196" y1="433.0" x2="256" y2="349.8" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="460" y1="265.1" x2="520" y2="191.0" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="460" y1="291.7" x2="520" y2="267.0" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="460" y1="318.3" x2="520" y2="343.0" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="460" y1="344.9" x2="520" y2="419.0" stroke="#6B655C" stroke-width="2.2" marker-end="url(#n6sb1-arr)"/>
+<line x1="30" y1="502" x2="690" y2="502" stroke="#1C1A17" stroke-width="1.5"/>
+<text x="30" y="542" font-size="22" font-weight="700" fill="#1C1A17" text-anchor="start">첫날 한 신문사 기자들이 써 보니</text>
+<text x="30" y="572" font-size="17" font-weight="500" fill="#6B655C" text-anchor="start">12월 15일, 몇 사람이 몇 시간 써 본 기록이에요.</text>
+<text x="30" y="598" font-size="17" font-weight="500" fill="#6B655C" text-anchor="start">모두가 이랬다는 뜻은 아니에요.</text>
+<text x="40" y="642" font-size="18" font-weight="700" fill="#1C1A17" text-anchor="start">대신 전화가 실제로 걸리기까지</text>
+<rect x="40" y="654" width="560.0" height="34" rx="6" fill="#C8372D"/>
+<text x="612.0" y="678" font-size="19" font-weight="700" fill="#C8372D" text-anchor="start">약 15분</text>
+<text x="40" y="734" font-size="18" font-weight="700" fill="#1C1A17" text-anchor="start">내려받는 곳에서 검색해도 앱이 안 보인 시간</text>
+<rect x="40" y="746" width="186.7" height="34" rx="6" fill="#1F3A5F"/>
+<text x="238.66666666666666" y="770" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">약 5분</text>
+<text x="40" y="826" font-size="18" font-weight="700" fill="#1C1A17" text-anchor="start">질문 하나에 답이 오기까지</text>
+<rect x="40" y="838" width="130.7" height="34" rx="6" fill="#1F3A5F"/>
+<text x="182.66666666666666" y="862" font-size="19" font-weight="700" fill="#1F3A5F" text-anchor="start">약 3분 30초</text>
+<line x1="40" y1="888" x2="600" y2="888" stroke="#6B655C" stroke-width="1.5"/>
+<line x1="40.0" y1="888" x2="40.0" y2="896" stroke="#6B655C" stroke-width="1.5"/>
+<text x="40.0" y="916" font-size="17" font-weight="500" fill="#6B655C" text-anchor="middle">0분</text>
+<line x1="226.7" y1="888" x2="226.7" y2="896" stroke="#6B655C" stroke-width="1.5"/>
+<text x="226.66666666666666" y="916" font-size="17" font-weight="500" fill="#6B655C" text-anchor="middle">5분</text>
+<line x1="413.3" y1="888" x2="413.3" y2="896" stroke="#6B655C" stroke-width="1.5"/>
+<text x="413.3333333333333" y="916" font-size="17" font-weight="500" fill="#6B655C" text-anchor="middle">10분</text>
+<line x1="600.0" y1="888" x2="600.0" y2="896" stroke="#6B655C" stroke-width="1.5"/>
+<text x="600.0" y="916" font-size="17" font-weight="500" fill="#6B655C" text-anchor="middle">15분</text>
+<text x="30" y="958" font-size="16" font-weight="400" fill="#6B655C" text-anchor="start">막대 길이는 걸린 시간에 맞췄어요.</text>
+<text x="30" y="984" font-size="16" font-weight="400" fill="#6B655C" text-anchor="start">기록: 뉴시스, 2026년 12월 15일 첫날 체험 기사</text>
+</svg>

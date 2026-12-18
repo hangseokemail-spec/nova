@@ -1,0 +1,196 @@
+<svg viewBox="0 0 720 700" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="부산항이 올해 옮긴 컨테이너 2,500만 개를 시간과 길이로 바꾼 그림: 약 1.3초마다 하나, 하루 약 6만 8천 개, 한 줄로 이으면 지구 약 3.8바퀴, 그리고 2003년부터 2026년까지 늘어난 기록">
+<rect width="720" height="700" fill="#FBF8F1"/>
+<text x="36" y="46" font-size="24" font-weight="900" fill="#1C1A17">부산항 컨테이너 2,500만 개, 몸으로 느껴 보기</text>
+<text x="36" y="76" font-size="16" fill="#6B655C">올해(2026년) 부산항이 옮긴 상자 · 20피트 상자로 친 수(TEU)</text>
+<line x1="36" y1="94" x2="684" y2="94" stroke="#1C1A17" stroke-width="2"/><line x1="36" y1="98" x2="684" y2="98" stroke="#1C1A17" stroke-width=".8"/>
+<rect x="111" y="121" width="18" height="14" rx="3" fill="#1C1A17"/>
+<circle cx="120" cy="205" r="62" fill="#fff" stroke="#1C1A17" stroke-width="4"/>
+<line x1="120.0" y1="151.0" x2="120.0" y2="159.0" stroke="#1C1A17" stroke-width="3"/>
+<line x1="147.0" y1="158.2" x2="145.0" y2="161.7" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="166.8" y1="178.0" x2="163.3" y2="180.0" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="174.0" y1="205.0" x2="166.0" y2="205.0" stroke="#1C1A17" stroke-width="3"/>
+<line x1="166.8" y1="232.0" x2="163.3" y2="230.0" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="147.0" y1="251.8" x2="145.0" y2="248.3" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="120.0" y1="259.0" x2="120.0" y2="251.0" stroke="#1C1A17" stroke-width="3"/>
+<line x1="93.0" y1="251.8" x2="95.0" y2="248.3" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="73.2" y1="232.0" x2="76.7" y2="230.0" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="66.0" y1="205.0" x2="74.0" y2="205.0" stroke="#1C1A17" stroke-width="3"/>
+<line x1="73.2" y1="178.0" x2="76.7" y2="180.0" stroke="#1C1A17" stroke-width="1.5"/>
+<line x1="93.0" y1="158.2" x2="95.0" y2="161.7" stroke="#1C1A17" stroke-width="1.5"/>
+<path d="M120 205 L120 161 A44 44 0 0 1 148.3 171.3 Z" fill="#C8372D" opacity=".18"/>
+<line x1="120" y1="205" x2="148.3" y2="171.3" stroke="#C8372D" stroke-width="4" stroke-linecap="round"/>
+<circle cx="120" cy="205" r="5" fill="#C8372D"/>
+<text x="200" y="178" font-size="17" fill="#1C1A17">약</text>
+<text x="200" y="222" font-size="40" font-weight="900" fill="#C8372D">1.3초</text>
+<text x="200" y="252" font-size="17" fill="#1C1A17">마다 상자 하나</text>
+<rect x="40" y="292" width="300" height="86" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="1.5"/>
+<text x="58" y="326" font-size="18" fill="#1C1A17">1분이면 <tspan font-weight="900" fill="#1F3A5F">약 48개</tspan></text>
+<text x="58" y="360" font-size="18" fill="#1C1A17">하루면 <tspan font-weight="900" fill="#1F3A5F">약 6만 8천 개</tspan></text>
+<polyline points="448.0,215.0 448.4,212.1 449.8,209.2 452.0,206.4 455.1,203.7 459.0,201.1 463.7,198.6 469.1,196.3 475.1,194.3 481.8,192.4 489.0,190.9 496.6,189.5 504.7,188.5 513.0,187.7 521.4,187.3 530.0,187.1 538.6,187.3 547.0,187.7 555.3,188.5 563.4,189.5 571.0,190.9 578.2,192.4 584.9,194.3 590.9,196.3 596.3,198.6 601.0,201.1 604.9,203.7 608.0,206.4 610.2,209.2 611.6,212.1 612.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="0.45" />
+<polyline points="438.0,215.0 438.5,211.7 440.0,208.5 442.5,205.3 446.0,202.3 450.3,199.4 455.6,196.6 461.6,194.1 468.4,191.8 475.9,189.7 484.0,187.9 492.6,186.4 501.6,185.3 510.9,184.4 520.4,183.9 530.0,183.7 539.6,183.9 549.1,184.4 558.4,185.3 567.4,186.4 576.0,187.9 584.1,189.7 591.6,191.8 598.4,194.1 604.4,196.6 609.7,199.4 614.0,202.3 617.5,205.3 620.0,208.5 621.5,211.7 622.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="0.45" />
+<polyline points="428.0,215.0 428.6,211.4 430.2,207.8 433.0,204.3 436.8,200.9 441.7,197.7 447.5,194.6 454.2,191.8 461.7,189.2 470.0,186.9 479.0,185.0 488.5,183.3 498.5,182.0 508.8,181.1 519.3,180.5 530.0,180.3 540.7,180.5 551.2,181.1 561.5,182.0 571.5,183.3 581.0,185.0 590.0,186.9 598.3,189.2 605.8,191.8 612.5,194.6 618.3,197.7 623.2,200.9 627.0,204.3 629.8,207.8 631.4,211.4 632.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="0.45" />
+<polyline points="418.0,215.0 418.6,211.0 420.4,207.1 423.5,203.2 427.7,199.5 433.0,196.0 439.4,192.6 446.8,189.5 455.1,186.7 464.2,184.2 474.0,182.0 484.4,180.2 495.4,178.8 506.7,177.8 518.3,177.1 530.0,176.9 541.7,177.1 553.3,177.8 564.6,178.8" fill="none" stroke="#C8372D" stroke-width="3" opacity="0.45" stroke-dasharray="7 5"/>
+<circle cx="530" cy="215" r="70" fill="#DCE5EE" stroke="#1F3A5F" stroke-width="3"/>
+<path d="M490 177 q18 -14 34 -4 q10 12 -6 22 q-18 4 -28 -18z M538 221 q24 -6 30 12 q-6 26 -26 22 q-12 -14 -4 -34z" fill="#1F3A5F" opacity=".35"/>
+<polyline points="612.0,215.0 611.6,217.9 610.2,220.8 608.0,223.6 604.9,226.3 601.0,228.9 596.3,231.4 590.9,233.7 584.9,235.7 578.2,237.6 571.0,239.1 563.4,240.5 555.3,241.5 547.0,242.3 538.6,242.7 530.0,242.9 521.4,242.7 513.0,242.3 504.7,241.5 496.6,240.5 489.0,239.1 481.8,237.6 475.1,235.7 469.1,233.7 463.7,231.4 459.0,228.9 455.1,226.3 452.0,223.6 449.8,220.8 448.4,217.9 448.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="1" />
+<polyline points="622.0,215.0 621.5,218.3 620.0,221.5 617.5,224.7 614.0,227.7 609.7,230.6 604.4,233.4 598.4,235.9 591.6,238.2 584.1,240.3 576.0,242.1 567.4,243.6 558.4,244.7 549.1,245.6 539.6,246.1 530.0,246.3 520.4,246.1 510.9,245.6 501.6,244.7 492.6,243.6 484.0,242.1 475.9,240.3 468.4,238.2 461.6,235.9 455.6,233.4 450.3,230.6 446.0,227.7 442.5,224.7 440.0,221.5 438.5,218.3 438.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="1" />
+<polyline points="632.0,215.0 631.4,218.6 629.8,222.2 627.0,225.7 623.2,229.1 618.3,232.3 612.5,235.4 605.8,238.2 598.3,240.8 590.0,243.1 581.0,245.0 571.5,246.7 561.5,248.0 551.2,248.9 540.7,249.5 530.0,249.7 519.3,249.5 508.8,248.9 498.5,248.0 488.5,246.7 479.0,245.0 470.0,243.1 461.7,240.8 454.2,238.2 447.5,235.4 441.7,232.3 436.8,229.1 433.0,225.7 430.2,222.2 428.6,218.6 428.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="1" />
+<polyline points="642.0,215.0 641.4,219.0 639.6,222.9 636.5,226.8 632.3,230.5 627.0,234.0 620.6,237.4 613.2,240.5 604.9,243.3 595.8,245.8 586.0,248.0 575.6,249.8 564.6,251.2 553.3,252.2 541.7,252.9 530.0,253.1 518.3,252.9 506.7,252.2 495.4,251.2 484.4,249.8 474.0,248.0 464.2,245.8 455.1,243.3 446.8,240.5 439.4,237.4 433.0,234.0 427.7,230.5 423.5,226.8 420.4,222.9 418.6,219.0 418.0,215.0" fill="none" stroke="#C8372D" stroke-width="3" opacity="1" stroke-dasharray="7 5"/>
+<text x="530" y="123" font-size="15" fill="#6B655C" text-anchor="middle">지구 둘레 약 4만 km</text>
+<text x="530" y="326" font-size="18" fill="#1C1A17" text-anchor="middle">한 줄로 이으면 <tspan font-weight="900" fill="#1F3A5F">약 15만 2천 km</tspan></text>
+<text x="530" y="362" font-size="22" font-weight="900" fill="#C8372D" text-anchor="middle">지구를 약 3.8바퀴</text>
+<text x="530" y="384" font-size="14" fill="#6B655C" text-anchor="middle">(실선 3바퀴 + 점선 0.8바퀴)</text>
+<line x1="36" y1="410" x2="684" y2="410" stroke="#1C1A17" stroke-width=".8"/>
+<text x="36" y="442" font-size="19" font-weight="900" fill="#1C1A17">한 해에 옮긴 상자가 처음 넘은 해</text>
+<text x="36" y="466" font-size="14" fill="#6B655C">상자 그림 하나 = 250만 개</text>
+<rect x="80" y="624" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="94.0" y1="626" x2="94.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="108.0" y1="626" x2="108.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="122.0" y1="626" x2="122.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="136.0" y1="626" x2="136.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="80" y="608" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="94.0" y1="610" x2="94.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="108.0" y1="610" x2="108.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="122.0" y1="610" x2="122.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="136.0" y1="610" x2="136.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="80" y="592" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="94.0" y1="594" x2="94.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="108.0" y1="594" x2="108.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="122.0" y1="594" x2="122.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="136.0" y1="594" x2="136.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="80" y="576" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="94.0" y1="578" x2="94.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="108.0" y1="578" x2="108.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="122.0" y1="578" x2="122.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="136.0" y1="578" x2="136.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<text x="115.0" y="566" font-size="17" font-weight="900" fill="#1F3A5F" text-anchor="middle">1,000만</text>
+<text x="115.0" y="662" font-size="16" fill="#1C1A17" text-anchor="middle">2003년</text>
+<rect x="240" y="624" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="254.0" y1="626" x2="254.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="268.0" y1="626" x2="268.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="282.0" y1="626" x2="282.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="296.0" y1="626" x2="296.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="240" y="608" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="254.0" y1="610" x2="254.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="268.0" y1="610" x2="268.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="282.0" y1="610" x2="282.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="296.0" y1="610" x2="296.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="240" y="592" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="254.0" y1="594" x2="254.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="268.0" y1="594" x2="268.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="282.0" y1="594" x2="282.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="296.0" y1="594" x2="296.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="240" y="576" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="254.0" y1="578" x2="254.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="268.0" y1="578" x2="268.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="282.0" y1="578" x2="282.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="296.0" y1="578" x2="296.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="240" y="560" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="254.0" y1="562" x2="254.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="268.0" y1="562" x2="268.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="282.0" y1="562" x2="282.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="296.0" y1="562" x2="296.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="240" y="544" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="254.0" y1="546" x2="254.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="268.0" y1="546" x2="268.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="282.0" y1="546" x2="282.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="296.0" y1="546" x2="296.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<text x="275.0" y="534" font-size="17" font-weight="900" fill="#1F3A5F" text-anchor="middle">1,500만</text>
+<text x="275.0" y="662" font-size="16" fill="#1C1A17" text-anchor="middle">2011년</text>
+<rect x="400" y="624" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="626" x2="414.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="626" x2="428.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="626" x2="442.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="626" x2="456.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="608" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="610" x2="414.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="610" x2="428.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="610" x2="442.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="610" x2="456.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="592" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="594" x2="414.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="594" x2="428.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="594" x2="442.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="594" x2="456.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="576" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="578" x2="414.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="578" x2="428.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="578" x2="442.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="578" x2="456.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="560" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="562" x2="414.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="562" x2="428.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="562" x2="442.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="562" x2="456.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="544" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="546" x2="414.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="546" x2="428.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="546" x2="442.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="546" x2="456.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="528" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="530" x2="414.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="530" x2="428.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="530" x2="442.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="530" x2="456.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="400" y="512" width="70" height="14" rx="1.5" fill="#1F3A5F" opacity="0.85"/>
+<line x1="414.0" y1="514" x2="414.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="428.0" y1="514" x2="428.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="442.0" y1="514" x2="442.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="456.0" y1="514" x2="456.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<text x="435.0" y="502" font-size="17" font-weight="900" fill="#1F3A5F" text-anchor="middle">2,000만</text>
+<text x="435.0" y="662" font-size="16" fill="#1C1A17" text-anchor="middle">2017년</text>
+<rect x="560" y="624" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="626" x2="574.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="626" x2="588.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="626" x2="602.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="626" x2="616.0" y2="636" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="608" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="610" x2="574.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="610" x2="588.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="610" x2="602.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="610" x2="616.0" y2="620" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="592" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="594" x2="574.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="594" x2="588.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="594" x2="602.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="594" x2="616.0" y2="604" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="576" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="578" x2="574.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="578" x2="588.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="578" x2="602.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="578" x2="616.0" y2="588" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="560" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="562" x2="574.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="562" x2="588.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="562" x2="602.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="562" x2="616.0" y2="572" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="544" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="546" x2="574.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="546" x2="588.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="546" x2="602.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="546" x2="616.0" y2="556" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="528" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="530" x2="574.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="530" x2="588.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="530" x2="602.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="530" x2="616.0" y2="540" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="512" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="514" x2="574.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="514" x2="588.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="514" x2="602.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="514" x2="616.0" y2="524" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="496" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="498" x2="574.0" y2="508" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="498" x2="588.0" y2="508" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="498" x2="602.0" y2="508" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="498" x2="616.0" y2="508" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<rect x="560" y="480" width="70" height="14" rx="1.5" fill="#C8372D" opacity="1"/>
+<line x1="574.0" y1="482" x2="574.0" y2="492" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="588.0" y1="482" x2="588.0" y2="492" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="602.0" y1="482" x2="602.0" y2="492" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<line x1="616.0" y1="482" x2="616.0" y2="492" stroke="#fff" stroke-width=".8" opacity=".6"/>
+<text x="595.0" y="470" font-size="17" font-weight="900" fill="#C8372D" text-anchor="middle">2,500만</text>
+<text x="595.0" y="662" font-size="16" fill="#1C1A17" text-anchor="middle">2026년</text>
+<line x1="60" y1="640" x2="660" y2="640" stroke="#1C1A17" stroke-width="1.5"/>
+<text x="36" y="688" font-size="13" fill="#6B655C">출처: 해양수산부·부산항만공사 보도자료(2026-12-16), 상자 길이 6.096m는 e-나라지표. 계산: Nova 편집부</text>
+</svg>
