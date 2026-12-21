@@ -272,6 +272,12 @@ body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2
 .details{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:18px 0}
 .dt{border:1.5px solid var(--ink);background:var(--paper2)}
 /* 2026-12-21 예술 '놀이' 블록(편집인: 서아가 예술이 재미없대요 → 읽기 대신 놀기) */
+.pair{border:2px solid var(--ink);border-radius:14px;background:#FFF7E8;padding:14px 16px;margin:22px 0 8px;column-span:all}
+.pair .pr-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:900 15px 'Noto Sans KR';margin-bottom:6px}
+.pair .pr-h i{font-style:normal;white-space:nowrap;background:#E5483A;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.pair .pr-k{font-size:12.5px;color:#888;font-weight:700}
+.pair .pr-t{font:900 17px/1.45 'Noto Sans KR';margin:2px 0 4px}
+.pair .pr-w{font-size:15px;line-height:1.6;margin:0 0 10px}
 .play{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:14px;border-radius:14px;column-span:all;break-inside:avoid}
 .play .ph{display:flex;align-items:center;gap:8px;font-family:'Noto Sans KR';font-weight:900;font-size:17px;margin-bottom:6px}
 .play .ph{flex-wrap:wrap}
@@ -1100,6 +1106,13 @@ function reactHtml(id){
   return `<div class="react">이 기사 어땠나요? <button class="rb ${r==="like"?"on":""}" data-id="${id}" data-r="like">좋아요</button><button class="rb dis ${r==="dislike"?"on":""}" data-id="${id}" data-r="dislike">별로예요</button></div>`;
 }
 let figNo = 0;
+/* ---------- 2026-12-21 사회·사람 짝꿍 기사: 사회 이슈 ↔ 그 행동 뒤의 사람 마음(편집인 결정) ----------
+   원고에 "pair": {"id": "people_a", "why": "한 줄"} → 기사 끝에 짝꿍 상자와 '읽으러 가기'. 양쪽 원고에 서로 적어요. */
+function pairHtml(id){
+  const P = (A[id] || {}).pair; if (!P || !A[P.id]) return "";
+  const b = A[P.id], side = (A[id].section === "people") ? "이 마음이 실제로 보인 이번 주 일" : "이 일 뒤에 숨은 사람의 마음";
+  return `<div class="pair"><div class="pr-h"><i>짝꿍 기사</i>${esc(side)}</div><div class="pr-k">${esc(b.kicker || b.section || "")}</div><div class="pr-t">${esc(b.title)}</div>${P.why ? `<p class="pr-w">${esc(P.why)}</p>` : ""}<button class="go pair-go" data-to="${esc(P.id)}">짝꿍 기사 읽으러 가기 →</button></div>`;
+}
 function articleHtml(id){
   const a = A[id]; if (!a) return "";
   figNo++;
@@ -1113,6 +1126,7 @@ function articleHtml(id){
     ${figHtml(id, figNo)}
     ${(a.terms&&a.terms.length)?`<div class="howto">밑줄 친 <span>낱말</span>을 누르면 뜻이 나와요.</div>`:""}
     <div class="body ${long?"cols":""}">${bodyHtml(a.body, termCtx(a), id, figNo)}</div>
+    ${pairHtml(id)}
     ${termsHtml(a.terms)}
     ${endHtml(id)}
     ${rateHtml(id)}
@@ -1285,6 +1299,7 @@ function markTabs(){
 }
 function bindArticleBits(root){
   bindPlays(root);
+  root.querySelectorAll(".pair-go").forEach(b => b.onclick = () => { const to = b.dataset.to, sec = DATA.sections.find(x => (x.items || []).includes(to)); if (!sec) return; log("pair", {from: b.closest("article").id, to}); go(sec.id, true); setTimeout(() => { const a = document.getElementById("a-" + to); a && a.scrollIntoView({block: "start"}); }, 80); });
   root.querySelectorAll(".kbtn").forEach(b => b.onclick = () => { const el = $("#ko-" + b.dataset.k); const on = !el.classList.contains("on"); el.classList.toggle("on", on); b.classList.toggle("on", on); });
   root.querySelectorAll(".rb").forEach(b => b.onclick = () => {
     const id = b.dataset.id, r = b.dataset.r; S.reactions[id] = S.reactions[id] === r ? null : r; save();
