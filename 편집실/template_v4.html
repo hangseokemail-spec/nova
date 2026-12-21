@@ -271,6 +271,44 @@ body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2
 .artimg .zoomhint{font-family:'Noto Sans KR';font-size:12px;color:var(--red);margin-top:3px}
 .details{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:18px 0}
 .dt{border:1.5px solid var(--ink);background:var(--paper2)}
+/* 2026-12-21 예술 '놀이' 블록(편집인: 서아가 예술이 재미없대요 → 읽기 대신 놀기) */
+.play{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:14px;border-radius:14px;column-span:all;break-inside:avoid}
+.play .ph{display:flex;align-items:center;gap:8px;font-family:'Noto Sans KR';font-weight:900;font-size:17px;margin-bottom:6px}
+.play .ph{flex-wrap:wrap}
+.play .ph i{white-space:nowrap;flex:none;font-style:normal;background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.play .pd{font-size:15px;line-height:1.6;margin:0 0 10px}
+.play .stage{position:relative;max-width:640px;margin:0 auto;user-select:none;-webkit-user-select:none}
+.play .stage img{width:100%;display:block;border:1px solid var(--ink);background:#fff;border-radius:6px}
+.play .stage.hide img{filter:blur(22px) brightness(1.1)}
+.play .cd{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:900;font-family:'Noto Sans KR'}
+.play .pbtn{font:inherit;font-weight:800;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:8px 16px;margin:8px 6px 0 0;cursor:pointer;min-height:40px}
+.play .pbtn.main{background:var(--ink);color:#fff}
+.play .pq{margin:12px 0 0}
+.play .pq b{display:block;margin-bottom:6px}
+.play .opt{font:inherit;border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:7px 14px;margin:0 6px 6px 0;cursor:pointer;min-height:40px}
+.play .opt.ok{background:#DDF2D8}.play .opt.no{background:#F7DCDC;text-decoration:line-through}
+.play .why{font-size:14.5px;line-height:1.6;color:#555;margin:2px 0 8px}
+.play .score{font-family:'Noto Sans KR';font-weight:900;margin-top:10px}
+.play .box2{position:absolute;border:3px solid #E5483A;border-radius:10px;box-shadow:0 0 0 2px #fff;pointer-events:none;animation:ppop .25s ease-out}
+.play .miss{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px dashed #999;pointer-events:none;animation:pfade 1s forwards}
+@keyframes ppop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes pfade{to{opacity:0}}
+@media (prefers-reduced-motion: reduce){.play .box2,.play .miss{animation:none}}
+.play .zoomwrap{overflow:auto;-webkit-overflow-scrolling:touch;max-width:640px;margin:0 auto}
+.play .zoomwrap.big .stage{width:200%;max-width:none}
+.play .pcap{font-size:12.5px;color:#666;text-align:center;margin:6px auto 0;max-width:640px}
+.play .chk{list-style:none;padding:0;margin:10px 0 0}
+.play .chk li{padding:4px 0;font-size:15.5px}
+.play .chk li.got{color:#2F7A33;font-weight:800}
+.play .chk li .nt{display:block;font-weight:400;color:#555;font-size:14.5px}
+.play .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:900px;margin:0 auto}
+@media (max-width:640px){.play .two{grid-template-columns:1fr}}
+.play .two .lab{font-family:'Noto Sans KR';font-weight:900;font-size:13.5px;margin:0 0 4px}
+.play .bub{position:absolute;transform:translate(-50%,-100%);background:#fff;border:2px solid var(--ink);border-radius:16px;padding:6px 12px;font-family:'Noto Sans KR';font-weight:800;font-size:15px;max-width:70%;text-align:center;pointer-events:none}
+.play .bub:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.play input.say{font:inherit;width:100%;max-width:640px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:10px;padding:9px 12px;margin-top:10px}
+.play .ex{font-size:14px;color:#666;margin-top:6px}
+
 .dt img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#E9E2D2;border-bottom:1px solid var(--ink)}
 .dt .dl{font-family:'Noto Sans KR';font-weight:900;font-size:14px;padding:7px 10px 0}
 .dt .dl i{font-style:normal;color:#fff;background:var(--red);display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;margin-right:6px;font-size:12px}
@@ -1022,6 +1060,7 @@ function bodyHtml(bs, ctx, id, figN){
     if (b.t === "sim") { const sm = SIMS[b.x || "kakeya"]; try { return sm ? sm[0]() : ""; } catch(e) { console.warn(e); return ""; } }
     if (b.t === "art") return artImgHtml(id, b.i || 0);
     if (b.t === "details") return detailsHtml(id);
+    if (b.t === "play") return playHtml(id, b.k || 0);
     return "";
   }).join("");
   return out + (figN ? figsAt(id, figN, "") : "");
@@ -1225,6 +1264,7 @@ function markTabs(){
   SECS.forEach(s => { const ids = sectionIds(s); const b = $(`.tab[data-s="${s.id}"]`); if (b) b.classList.toggle("done", ids.length > 0 && ids.every(isRead)); });
 }
 function bindArticleBits(root){
+  bindPlays(root);
   root.querySelectorAll(".kbtn").forEach(b => b.onclick = () => { const el = $("#ko-" + b.dataset.k); const on = !el.classList.contains("on"); el.classList.toggle("on", on); b.classList.toggle("on", on); });
   root.querySelectorAll(".rb").forEach(b => b.onclick = () => {
     const id = b.dataset.id, r = b.dataset.r; S.reactions[id] = S.reactions[id] === r ? null : r; save();
@@ -1385,6 +1425,72 @@ function artImgHtml(id, i){
   const src = (DATA.images||{})[id + "_" + i]; if (!src) return "";
   return `<div class="artimg"><img src="${src}" alt="${esc(w.title)}">
     <div class="cap"><b>${esc(w.artist)}, 「${esc(w.title)}」</b>${w.year?" · "+esc(w.year):""}${w.medium?" · "+esc(w.medium):""}${w.size?" · "+esc(w.size):""}${w.owner?" · "+esc(w.owner)+" 소장":""}<br>이미지: 위키미디어 공용(퍼블릭 도메인)</div></div>`;
+}
+/* ---------- 2026-12-21 예술 놀이: look(30초 보고 맞히기) · find(숨은 것 찾기) · diff(틀린 그림 찾기) · talk(말풍선 달기) ---------- */
+const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기"};
+function playImg(id, P){ return (DATA.images||{})[id + "_" + (P.art || 0)] || ""; }
+function playHtml(id, k){
+  const P = ((A[id] || {}).plays || [])[k]; if (!P) return "";
+  const src = playImg(id, P); if (!src) return "";
+  const w = (A[id].artworks || [])[P.art || 0] || {}, cap = k === 0 && w.title ? `<div class="pcap">${esc(w.artist || "")}, 「${esc(w.title)}」${w.year ? " · " + esc(w.year) : ""}${w.owner ? " · " + esc(w.owner) + " 소장" : ""} · 이미지: 위키미디어 공용(퍼블릭 도메인)</div>` : "";
+  const pid = `${id}-p${k}`, hd = `<div class="ph"><i>${esc(PLAY_NAME[P.type] || "놀이")}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}`;
+  if (P.type === "look") return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="stage"><img src="${src}" alt="관찰할 그림"><div class="cd" hidden></div></div>${cap}<button class="pbtn main" data-act="start">${P.sec || 30}초 동안 보기 시작</button><div class="pqs"></div></div>`;
+  if (P.type === "find") return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="zoomwrap"><div class="stage tap"><img src="${src}" alt="숨은 것을 찾을 그림"></div></div>${cap}<button class="pbtn" data-act="zoom">그림 크게 보기</button><ul class="chk">${P.items.map((it, j) => `<li data-j="${j}">○ ${esc(it.label)}<span class="nt" hidden>${esc(it.note || "")}</span></li>`).join("")}</ul><div class="score"></div><button class="pbtn" data-act="show">모르겠어요, 알려 주세요</button></div>`;
+  if (P.type === "diff") { const s2 = (DATA.images||{})[id + "_diff" + k]; if (!s2) return "";
+    return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="two"><div><div class="lab">원래 그림</div><div class="stage tap"><img src="${src}" alt="원래 그림"></div></div><div><div class="lab">달라진 그림</div><div class="stage tap"><img src="${s2}" alt="달라진 그림"></div></div></div><div class="score"></div><button class="pbtn" data-act="show">모르겠어요, 알려 주세요</button></div>`; }
+  if (P.type === "talk") return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="stage"><img src="${src}" alt="말풍선을 달 그림"><div class="bub" style="left:${P.x*100}%;top:${P.y*100}%">${esc(P.placeholder || "…")}</div></div><input class="say" maxlength="40" placeholder="${esc(P.prompt || "뭐라고 말할까요?")}"><div class="ex">${(P.examples||[]).length ? "예: " + P.examples.map(esc).join(" · ") : ""}</div></div>`;
+  return "";
+}
+function playState(pid){ S.play = S.play || {}; return S.play[IKEY + ":" + pid] = S.play[IKEY + ":" + pid] || {}; }
+function playMark(stage, it){ const d = document.createElement("div"); d.className = "box2"; Object.assign(d.style, {left: it.x*100 + "%", top: it.y*100 + "%", width: it.w*100 + "%", height: it.h*100 + "%"}); stage.appendChild(d); }
+function playPos(e, stage){ const r = stage.getBoundingClientRect(); return {x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height}; }
+function bindPlays(root){
+  root.querySelectorAll(".play[data-play]").forEach(el => { if (el.dataset.bound) return; el.dataset.bound = 1;
+    const id = el.dataset.id, k = +el.dataset.k, P = A[id].plays[k], pid = el.dataset.play, st = playState(pid);
+    try {
+    if (P.type === "look") {
+      const stage = el.querySelector(".stage"), cd = el.querySelector(".cd"), btn = el.querySelector("[data-act=start]"), qs = el.querySelector(".pqs");
+      let timer = null;
+      const ask = () => { stage.classList.add("hide"); btn.hidden = true; cd.hidden = true; let right = 0, done = 0;
+        qs.innerHTML = P.qs.map((q, j) => `<div class="pq" data-j="${j}"><b>${j+1}. ${esc(q.q)}</b>${q.opts.map((o, m) => `<button class="opt" data-m="${m}">${esc(o)}</button>`).join("")}<div class="why" hidden>${esc(q.why || "")}</div></div>`).join("") + `<div class="score"></div>`;
+        qs.querySelectorAll(".pq").forEach(qd => qd.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+          if (qd.dataset.done) return; qd.dataset.done = 1; const q = P.qs[+qd.dataset.j], ok = +b.dataset.m === q.a; done++; if (ok) right++;
+          b.classList.add(ok ? "ok" : "no"); if (!ok) qd.querySelectorAll(".opt")[q.a].classList.add("ok"); qd.querySelector(".why").hidden = false;
+          if (done === P.qs.length) { stage.classList.remove("hide"); qs.querySelector(".score").textContent = `${P.qs.length}문제 가운데 ${right}개 맞혔어요! 그림을 다시 보며 확인해 보세요.`;
+            st.look = Math.max(st.look || 0, right); st.done = 1; save(); log("play", {id, type: "look", right}); }
+        })); };
+      btn.onclick = () => { let t = P.sec || 30; cd.hidden = false; cd.textContent = t + "초"; btn.textContent = "다 봤어요, 문제 풀기"; btn.onclick = () => { clearInterval(timer); ask(); };
+        timer = setInterval(() => { t--; cd.textContent = t + "초"; if (t <= 0) { clearInterval(timer); ask(); } }, 1000); };
+    }
+    if (P.type === "find") {
+      const stage = el.querySelector(".stage"), score = el.querySelector(".score"), got = new Set(st.got || []);
+      const mark = j => { got.add(j); const li = el.querySelector(`.chk li[data-j="${j}"]`); li.classList.add("got"); li.firstChild.textContent = "✓ " + P.items[j].label; li.querySelector(".nt").hidden = false; playMark(stage, P.items[j]);
+        score.textContent = got.size === P.items.length ? `모두 찾았어요! (${got.size}/${P.items.length})` : `${got.size}/${P.items.length} 찾았어요`; st.got = [...got]; if (got.size === P.items.length) st.done = 1; save(); };
+      [...got].forEach(mark);
+      stage.addEventListener("click", e => { const p = playPos(e, stage); const pad = 0.03;
+        const j = P.items.findIndex((it, j) => !got.has(j) && p.x >= it.x - pad && p.x <= it.x + it.w + pad && p.y >= it.y - pad && p.y <= it.y + it.h + pad);
+        if (j >= 0) { mark(j); log("play", {id, type: "find", n: got.size}); } else { const m = document.createElement("div"); m.className = "miss"; m.style.left = p.x*100 + "%"; m.style.top = p.y*100 + "%"; stage.appendChild(m); setTimeout(() => m.remove(), 1000); } });
+      el.querySelector("[data-act=show]").onclick = () => P.items.forEach((it, j) => { if (!got.has(j)) mark(j); });
+      const zb = el.querySelector("[data-act=zoom]"), zw = el.querySelector(".zoomwrap"); zb.onclick = () => { const on = zw.classList.toggle("big"); zb.textContent = on ? "원래 크기로" : "그림 크게 보기"; };
+    }
+    if (P.type === "diff") {
+      const stages = [...el.querySelectorAll(".stage")], score = el.querySelector(".score"), got = new Set(st.got || []);
+      const asp = () => { const im = stages[0].querySelector("img"); return (im.naturalHeight && im.naturalWidth) ? im.naturalHeight / im.naturalWidth : 1; };   // r은 그림 너비 기준
+      const mark = j => { got.add(j); const sp = P.spots[j], ry = sp.r * (sp.ar || 1) / asp(); stages.forEach(sg => playMark(sg, {x: sp.x - sp.r, y: sp.y - ry, w: sp.r * 2, h: ry * 2}));
+        score.textContent = got.size === P.spots.length ? `${P.spots.length}곳을 모두 찾았어요!` : `${got.size}/${P.spots.length} 찾았어요`; st.got = [...got]; if (got.size === P.spots.length) st.done = 1; save(); };
+      const im0 = stages[0].querySelector("img"); if (im0.complete) [...got].forEach(mark); else im0.addEventListener("load", () => [...got].forEach(mark), {once: true});
+      stages.forEach(sg => sg.addEventListener("click", e => { const p = playPos(e, sg);
+        const j = P.spots.findIndex((sp, j) => !got.has(j) && Math.hypot(p.x - sp.x, (p.y - sp.y) * asp() / (sp.ar || 1)) <= sp.r + 0.03);
+        if (j >= 0) { mark(j); log("play", {id, type: "diff", n: got.size}); } else { const m = document.createElement("div"); m.className = "miss"; m.style.left = p.x*100 + "%"; m.style.top = p.y*100 + "%"; sg.appendChild(m); setTimeout(() => m.remove(), 1000); } }));
+      el.querySelector("[data-act=show]").onclick = () => P.spots.forEach((sp, j) => { if (!got.has(j)) mark(j); });
+    }
+    if (P.type === "talk") {
+      const inp = el.querySelector("input.say"), bub = el.querySelector(".bub");
+      if (st.say) { inp.value = st.say; bub.textContent = st.say; }
+      inp.addEventListener("input", () => { const v = inp.value.trim(); bub.textContent = v || P.placeholder || "…"; st.say = v; st.done = v ? 1 : 0; save(); });
+    }
+    } catch(e) { console.error("놀이 오류", pid, e); }
+  });
 }
 function detailsHtml(id){
   const a = A[id], ds = a.details || [];

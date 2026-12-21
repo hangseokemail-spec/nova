@@ -259,6 +259,28 @@ def save_img(im, name, maxw):
     im = im.convert("RGB")
     if im.width > maxw: im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
     p = os.path.join(IMG_OUT, name); im.save(p, quality=80, optimize=True); return p
+def make_diff(im, spots):
+    """틀린 그림 만들기. spot: x,y(가운데, 0~1), r(반지름, 그림 너비 기준), ar(세로/가로 비, 기본 1), op:
+       copy  = dx,dy(그림 비율)만큼 떨어진 곳을 가져와 덮어요(무엇을 지우거나 하나 더 그릴 때)
+       mirror= 그 동그라미 안을 좌우로 뒤집어요   color = 색을 바꿔요(hue: 0~360 돌리기, 기본 120 / sat: 진하게 더할 값, 기본 0)"""
+    from PIL import ImageDraw, ImageFilter
+    out = im.convert("RGB").copy(); W, H = out.size
+    for sp in spots:
+        cx, cy, r = sp["x"] * W, sp["y"] * H, sp["r"] * W; ry = r * sp.get("ar", 1)
+        box = (round(cx - r), round(cy - ry), round(cx + r), round(cy + ry))
+        op = sp.get("op", "color")
+        if op == "copy":
+            dx, dy = round(sp.get("dx", 0.15) * W), round(sp.get("dy", 0) * H)
+            patch = im.convert("RGB").crop((box[0] + dx, box[1] + dy, box[2] + dx, box[3] + dy))
+        elif op == "mirror":
+            patch = out.crop(box).transpose(Image.FLIP_LEFT_RIGHT)
+        else:
+            hsv = out.crop(box).convert("HSV"); h, s_, v = hsv.split()
+            h = h.point(lambda t: (t + round(sp.get("hue", 120) * 255 / 360)) % 256); s_ = s_.point(lambda t: min(255, t + int(sp.get("sat", 0))))
+            patch = Image.merge("HSV", (h, s_, v)).convert("RGB")
+        mask = Image.new("L", patch.size, 0); ImageDraw.Draw(mask).ellipse((0, 0, patch.size[0] - 1, patch.size[1] - 1), fill=255)
+        out.paste(patch, box[:2], mask.filter(ImageFilter.GaussianBlur(max(1, r / 10))))
+    return out
 # 작품 그림(예술 두 편 모두): 기자가 받아 둔 1920px 축소본을 먼저 쓰고, 없으면 위키미디어에서 받음
 ART_LOCAL = {("art", 0): "art_0.jpg", ("art2", 0): "art_1.jpg"}
 os.makedirs(os.path.join(ID, "img_src"), exist_ok=True)   # 받은 작품 그림을 둘 곳(없으면 curl이 저장하지 못해요)
@@ -276,6 +298,10 @@ for aid in ("art", "art2"):
                 x, y, ww, hh = [float(dt[z]) for z in ("x", "y", "w", "h")]
                 box = (round(x*im.width), round(y*im.height), round(min(1, x+ww)*im.width), round(min(1, y+hh)*im.height))
                 IMAGES[f"{aid}_d{d}"] = save_img(im.crop(box), f"{PFX}{aid}_d{d}.jpg", 560)
+        # 2026-12-21 예술 놀이 '틀린 그림 찾기'(plays type diff): 원래 그림에서 바꾼 그림을 조립 때 만들어요
+        for pk, P in enumerate(a.get("plays", [])):
+            if P.get("type") == "diff" and int(P.get("art", 0)) == k:
+                IMAGES[f"{aid}_diff{pk}"] = save_img(make_diff(im, P.get("spots", [])), f"{PFX}{aid}_diff{pk}.jpg", 1200)
 # 기사 일러스트(figs의 img): issues/<날짜>/img/ 에서 이름으로 찾음. 없으면 img를 빼서 SVG 도판이나 빈자리로 돌아감
 IMGD = os.path.join(ID, "img")
 def find_src(key):
