@@ -50,8 +50,9 @@ D1 = json.load(open(os.path.join(SITE, "editions", "2026-11-17.json"), encoding=
 IDX = json.load(open(os.path.join(SITE, "editions", "index.json"), encoding="utf-8"))
 for x in IDX["issues"]: x["publishAt"] = "2026-11-01T00:00:00+09:00"   # 시험용: 모든 호가 공개된 것처럼
 
-async def new_page(br, vp, ask_url=None, clock=False, idx=None, tz=None, ls=None, touch=False):
+async def new_page(br, vp, ask_url=None, clock=False, idx=None, tz=None, ls=None, touch=False, story=False):
     ctx = await br.new_context(viewport=vp, device_scale_factor=2 if vp["width"] < 500 else 1, **({"timezone_id": tz} if tz else {}), **({"has_touch": True, "is_mobile": True} if touch else {}))
+    if not story: await ctx.add_init_script("window.__NOVA_STORY_OFF = true;")   # 2026-12-21 이야기 고르기: 다른 시험은 두 이야기를 한꺼번에 봐요(test_story가 따로 시험)
     if ls is not None:   # 시험용 기기 기록(localStorage)을 미리 넣어 둠
         await ctx.add_init_script("try { if (!sessionStorage.getItem('__ls')) { localStorage.setItem('nova-1', " + json.dumps(json.dumps(ls, ensure_ascii=False)) + "); sessionStorage.setItem('__ls', '1'); } } catch(e) {}")
     pg = await ctx.new_page()
@@ -1183,6 +1184,29 @@ async def test_socrates(br, vp, name):
             ok(f"[{name}] 물어보세요: 말하기 그림 아이콘, 말로 물으면 저절로 보내 답, 2000자까지", icon and "반짝반짝" in qv and len(ans) > 10 and mx == "2000", f"{icon} {qv!r} {ans[:30]!r} {mx}")
         await ctx.close()
 
+async def test_story(br, vp, name):
+    """2026-12-21 이야기 고르기: 이야기가 둘인 탭은 ①② 고르기 줄, 하나만 보이고, 누르면 바뀌고 위로 올라와요."""
+    ctx, pg, errs = await new_page(br, vp, story=True)
+    await pg.goto(BASE + "?d=" + CUR + "#art"); await pg.wait_for_selector(".story-sw")
+    vis = await pg.evaluate("[...document.querySelectorAll('article.art')].filter(a=>getComputedStyle(a).display!='none').length")
+    ok(f"[{name}] 이야기 고르기: 예술 탭에 고르기 줄·한 편만 보임", vis == 1, str(vis))
+    await pg.mouse.wheel(0, 2500); await pg.wait_for_timeout(200)
+    await pg.locator(".story-sw .st-b").nth(1).click(); await pg.wait_for_timeout(200)
+    y = await pg.evaluate("scrollY"); on = await pg.evaluate("document.querySelector('.st-b.on').dataset.story")
+    ok(f"[{name}] 이야기 고르기: ② 누르면 바뀌고 위로 올라옴", on == "art2" and y < 400, f"{on} scrollY {y}")
+    await pg.locator(".story-nx:not(.story-off) .st-go").first.click(); await pg.wait_for_timeout(150)
+    on = await pg.evaluate("document.querySelector('.st-b.on').dataset.story")
+    ok(f"[{name}] 이야기 고르기: 끝의 '앞 이야기' 단추", on == "art", on)
+    bad = []
+    for t in ["science", "society", "math", "economy", "people", "mind", "comic"]:
+        await pg.evaluate("t=>document.querySelector(`.tab[data-s=${t}]`).click()", t); await pg.wait_for_timeout(150)
+        n = await pg.locator(".story-sw").count(); v = await pg.evaluate("[...document.querySelectorAll('#page > article.art, #page article.art')].filter(a=>getComputedStyle(a).display!='none').length")
+        ov = await pg.evaluate("document.documentElement.scrollWidth > innerWidth")
+        if n != 1 or v != 1 or ov: bad.append(f"{t}:{n}/{v}/{ov}")
+    ok(f"[{name}] 이야기 고르기: 두 편 탭 모두 한 편씩·넘침 없음", not bad, ", ".join(bad))
+    ok(f"[{name}] 이야기 고르기 콘솔 오류 없음", not errs, "; ".join(errs[:3]))
+    await ctx.close()
+
 async def test_mascot_trait(br, vp, name):
     # 성격 있는 그림 친구(2026-11-27): 몰리(수줍음)·몽글(다정한 응원)·탕탕(넘치는 에너지)
     ctx, pg, errs = await new_page(br, vp, clock=True)
@@ -1261,6 +1285,7 @@ async def main():
                 await test_mascot_trait(br, vp, name)
                 await test_socrates_cur(br, vp, name)
                 await test_socrates(br, vp, name)
+                await test_story(br, vp, name)
             await test_figimg(br)
             await test_inline(br)
             await br.close()
