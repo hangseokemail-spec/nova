@@ -297,6 +297,21 @@ body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2
 .play .zoomwrap{overflow:auto;-webkit-overflow-scrolling:touch;max-width:640px;margin:0 auto}
 .play .zoomwrap.big .stage{width:200%;max-width:none}
 .play .pcap{font-size:12.5px;color:#666;text-align:center;margin:6px auto 0;max-width:640px}
+.play .fl-wrap{position:relative;max-width:480px;margin:0 auto;aspect-ratio:4/3;border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}
+.play .fl-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.play .fl-ghost{pointer-events:none}
+.play .fl-no{position:absolute;left:8px;top:6px;font:800 12.5px 'Noto Sans KR';color:#888;pointer-events:none}
+.play .fl-tools,.play .fl-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;margin-top:8px}
+.play .fl-pen{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);cursor:pointer}
+.play .fl-pen.on{box-shadow:0 0 0 3px var(--ink)}
+.play .fl-er.on{background:var(--ink);color:#fff}
+.play .fl-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;justify-content:center;flex-wrap:wrap}
+.play .fl-th{position:relative;border:1.5px solid #bbb;border-radius:6px;background:#fff;padding:0;cursor:pointer;width:68px;height:51px}
+.play .fl-th canvas{width:100%;height:100%;display:block}
+.play .fl-th b{position:absolute;left:3px;top:1px;font-size:11px;color:#888}
+.play .fl-th.on{border:2.5px solid #E5483A}
+.play .fl-sp{font-size:14px;display:flex;align-items:center;gap:4px}
+.play .fl-tips{font-size:14.5px;line-height:1.6;margin:8px 0 0;padding-left:20px}
 .play .chk{list-style:none;padding:0;margin:10px 0 0}
 .play .chk li{padding:4px 0;font-size:15.5px}
 .play .chk li.got{color:#2F7A33;font-weight:800}
@@ -1427,10 +1442,11 @@ function artImgHtml(id, i){
     <div class="cap"><b>${esc(w.artist)}, 「${esc(w.title)}」</b>${w.year?" · "+esc(w.year):""}${w.medium?" · "+esc(w.medium):""}${w.size?" · "+esc(w.size):""}${w.owner?" · "+esc(w.owner)+" 소장":""}<br>이미지: 위키미디어 공용(퍼블릭 도메인)</div></div>`;
 }
 /* ---------- 2026-12-21 예술 놀이: look(30초 보고 맞히기) · find(숨은 것 찾기) · diff(틀린 그림 찾기) · talk(말풍선 달기) ---------- */
-const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기"};
+const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기", flip: "움직이는 그림 만들기"};
 function playImg(id, P){ return (DATA.images||{})[id + "_" + (P.art || 0)] || ""; }
 function playHtml(id, k){
   const P = ((A[id] || {}).plays || [])[k]; if (!P) return "";
+  if (P.type === "flip") return flipHtml(id, k, P);
   const src = playImg(id, P); if (!src) return "";
   const w = (A[id].artworks || [])[P.art || 0] || {}, cap = k === 0 && w.title ? `<div class="pcap">${esc(w.artist || "")}, 「${esc(w.title)}」${w.year ? " · " + esc(w.year) : ""}${w.owner ? " · " + esc(w.owner) + " 소장" : ""} · 이미지: 위키미디어 공용(퍼블릭 도메인)</div>` : "";
   const pid = `${id}-p${k}`, hd = `<div class="ph"><i>${esc(PLAY_NAME[P.type] || "놀이")}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}`;
@@ -1440,6 +1456,54 @@ function playHtml(id, k){
     return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="two"><div><div class="lab">원래 그림</div><div class="stage tap"><img src="${src}" alt="원래 그림"></div></div><div><div class="lab">달라진 그림</div><div class="stage tap"><img src="${s2}" alt="달라진 그림"></div></div></div><div class="score"></div><button class="pbtn" data-act="show">모르겠어요, 알려 주세요</button></div>`; }
   if (P.type === "talk") return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="stage"><img src="${src}" alt="말풍선을 달 그림"><div class="bub" style="left:${P.x*100}%;top:${P.y*100}%">${esc(P.placeholder || "…")}</div></div><input class="say" maxlength="40" placeholder="${esc(P.prompt || "뭐라고 말할까요?")}"><div class="ex">${(P.examples||[]).length ? "예: " + P.examples.map(esc).join(" · ") : ""}</div></div>`;
   return "";
+}
+/* ---------- 2026-12-21 flip: 직접 그려 움직이는 그림(플립북) — 애니메이션 원리 ---------- */
+const FLIP_W = 320, FLIP_H = 240;
+function flipHtml(id, k, P){
+  const n = P.frames || 6, pid = `${id}-p${k}`;
+  return `<div class="play flip" data-play="${pid}" data-id="${id}" data-k="${k}"><div class="ph"><i>${PLAY_NAME.flip}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}
+    <div class="fl-wrap"><canvas class="fl-ghost" width="${FLIP_W}" height="${FLIP_H}"></canvas><canvas class="fl-cv" width="${FLIP_W}" height="${FLIP_H}" aria-label="그림판"></canvas><div class="fl-no"></div></div>
+    <div class="fl-tools">${["#2B2B2B", "#E5483A", "#2F6FD6", "#2F9A4A"].map((c, i) => `<button class="fl-pen${i ? "" : " on"}" data-c="${c}" style="background:${c}" aria-label="펜 색"></button>`).join("")}<button class="pbtn fl-er">지우개</button><button class="pbtn fl-clr">이 장 지우기</button></div>
+    <div class="fl-strip">${Array.from({length: n}, (_, j) => `<button class="fl-th${j ? "" : " on"}" data-j="${j}"><canvas width="80" height="60"></canvas><b>${j+1}</b></button>`).join("")}</div>
+    <div class="fl-ctl"><button class="pbtn main fl-play">▶ 움직여 보기</button>${P.demo ? `<button class="pbtn fl-demo">예시 보기</button>` : ""}<label class="fl-sp">빠르기 <input type="range" min="2" max="12" value="${P.fps || 6}"> <span>${P.fps || 6}</span>장/초</label></div>
+    ${(P.tips || []).length ? `<ul class="fl-tips">${P.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+function flipDemoFrame(g, j, n){   // 공 튀기기 예시: 내려올수록 빨라지고, 바닥에서 납작해졌다가 다시 올라가요
+  const t = j / n, y = 30 + 170 * (1 - Math.pow(2 * Math.abs(t - 0.5), 2)), ground = y > 190;
+  const sx = ground ? 1.35 : 0.9 + 0.1 * Math.abs(t - 0.5) * 2, sy = ground ? 0.65 : 1.1 - 0.1 * Math.abs(t - 0.5) * 2, r = 22;
+  g.clearRect(0, 0, FLIP_W, FLIP_H); g.fillStyle = "#E9E2D2"; g.fillRect(0, 212, FLIP_W, 28);
+  g.save(); g.translate(160, Math.min(y, 212 - r * sy)); g.scale(sx, sy); g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.fillStyle = "#E5483A"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#2B2B2B"; g.stroke(); g.restore();
+}
+function bindFlip(el, id, P, st){
+  const n = P.frames || 6, cv = el.querySelector(".fl-cv"), gh = el.querySelector(".fl-ghost"), g = cv.getContext("2d"), gg = gh.getContext("2d"), no = el.querySelector(".fl-no");
+  st.f = st.f || Array(n).fill(null); let cur = 0, color = "#2B2B2B", erase = false, timer = null, drawing = false, last = null;
+  const loadImg = (url, cb) => { if (!url) return cb(null); const im = new Image(); im.onload = () => cb(im); im.src = url; };
+  const paintTo = (ctx, url, w, h, cb) => { ctx.clearRect(0, 0, w, h); loadImg(url, im => { if (im) ctx.drawImage(im, 0, 0, w, h); cb && cb(); }); };
+  const thumb = j => paintTo(el.querySelector(`.fl-th[data-j="${j}"] canvas`).getContext("2d"), st.f[j], 80, 60);
+  const show = j => { cur = j; el.querySelectorAll(".fl-th").forEach(b => b.classList.toggle("on", +b.dataset.j === j)); no.textContent = `${j+1} / ${n}장`;
+    paintTo(g, st.f[j], FLIP_W, FLIP_H); gh.style.opacity = j ? .28 : 0; paintTo(gg, j ? st.f[j-1] : null, FLIP_W, FLIP_H); };
+  const keep = () => { st.f[cur] = cv.toDataURL("image/png"); st.done = st.f.filter(Boolean).length >= 2 ? 1 : 0; save(); thumb(cur); };
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * FLIP_W / r.width, (e.clientY - r.top) * FLIP_H / r.height]; };
+  cv.style.touchAction = "none";
+  cv.addEventListener("pointerdown", e => { if (timer) return; drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); g.beginPath(); g.arc(last[0], last[1], erase ? 9 : 2, 0, 7); g.fillStyle = color; if (erase) { g.save(); g.globalCompositeOperation = "destination-out"; g.fill(); g.restore(); } else g.fill(); });
+  cv.addEventListener("pointermove", e => { if (!drawing) return; const p = pos(e); g.save(); if (erase) g.globalCompositeOperation = "destination-out"; g.lineWidth = erase ? 18 : 4; g.lineCap = g.lineJoin = "round"; g.strokeStyle = color; g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); g.restore(); last = p; });
+  const up = () => { if (!drawing) return; drawing = false; keep(); };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  el.querySelectorAll(".fl-pen").forEach(b => b.onclick = () => { color = b.dataset.c; erase = false; el.querySelectorAll(".fl-pen,.fl-er").forEach(x => x.classList.remove("on")); b.classList.add("on"); });
+  const er = el.querySelector(".fl-er"); er.onclick = () => { erase = true; el.querySelectorAll(".fl-pen").forEach(x => x.classList.remove("on")); er.classList.add("on"); };
+  el.querySelector(".fl-clr").onclick = () => { g.clearRect(0, 0, FLIP_W, FLIP_H); keep(); };
+  el.querySelectorAll(".fl-th").forEach(b => b.onclick = () => { if (timer) stop(); show(+b.dataset.j); });
+  const sp = el.querySelector(".fl-sp input"), spn = el.querySelector(".fl-sp span"); sp.oninput = () => { spn.textContent = sp.value; if (timer) { stop(); play(); } };
+  const pb = el.querySelector(".fl-play");
+  const stop = () => { clearInterval(timer); timer = null; pb.textContent = "▶ 움직여 보기"; show(cur); };
+  const play = (demo) => { const fr = demo ? null : st.f.map((u, j) => u ? j : -1).filter(j => j >= 0); if (!demo && fr.length < 2) { no.textContent = "두 장 넘게 그려야 움직여요"; return; }
+    gh.style.opacity = 0; pb.textContent = "■ 멈추기"; let i = 0; const ims = [];
+    const tick = () => { if (demo) flipDemoFrame(g, i % 12, 12); else if (ims[i % fr.length]) { g.clearRect(0, 0, FLIP_W, FLIP_H); g.drawImage(ims[i % fr.length], 0, 0); } no.textContent = demo ? "예시: 공 튀기기" : `${fr[i % fr.length] + 1}번째 장`; i++; };
+    if (!demo) fr.forEach((j, m) => loadImg(st.f[j], im => ims[m] = im));
+    timer = setInterval(tick, 1000 / +sp.value); log("play", {id, type: "flip", demo: !!demo}); };
+  pb.onclick = () => timer ? stop() : play(false);
+  const db = el.querySelector(".fl-demo"); if (db) db.onclick = () => { if (timer) stop(); play(true); };
+  for (let j = 0; j < n; j++) thumb(j); show(0);
 }
 function playState(pid){ S.play = S.play || {}; return S.play[IKEY + ":" + pid] = S.play[IKEY + ":" + pid] || {}; }
 function playMark(stage, it){ const d = document.createElement("div"); d.className = "box2"; Object.assign(d.style, {left: it.x*100 + "%", top: it.y*100 + "%", width: it.w*100 + "%", height: it.h*100 + "%"}); stage.appendChild(d); }
@@ -1484,6 +1548,7 @@ function bindPlays(root){
         if (j >= 0) { mark(j); log("play", {id, type: "diff", n: got.size}); } else { const m = document.createElement("div"); m.className = "miss"; m.style.left = p.x*100 + "%"; m.style.top = p.y*100 + "%"; sg.appendChild(m); setTimeout(() => m.remove(), 1000); } }));
       el.querySelector("[data-act=show]").onclick = () => P.spots.forEach((sp, j) => { if (!got.has(j)) mark(j); });
     }
+    if (P.type === "flip") bindFlip(el, id, P, st);
     if (P.type === "talk") {
       const inp = el.querySelector("input.say"), bub = el.querySelector(".bub");
       if (st.say) { inp.value = st.say; bub.textContent = st.say; }
