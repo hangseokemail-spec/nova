@@ -312,6 +312,11 @@ body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2
 .play .fl-th.on{border:2.5px solid #E5483A}
 .play .fl-sp{font-size:14px;display:flex;align-items:center;gap:4px}
 .play .fl-tips{font-size:14.5px;line-height:1.6;margin:8px 0 0;padding-left:20px}
+.play .cm-side canvas{width:100%;display:block;background:#fff;border:1.5px solid var(--ink);border-radius:10px}
+.play.cmp .two{max-width:640px;grid-template-columns:1fr 1fr!important}
+.play .cm-slow.on,.play .cm-trail.on{background:var(--ink);color:#fff}
+.play .cm-pts{font-size:15px;line-height:1.65;margin:10px 0 0;padding-left:20px}
+.play .cm-pts li{margin-bottom:4px}
 .play .chk{list-style:none;padding:0;margin:10px 0 0}
 .play .chk li{padding:4px 0;font-size:15.5px}
 .play .chk li.got{color:#2F7A33;font-weight:800}
@@ -1442,11 +1447,12 @@ function artImgHtml(id, i){
     <div class="cap"><b>${esc(w.artist)}, 「${esc(w.title)}」</b>${w.year?" · "+esc(w.year):""}${w.medium?" · "+esc(w.medium):""}${w.size?" · "+esc(w.size):""}${w.owner?" · "+esc(w.owner)+" 소장":""}<br>이미지: 위키미디어 공용(퍼블릭 도메인)</div></div>`;
 }
 /* ---------- 2026-12-21 예술 놀이: look(30초 보고 맞히기) · find(숨은 것 찾기) · diff(틀린 그림 찾기) · talk(말풍선 달기) ---------- */
-const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기", flip: "움직이는 그림 만들기"};
+const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기", flip: "움직이는 그림 만들기", compare: "애니메이터의 비밀"};
 function playImg(id, P){ return (DATA.images||{})[id + "_" + (P.art || 0)] || ""; }
 function playHtml(id, k){
   const P = ((A[id] || {}).plays || [])[k]; if (!P) return "";
   if (P.type === "flip") return flipHtml(id, k, P);
+  if (P.type === "compare") return cmpHtml(id, k, P);
   const src = playImg(id, P); if (!src) return "";
   const w = (A[id].artworks || [])[P.art || 0] || {}, cap = k === 0 && w.title ? `<div class="pcap">${esc(w.artist || "")}, 「${esc(w.title)}」${w.year ? " · " + esc(w.year) : ""}${w.owner ? " · " + esc(w.owner) + " 소장" : ""} · 이미지: 위키미디어 공용(퍼블릭 도메인)</div>` : "";
   const pid = `${id}-p${k}`, hd = `<div class="ph"><i>${esc(PLAY_NAME[P.type] || "놀이")}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}`;
@@ -1456,6 +1462,68 @@ function playHtml(id, k){
     return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="two"><div><div class="lab">원래 그림</div><div class="stage tap"><img src="${src}" alt="원래 그림"></div></div><div><div class="lab">달라진 그림</div><div class="stage tap"><img src="${s2}" alt="달라진 그림"></div></div></div><div class="score"></div><button class="pbtn" data-act="show">모르겠어요, 알려 주세요</button></div>`; }
   if (P.type === "talk") return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="stage"><img src="${src}" alt="말풍선을 달 그림"><div class="bub" style="left:${P.x*100}%;top:${P.y*100}%">${esc(P.placeholder || "…")}</div></div><input class="say" maxlength="40" placeholder="${esc(P.prompt || "뭐라고 말할까요?")}"><div class="ex">${(P.examples||[]).length ? "예: " + P.examples.map(esc).join(" · ") : ""}</div></div>`;
   return "";
+}
+/* ---------- 2026-12-21 compare: 애니메이터가 쓰는 원리를 '그냥' vs '애니메이터처럼' 나란히 움직여 보여 줘요 ---------- */
+const CMP_W = 240, CMP_H = 200, CMP_T = 2.0;   // 한 바퀴 2초
+function cmpHtml(id, k, P){
+  const pid = `${id}-p${k}`, side = (lab, w) => `<div class="cm-side"><div class="lab">${esc(lab)}</div><canvas class="cm-cv" data-w="${w}" width="${CMP_W}" height="${CMP_H}"></canvas></div>`;
+  return `<div class="play cmp" data-play="${pid}" data-id="${id}" data-k="${k}"><div class="ph"><i>${PLAY_NAME.compare}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}
+    <div class="two">${side(P.left || "그냥", 0)}${side(P.right || "애니메이터처럼", 1)}</div>
+    <div class="fl-ctl"><button class="pbtn main cm-play">▶ 움직여 보기</button><button class="pbtn cm-slow">느리게</button><button class="pbtn cm-trail">자국 보기</button></div>
+    ${(P.points || []).length ? `<ul class="cm-pts">${P.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function cmpPose(preset, good, t){   // t: 0~1 한 바퀴. 돌려주는 값: x, y(바닥 기준 높이), sx, sy(늘어남), extra
+  if (preset === "squash") {          // 공 튀기기
+    const u = (t * 2) % 1, h = 1 - Math.pow(2 * u - 1, 2), y = 130 * h, v = Math.abs(2 * u - 1);
+    if (!good) return {x: 120, y, sx: 1, sy: 1};
+    const ground = h < 0.06, st = ground ? 0.62 : 1 + 0.35 * v * (1 - h * 0.3);
+    return {x: 120, y: ground ? 0 : y, sx: 1 / st, sy: st};
+  }
+  if (preset === "ease") {            // 왼쪽 끝 → 오른쪽 끝 → 돌아오기
+    const u = t < .5 ? t * 2 : 2 - t * 2, f = good ? ease(u) : u;
+    return {x: 40 + 160 * f, y: 60, sx: 1, sy: 1};
+  }
+  if (preset === "anticip") {         // 제자리 뛰기
+    if (!good) { const u = Math.min(1, t / .6), h = u < 1 ? 1 - Math.pow(2 * u - 1, 2) : 0; return {x: 120, y: 110 * h, sx: 1, sy: 1}; }
+    if (t < .2) { const c = Math.sin(Math.PI * t / .2 / 2); return {x: 120, y: 0, sx: 1 + .3 * c, sy: 1 - .3 * c}; }          // 웅크리기
+    if (t < .7) { const u = (t - .2) / .5, h = 1 - Math.pow(2 * u - 1, 2); return {x: 120, y: 110 * h, sx: u < .2 ? .85 : 1, sy: u < .2 ? 1.2 : 1}; }
+    if (t < .8) { const c = Math.sin(Math.PI * (t - .7) / .1); return {x: 120, y: 0, sx: 1 + .25 * c, sy: 1 - .25 * c}; }    // 내려앉기
+    return {x: 120, y: 0, sx: 1, sy: 1};
+  }
+  if (preset === "follow") {          // 달려가다 멈추기, 귀(안테나)가 따라 움직임
+    const u = t < .6 ? ease(t / .6) : 1, x = 40 + 150 * u, vel = t < .6 ? 1 - Math.abs(2 * t / .6 - 1) : 0;
+    const after = t >= .6 ? (t - .6) / .4 : 0, swing = good ? (t < .6 ? -0.5 * vel : 0.7 * Math.exp(-4 * after) * Math.cos(14 * after)) : 0;
+    return {x, y: 0, sx: 1, sy: 1, ear: swing};
+  }
+  return {x: 120, y: 0, sx: 1, sy: 1};
+}
+function cmpDraw(g, preset, good, t, trail){
+  g.clearRect(0, 0, CMP_W, CMP_H); const G = 172; g.fillStyle = "#EFE8D8"; g.fillRect(0, G, CMP_W, CMP_H - G);
+  const ball = preset === "squash" || preset === "ease";
+  const drawOne = (q, a) => {
+    g.save(); g.globalAlpha = a; const r = ball ? 18 : 24, cy = preset === "ease" ? 90 : G - q.y - r * q.sy;
+    g.translate(q.x, cy + r * q.sy); g.scale(q.sx, q.sy); g.translate(0, -r);
+    if (ball) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = "#E5483A"; g.fill(); g.lineWidth = 3 / Math.max(q.sx, q.sy); g.strokeStyle = "#2B2B2B"; g.stroke(); }
+    else {   // 찹쌀떡 친구: 둥근 몸, 점 눈, 볼, 안테나
+      if (preset === "follow" && a === 1) { g.save(); g.translate(0, -r + 2); g.rotate(q.ear || 0); g.strokeStyle = "#2B2B2B"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(4, -14, 0, -24); g.stroke(); g.beginPath(); g.arc(0, -26, 5, 0, 7); g.fillStyle = "#F5C542"; g.fill(); g.stroke(); g.restore(); }
+      g.beginPath(); g.ellipse(0, 0, r * 1.1, r, 0, 0, 7); g.fillStyle = "#C9B6F2"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#2B2B2B"; g.stroke();
+      if (a === 1) { g.fillStyle = "#2B2B2B"; g.beginPath(); g.arc(-8, -3, 2.6, 0, 7); g.arc(8, -3, 2.6, 0, 7); g.fill(); g.fillStyle = "#F4A6B5"; g.beginPath(); g.arc(-14, 5, 3.5, 0, 7); g.arc(14, 5, 3.5, 0, 7); g.fill(); }
+    }
+    g.restore();
+  };
+  if (trail) for (let i = 1; i <= 10; i++) { const tt = (t - i * 0.025 + 1) % 1; drawOne(cmpPose(preset, good, tt), 0.13); }
+  drawOne(cmpPose(preset, good, t), 1);
+}
+function bindCmp(el, id, P, st){
+  const cvs = [...el.querySelectorAll(".cm-cv")], gs = cvs.map(c => c.getContext("2d")), pb = el.querySelector(".cm-play"), sb = el.querySelector(".cm-slow"), tb = el.querySelector(".cm-trail");
+  let raf = 0, t0 = 0, slow = false, trail = false, tNow = .3;
+  const paint = () => gs.forEach((g, i) => cmpDraw(g, P.preset, i === 1, tNow, trail));
+  const loop = ts => { if (!t0) t0 = ts; tNow = ((ts - t0) / 1000 / (CMP_T * (slow ? 4 : 1))) % 1; paint(); raf = requestAnimationFrame(loop); };
+  pb.onclick = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; pb.textContent = "▶ 움직여 보기"; } else { t0 = 0; raf = requestAnimationFrame(loop); pb.textContent = "■ 멈추기"; st.done = 1; save(); log("play", {id, type: "compare", preset: P.preset}); } };
+  sb.onclick = () => { slow = !slow; sb.classList.toggle("on", slow); t0 = 0; };
+  tb.onclick = () => { trail = !trail; tb.classList.toggle("on", trail); paint(); };
+  paint();
 }
 /* ---------- 2026-12-21 flip: 직접 그려 움직이는 그림(플립북) — 애니메이션 원리 ---------- */
 const FLIP_W = 320, FLIP_H = 240;
@@ -1549,6 +1617,7 @@ function bindPlays(root){
       el.querySelector("[data-act=show]").onclick = () => P.spots.forEach((sp, j) => { if (!got.has(j)) mark(j); });
     }
     if (P.type === "flip") bindFlip(el, id, P, st);
+    if (P.type === "compare") bindCmp(el, id, P, st);
     if (P.type === "talk") {
       const inp = el.querySelector("input.say"), bub = el.querySelector(".bub");
       if (st.say) { inp.value = st.say; bub.textContent = st.say; }

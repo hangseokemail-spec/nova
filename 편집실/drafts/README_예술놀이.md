@@ -16,6 +16,7 @@
 | find | 숨은 것 찾기. 맞는 곳을 누르면 빨간 네모와 풀이 | title, desc, items[{label, x, y, w, h, note}] (왼쪽 위 x·y와 너비 w·높이 h) |
 | diff | 틀린 그림 찾기. 바뀐 그림은 조립(build)이 원래 그림에서 만들어요 | title, desc, spots[{x, y, r, ar, op, …}] |
 | talk | 그림 속 사람에게 말풍선 달기(아이가 직접 씀, 이 기기에만 저장) | title, x, y(말풍선 꼬리 자리), prompt, placeholder, examples[] |
+| compare | '그냥'과 '잘하는 사람처럼'을 나란히 움직여 비교(느리게·자국 보기), 아래에 설명 점 3개 | preset(squash 납작·늘어나기 / ease 천천히 출발·멈춤 / anticip 준비 동작 / follow 따라 움직임), title, left, right, points[] — 새 원리가 필요하면 template의 cmpPose에 preset을 더해요 |
 | flip | 직접 그려 움직이는 플립북(그림 없이 씀). 앞 장이 흐리게 비침, 펜 4색·지우개, 장 고르기, 재생·빠르기, 이 기기에만 저장 | frames(장 수, 보통 6), fps, demo("ball": 공 튀기기 예시), title, desc, tips[] |
 
 ### diff의 op
