@@ -236,7 +236,7 @@ def _post_messages(payload, timeout):
 def call_claude_raw(system, user, max_tokens):
     """Messages API를 불러 글자만 돌려줘요(소크라테스 대화용). 실패하면 예외."""
     j = _post_messages({"model": os.environ.get("NOVA_SOC_MODEL") or os.environ.get("NOVA_MODEL", "claude-sonnet-5-6"),
-                        "max_tokens": max_tokens, "thinking": {"type": "between_tools"},
+                        "max_tokens": max_tokens, "thinking": {"type": "adaptive"},
                         "system": system, "messages": [{"role": "user", "content": user}]}, 30)
     return "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text").strip()
 
@@ -316,7 +316,7 @@ def call_claude(q, titles):
         "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-6"),
         "max_tokens": env_int("NOVA_MAX_TOKENS", 700),
         # 속으로 생각하는 단계에 토큰을 다 써서 답이 비는 일을 막아요(11/20 서버에서 확인하고 고친 설정)
-        "thinking": {"type": "between_tools"},
+        "thinking": {"type": "adaptive"},
         "system": build_system(titles),
         "messages": [{"role": "user", "content": q}],
     }, 40)

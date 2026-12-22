@@ -99,7 +99,7 @@ class T(unittest.TestCase):
 
     def test_thinking_setting_kept(self):
         import inspect
-        self.assertIn('"thinking": {"type": "between_tools"}', inspect.getsource(N.call_claude))
+        self.assertIn('"thinking": {"type": "adaptive"}', inspect.getsource(N.call_claude))
 
     def setUp(self):
         self.lim.hits.clear(); self.lim.day_count = 0
@@ -243,7 +243,7 @@ class T(unittest.TestCase):
             out = N.soc_pick("바꾸겠니?", "오래 써서 정들었어요", self.OPTS)
         finally:
             N.API_URL = old; os.environ["NOVA_FAKE"] = "1"; os.environ.pop("ANTHROPIC_API_KEY"); fs.server_close()
-        self.assertIn("분류하는 도우미", got["b"]["system"]); self.assertEqual(got["b"]["thinking"], {"type": "between_tools"})
+        self.assertIn("분류하는 도우미", got["b"]["system"]); self.assertEqual(got["b"]["thinking"], {"type": "adaptive"})
         self.assertEqual(out["k"], "b")   # 'zz'는 갈래에 없어서 낱말 맞추기로 되돌아감
 
     def test_socrates_next(self):
