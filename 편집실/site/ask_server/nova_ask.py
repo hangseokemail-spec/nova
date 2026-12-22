@@ -226,7 +226,8 @@ def _post_messages(payload, timeout):
             if w:
                 swap = e.code in (400, 401, 403, 404)
             else:
-                swap = e.code in (401, 403, 429) or (e.code == 400 and "credit" in msg.lower())
+                # 월 사용 한도(400 "…API usage limits")와 붐빔(529)도 다음 키로
+                swap = e.code in (401, 403, 429, 529) or (e.code == 400 and re.search(r"usage limit|credit|balance|billing", msg, re.I))
             if not swap or i == len(tries) - 1:
                 raise
             print(f"시도 {i + 1} 거절({e.code}{', 워크스페이스 머리말' if w else ''}) → 다음 방법으로", flush=True)
