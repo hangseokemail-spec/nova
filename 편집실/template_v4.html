@@ -1136,7 +1136,7 @@ function srcHtml(id, ss){
     </div>`).join("")}</div>`;
 }
 function reactHtml(id){
-  const r = S.reactions[id];
+  const r = S.reactions[rk(id)];   // 호마다 따로(기사 id는 호가 바뀌어도 같음)
   return `<div class="react">이 기사 어땠나요? <button class="rb ${r==="like"?"on":""}" data-id="${id}" data-r="like">좋아요</button><button class="rb dis ${r==="dislike"?"on":""}" data-id="${id}" data-r="dislike">별로예요</button></div>`;
 }
 let figNo = 0;
@@ -1337,9 +1337,9 @@ function bindArticleBits(root){
   root.querySelectorAll(".pair-go").forEach(b => b.onclick = () => { const to = b.dataset.to, sec = DATA.sections.find(x => (x.items || []).includes(to)); if (!sec) return; log("pair", {from: b.closest("article").id, to}); go(sec.id, true); setTimeout(() => { revealArt(to, true); }, 80); });
   root.querySelectorAll(".kbtn").forEach(b => b.onclick = () => { const el = $("#ko-" + b.dataset.k); const on = !el.classList.contains("on"); el.classList.toggle("on", on); b.classList.toggle("on", on); });
   root.querySelectorAll(".rb").forEach(b => b.onclick = () => {
-    const id = b.dataset.id, r = b.dataset.r; S.reactions[id] = S.reactions[id] === r ? null : r; save();
-    b.parentElement.querySelectorAll(".rb").forEach(x => x.classList.toggle("on", S.reactions[id] === x.dataset.r));
-    log("reaction", {target: "기사", id, r: S.reactions[id] || "취소"});
+    const id = b.dataset.id, r = b.dataset.r; S.reactions[rk(id)] = S.reactions[rk(id)] === r ? null : r; save();
+    b.parentElement.querySelectorAll(".rb").forEach(x => x.classList.toggle("on", S.reactions[rk(id)] === x.dataset.r));
+    log("reaction", {target: "기사", id, r: S.reactions[rk(id)] || "취소"});
   });
 }
 function secHead(s){
@@ -2662,7 +2662,7 @@ document.addEventListener("pointerdown", e => {   // 시뮬레이터를 써 본 
    맨 뒤 탭. 달을 고르면 그 달에 나온 호마다 카드 한 장, 카드 안에 기사 수만큼 네모 칸.
    읽은 기사는 빨간 '읽음' 도장, 안 읽은 기사는 '아직' 도장. 그 달에 나온 기사를 모두 읽으면 100점(빨간 색연필 채점).
    기록은 다 읽음 도장(S.read, "날짜:기사id")을 그대로 써요. 기기마다 따로예요. */
-const SB_TAB = {science: "과학", society: "사회", math: "수학", economy: "경제", art: "예술", mind: "심리", lit: "문학", comic: "만화", video: "영상"};
+const SB_TAB = {science: "과학", society: "사회", math: "수학", economy: "경제", art: "예술", mind: "심리", lit: "문학", people: "사람", comic: "만화", video: "영상"};
 let sbM = "", sbPickOn = false;
 const sbYM = d => String(d).slice(0, 7);
 const sbYMText = ym => { const [y, m] = ym.split("-"); return y + "년 " + (+m) + "월"; };
