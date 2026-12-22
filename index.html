@@ -1014,7 +1014,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.12.21-2217";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.23-0738";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
@@ -2088,12 +2088,14 @@ const closeModal = () => $("#modal").classList.remove("on");
 $("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
 const ASK_MAX = 2000;   // 2026-12-02 편집인: 말로 길게 물어도 되게 300 → 2000자
 const WAIT_HTML = `<div class="ans wait">선생님이 생각 중이에요<span class="dots"><i></i><i></i><i></i></span></div>`;
+/* 앞 대화(2026-12-23): "그럼 달은요?"처럼 이어 묻는 말도 알아듣게, 한 시간 안에 주고받은 최근 3쌍을 함께 보내요 */
+const askTurns = () => (S.qa || []).filter(x => x && x.q && x.a && String(x.a)[0] !== "(" && Date.now() - (+x.t || 0) < 3600000).slice(-3).map(x => ({q: String(x.q).slice(0, 500), a: String(x.a).slice(0, 900)}));
 async function askServer(q){
   const titles = []; SECS.forEach(s => (s.items || []).forEach(id => { if (A[id] && A[id].title) titles.push(String(A[id].title).slice(0, 80)); }));
   const ctl = ("AbortController" in window) ? new AbortController() : null;
   const tm = setTimeout(() => { if (ctl) ctl.abort(); }, 45000);
   try {
-    const r = await fetch(CFG.askUrl, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({q, issue: DATA.issue.no, date: DATA.issue.date, titles: titles.slice(0, 20)}), signal: ctl ? ctl.signal : undefined});
+    const r = await fetch(CFG.askUrl, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({q, issue: DATA.issue.no, date: DATA.issue.date, titles: titles.slice(0, 20), turns: askTurns()}), signal: ctl ? ctl.signal : undefined});
     let j = null; try { j = await r.json(); } catch(e) {}
     if (r.ok && j && j.a) return {a: String(j.a)};
     return {err: (j && j.error) ? String(j.error) : (r.status === 429 ? "질문이 많이 몰렸어요. 조금 뒤에 다시 물어봐 주세요." : "지금은 답하는 서버가 대답하지 않아요. 조금 뒤에 다시 물어봐 주세요.")};
@@ -2129,7 +2131,7 @@ $("#askBtn").onclick = () => {
     if (sample) {   // (1) Claude 아티팩트 안
       box.innerHTML = WAIT_HTML;
       try {
-        const r = await sample(DATA.askPrompt + "\n\n[서아의 질문]\n" + q, {modelTier: "default", cache: false, onText: ({text}) => { box.innerHTML = `<div class="ans">${esc(text)}</div>`; }});
+        const r = await sample(DATA.askPrompt + askTurns().map((t, i) => (i ? "" : "\n\n[바로 앞 대화]") + "\n서아: " + t.q + "\n선생님: " + t.a).join("") + "\n\n[서아의 질문]\n" + q, {modelTier: "default", cache: false, onText: ({text}) => { box.innerHTML = `<div class="ans">${esc(text)}</div>`; }});
         S.qa.push({q, a: r.text, t: Date.now()}); save(); log("question", {q, a: r.text}); box.innerHTML = `<div class="ans">${esc(r.text)}</div>`;
       } catch(e) { S.qa.push({q, a: "(질문을 받아 두었어요)", t: Date.now()}); save(); box.innerHTML = `<div class="ans err">지금은 바로 답하기 어려워요. 질문은 받아 두었어요.</div>`; }
       $("#qSend").disabled = false; return;

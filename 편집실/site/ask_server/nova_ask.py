@@ -2,7 +2,8 @@
 """Nova '무엇이든 물어보세요' 답하는 서버 (파이썬 표준 라이브러리만 씀)
 
 - 127.0.0.1:8787 에서만 기다려요. 바깥(https)은 Caddy나 nginx가 /ask 를 이리로 넘겨 줘요.
-- POST /ask        본문(JSON, Content-Type은 text/plain도 됨): {"q": "질문", "issue": 2, "titles": ["이번 호 기사 제목", ...]}
+- POST /ask        본문(JSON, Content-Type은 text/plain도 됨): {"q": "질문", "issue": 2, "titles": ["이번 호 기사 제목", ...], "turns": [{"q": "앞 질문", "a": "앞 답"}, ...]}
+  turns는 바로 앞 대화(최근 3쌍, 없어도 됨)예요. "그럼 달은요?"처럼 이어 묻는 말을 알아듣게 해요
                    돌려주는 값: {"a": "답"}  /  실패하면 {"error": "4학년이 읽을 수 있는 안내 문구"}
 - GET  /ask/health 살아 있는지 확인: {"ok": true, ...}
 - OPTIONS /ask     CORS 미리 묻기(preflight) 응답
@@ -39,6 +40,7 @@ KST = timezone(timedelta(hours=9))
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2023-06-01"
 MAX_Q = 2000           # 질문 글자 수 상한(2026-12-02 편집인: 말로 길게 물어도 되게 300 → 2000)
+MAX_HIST, HIST_Q, HIST_A = 3, 500, 900   # 앞 대화: 최근 몇 쌍까지, 질문·답을 몇 자까지 실을지(2026-12-23)
 MAX_BODY = 32768       # 요청 본문 바이트 상한(한글 2000자 + 생각 산책 기록)
 
 # 서버에 고정한 답하기 규칙(브라우저가 보낸 프롬프트는 쓰지 않아요). apps_script/Code.gs의 ASK_PROMPT + 조립 코드(build)의 ASK 문구
@@ -168,6 +170,20 @@ def clean_titles(titles):
                 t = re.sub(r"[\x00-\x1f]", " ", t).strip()[:80]
                 if t:
                     out.append(t)
+    return out
+
+
+def clean_history(turns):
+    """화면이 보낸 바로 앞 대화 [{q, a}, …](오래된 것부터)를 다듬어요. 모양이 틀린 것은 버리고 최근 3쌍만, 길면 잘라요.
+    앞 대화가 이상해도 이번 질문은 그대로 답해야 해서 오류를 내지 않아요."""
+    out = []
+    if isinstance(turns, list):
+        for t in turns[-MAX_HIST:]:
+            if not isinstance(t, dict):
+                continue
+            q, a = _clip(t.get("q"), HIST_Q), _clip(t.get("a"), HIST_A)
+            if q and a:
+                out.append({"q": q, "a": a})
     return out
 
 
@@ -308,8 +324,8 @@ def soc_map(topic, turns):
             "tool": _clip(j.get("tool", ""), 100), "next": _clip(j.get("next", ""), 120), "learn": _clip(j.get("learn", ""), 200)}
 
 
-def call_claude(q, titles):
-    """Anthropic Messages API를 불러 답 글자를 돌려줍니다. 실패하면 예외."""
+def call_claude(q, titles, history=()):
+    """Anthropic Messages API를 불러 답 글자를 돌려줍니다. 실패하면 예외. history는 바로 앞 대화(clean_history의 결과)."""
     if os.environ.get("NOVA_FAKE") == "1":
         return f"(시험용 답이에요) '{q[:40]}'에 대한 질문을 잘 받았어요. 서버와 화면이 잘 이어져 있어요. 진짜 답은 API 키를 넣고 NOVA_FAKE를 끄면 나와요."
     j = _post_messages({
@@ -318,7 +334,8 @@ def call_claude(q, titles):
         # 속으로 생각하는 단계에 토큰을 다 써서 답이 비는 일을 막아요(11/20 서버에서 확인하고 고친 설정)
         "thinking": {"type": "adaptive"},
         "system": build_system(titles),
-        "messages": [{"role": "user", "content": q}],
+        "messages": [m for t in history for m in ({"role": "user", "content": t["q"]}, {"role": "assistant", "content": t["a"]})]
+                    + [{"role": "user", "content": q}],
     }, 40)
     text = "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text").strip()
     if not text:
@@ -629,7 +646,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(429, {"error": MSG[blocked]})
         t0 = time.time()
         try:
-            a = self.answer(q, clean_titles(d.get("titles")))
+            a = self.answer(q, clean_titles(d.get("titles")), clean_history(d.get("turns")))
         except KeyError:
             log("키 없음")
             return self._json(503, {"error": MSG["nokey"]})
