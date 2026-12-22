@@ -49,6 +49,14 @@ B="https://raw.githubusercontent.com/hangseokemail-spec/nova/main/%ED%8E%B8%EC%A
 - `공용 키 줄 수: 0`이면 공용 키가 다른 곳에 있는 것이라 Nova는 지금처럼 `/etc/nova-ask.env`의 옛 키를 써요(망가지지 않아요). 그때는 Claude에게 알려 주세요.
 - 이제 `install.sh set-key`로 Nova 전용 키를 넣을 필요가 없어요(공용 키가 없을 때만 예비로 쓰여요).
 
+## 서버 갱신하기 (2026-12-23: 이어 묻기 — 앞 대화 최근 3쌍)
+
+화면이 `turns`를 함께 보내면 앞 대화를 이어서 답해요. 옛 서버는 이 칸을 그냥 지나치므로 화면이 먼저 올라가도 탈이 없어요(서버를 갱신해야 이어 묻기가 켜져요).
+
+```bash
+B="https://seoks.app/nova/%ED%8E%B8%EC%A7%91%EC%8B%A4/site/ask_server"; sudo curl -fsSL "$B/nova_ask.py?v=$(date +%s)" -o /tmp/nova_ask.py && grep -q clean_history /tmp/nova_ask.py && sudo install -m 644 /tmp/nova_ask.py /opt/nova-ask-src/nova_ask.py && sudo install -m 644 /tmp/nova_ask.py /opt/nova-ask/nova_ask.py && sudo systemctl restart nova-ask && sleep 2 && curl -s https://3-34-169-45.sslip.io/ask/health; echo
+```
+
 ## 서버 갱신하기 (2026-12-02 저녁: 노바와 생각 산책 새 방식 · 질문 2000자)
 
 노바가 아이 말을 보고 다음 질문을 그때그때 만드는 기능(`/ask/socrates` mode `next`)과 질문 2000자를 켜는 한 줄이에요. 새 `nova_ask.py`를 seoks.app에서 받아 바꾸고 서비스만 다시 켜요(Caddy·API 키·별점은 그대로).
