@@ -16,7 +16,7 @@ const ASK_PROMPT = `너는 과학 교양지 'Nova'의 선생님이야. 질문한
 6) 숙제 답을 통째로 대신 써 주지 말고, 스스로 풀 수 있게 힌트를 줘.
 7) 이름, 주소, 학교 같은 개인정보는 묻지도 적지도 마.
 8) 마크다운 기호(#, *, -)는 쓰지 말고 그냥 문장으로 써.`;
-const MODEL = 'claude-sonnet-5-5';
+const MODEL = 'claude-sonnet-5-6';
 
 function sheet_(name, headers) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();

@@ -20,7 +20,7 @@
 
 환경 변수(/etc/nova-ask.env, 권한 600. 키는 편집인이 직접 넣어요)
   ANTHROPIC_API_KEY   (필수) Anthropic API 키. 코드와 저장소에는 절대 쓰지 않아요.
-  NOVA_MODEL          모델 이름 (기본값: claude-sonnet-5-5, apps_script/Code.gs의 MODEL과 같음)
+  NOVA_MODEL          모델 이름 (기본값: claude-sonnet-5-6, apps_script/Code.gs의 MODEL과 같음)
   NOVA_MAX_TOKENS     답 길이 상한 (기본값 700)
   NOVA_PER_IP_HOUR    한 IP가 한 시간에 물을 수 있는 횟수 (기본값 20)
   NOVA_DAILY_MAX      하루(한국 시각) 전체 질문 상한 (기본값 300)
@@ -235,7 +235,7 @@ def _post_messages(payload, timeout):
 
 def call_claude_raw(system, user, max_tokens):
     """Messages API를 불러 글자만 돌려줘요(소크라테스 대화용). 실패하면 예외."""
-    j = _post_messages({"model": os.environ.get("NOVA_SOC_MODEL") or os.environ.get("NOVA_MODEL", "claude-sonnet-5-5"),
+    j = _post_messages({"model": os.environ.get("NOVA_SOC_MODEL") or os.environ.get("NOVA_MODEL", "claude-sonnet-5-6"),
                         "max_tokens": max_tokens, "thinking": {"type": "between_tools"},
                         "system": system, "messages": [{"role": "user", "content": user}]}, 30)
     return "".join(b.get("text", "") for b in j.get("content", []) if b.get("type") == "text").strip()
@@ -313,7 +313,7 @@ def call_claude(q, titles):
     if os.environ.get("NOVA_FAKE") == "1":
         return f"(시험용 답이에요) '{q[:40]}'에 대한 질문을 잘 받았어요. 서버와 화면이 잘 이어져 있어요. 진짜 답은 API 키를 넣고 NOVA_FAKE를 끄면 나와요."
     j = _post_messages({
-        "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-5"),
+        "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-6"),
         "max_tokens": env_int("NOVA_MAX_TOKENS", 700),
         # 속으로 생각하는 단계에 토큰을 다 써서 답이 비는 일을 막아요(11/20 서버에서 확인하고 고친 설정)
         "thinking": {"type": "between_tools"},
@@ -486,7 +486,7 @@ class Handler(BaseHTTPRequestHandler):
         if self._path() in ("/ask/health", "/health"):
             return self._json(200, {"ok": True, "fake": os.environ.get("NOVA_FAKE") == "1",
                                     "key": bool(_api_keys()), "keys": len(_api_keys()),
-                                    "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-5")})
+                                    "model": os.environ.get("NOVA_MODEL", "claude-sonnet-5-6")})
         if self._path() == "/ask/ratings":   # 서아 별점 전체(숫자만, 누구나 읽기)
             b = json.dumps({"ratings": self.store.ratings()}, ensure_ascii=False).encode("utf-8")
             self.send_response(200)

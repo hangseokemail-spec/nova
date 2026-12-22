@@ -182,7 +182,7 @@ window.SEOA_CONFIG = { gasUrl: "", askUrl: "https://3-34-169-45.sslip.io/ask" };
 
 | 이름 | 기본값 | 뜻 |
 |---|---|---|
-| `NOVA_MODEL` | `claude-sonnet-5-5` | 답하는 모델 |
+| `NOVA_MODEL` | `claude-sonnet-5-6` | 답하는 모델 |
 | `NOVA_MAX_TOKENS` | `700` | 답 길이 상한 |
 | `NOVA_PER_IP_HOUR` | `20` | 한 IP가 한 시간에 물을 수 있는 횟수 |
 | `NOVA_DAILY_MAX` | `300` | 하루(한국 시각) 전체 질문 상한. 요금이 걱정되면 줄여요 |

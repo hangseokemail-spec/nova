@@ -139,7 +139,7 @@ README.md의 '이미 nginx나 apache를 쓰고 있다면' 부분의 몇 줄을 �
 # Nova 질문 서버 설정 (root만 읽을 수 있어요: 권한 600)
 # 키는 'sudo bash install.sh set-key'로 넣어요. 이 파일을 화면에 띄우거나 남에게 보내지 마세요.
 ANTHROPIC_API_KEY=
-NOVA_MODEL=claude-sonnet-5-5
+NOVA_MODEL=claude-sonnet-5-6
 NOVA_MAX_TOKENS=700
 NOVA_PER_IP_HOUR=20
 NOVA_DAILY_MAX=300

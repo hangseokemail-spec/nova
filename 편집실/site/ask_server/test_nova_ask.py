@@ -201,7 +201,7 @@ class T(unittest.TestCase):
         self.assertEqual(a, "답이에요.")
         self.assertEqual(got["h"].get("x-api-key"), "test-not-a-real-key")
         self.assertEqual(got["h"].get("anthropic-version"), "2023-06-01")
-        self.assertEqual(got["b"]["model"], "claude-sonnet-5-5"); self.assertEqual(got["b"]["max_tokens"], 700)
+        self.assertEqual(got["b"]["model"], "claude-sonnet-5-6"); self.assertEqual(got["b"]["max_tokens"], 700)
         self.assertEqual(got["b"]["messages"], [{"role": "user", "content": "질문이에요"}])
         self.assertIn("4학년", got["b"]["system"]); self.assertIn("고릴라 기사", got["b"]["system"])
 
