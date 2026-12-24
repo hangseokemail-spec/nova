@@ -1,0 +1,733 @@
+[
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "쓱쓱 그린 사람도 없는데 줄무늬가… 말랑한 젤리에서 얼룩말 무늬가 저절로 자랐다",
+  "keywords": [
+   "튜링 무늬",
+   "줄무늬",
+   "점무늬",
+   "그물무늬",
+   "얼룩말",
+   "호랑이",
+   "젤리",
+   "화학",
+   "바이츠만"
+  ],
+  "urls": [
+   "https://www.israelnationalnews.com/news/439387",
+   "https://www.monoscoops.com/story/turing-patterns-soft-gel-materials-8bb664d8/",
+   "https://www.eurekalert.org/news-releases/1157168",
+   "https://phys.org/news/2026-12-tiger-stripes-turing-theory-gel.html"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "우주에 다녀온 로켓, 두 토막을 모두 '덥석' 받아 냈다… 스타십의 첫 '더블 캐치'",
+  "keywords": [
+   "스타십",
+   "로켓 재사용",
+   "기계팔",
+   "부스터",
+   "발사대",
+   "더블 캐치"
+  ],
+  "urls": [
+   "https://abc7.com/post/spacex-scores-first-double-catch-starship-elon-musks-drive-full-rocket-reusability/20188473/",
+   "https://www.theguardian.com/science/2026/dec/22/spacex-starship-full-capture",
+   "https://www.newdaily.co.kr/site/data/html/2026/12/23/2026122350007.html",
+   "https://aa.com.tr/en/americas/spacex-completes-worlds-first-full-recovery-of-orbital-rocket/4167818"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "300년 묵은 소문을 푼 진주 가루 한 꼬집… 앵무조개도 진주를 만든다",
+  "keywords": [
+   "앵무조개",
+   "진주",
+   "두족류",
+   "유전자 검사",
+   "취리히대"
+  ],
+  "urls": [
+   "https://www.swissinfo.ch/eng/various/zurich-researchers-have-detected-a-cephalopod-pearl-for-the-first-time/92582585",
+   "https://www.nau.ch/news/forschung/zurcher-forschende-weisen-erstmals-kopffusser-perle-nach-67218378",
+   "https://doi.org/10.1016/j.cub.2026.09.040"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "성탄절 장식 겨우살이, 몸속 설명서가 사람의 30배… 기네스 기록에 올랐다",
+  "keywords": [
+   "겨우살이",
+   "유전체",
+   "기네스 기록",
+   "성탄절",
+   "기생 식물"
+  ],
+  "urls": [
+   "https://www.theguardian.com/science/2026/dec/23/mistletoe-claims-the-world-record-for-largest-genome-ever-assembled",
+   "https://www.guinnessworldrecords.com/world-records/769848-largest-plant-genome-assembled"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "화성에서 5,112일째 출근… 큐리오시티, 가장 오래 일한 탐사차가 되어 셀카를 남겼다",
+  "keywords": [
+   "큐리오시티",
+   "화성",
+   "탐사차",
+   "셀카",
+   "화성의 하루",
+   "오퍼튜니티"
+  ],
+  "urls": [
+   "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+   "https://www.nasa.gov/missions/mars-2020-perseverance/perseverance-rover/nasas-mars-rovers-close-out-year-of-records-new-science/"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "루돌프 코만 빛나는 게 아니다… 자외선을 비추자 사슴 꼬리와 발이 빛났다",
+  "keywords": [
+   "흰꼬리사슴",
+   "자외선",
+   "빛",
+   "루돌프"
+  ],
+  "urls": [
+   "https://popsci.com/environment/deer-glow-under-uv-light",
+   "https://www.sciencenews.org/article/white-tailed-deer-rudolph-santa-uv"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "과학",
+  "title": "올해 유난히 컸던 남극 오존 구멍, 12월 5일 닫혔다",
+  "keywords": [
+   "오존층",
+   "남극",
+   "극소용돌이",
+   "몬트리올 의정서"
+  ],
+  "urls": [
+   "https://wmo.int/media/news/unusually-large-2026-antarctic-ozone-hole-closes",
+   "https://www.sciencedaily.com/releases/2026/12/261220024128.htm"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "그림을 숫자로 바꿔 전화로 보낸다?… 열두 칸짜리 하트 이모티콘의 비밀",
+  "keywords": [
+   "도트 그림",
+   "이모티콘",
+   "칸",
+   "숫자로 바꾸기",
+   "팩스",
+   "픽셀",
+   "압축",
+   "모눈"
+  ],
+  "urls": [
+   "https://cs.fit.edu/~pkc/dept/cscamp/imageRepresentation.pdf",
+   "https://www.cbsnews.com/news/original-emojis-now-at-the-museum-of-modern-art",
+   "https://www.pbs.org/newshour/arts/modern-art-meet-emojis"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "달력 없이 2027년 요일 맞히기… 4월 4일, 6월 6일, 8월 8일은 모두 같은 요일",
+  "keywords": [
+   "요일",
+   "2027년 달력",
+   "7로 나눈 나머지",
+   "새해",
+   "둠스데이",
+   "성탄절",
+   "콘웨이"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Doomsday_rule",
+   "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027",
+   "https://www.timeanddate.com/calendar/repeating.html?year=2027"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "모자라던 포장지, 비스듬히 돌렸더니 딱 맞았다… 선물 포장의 수학",
+  "keywords": [
+   "선물 포장",
+   "포장지",
+   "대각선",
+   "45도",
+   "정사각형",
+   "전개도",
+   "상자"
+  ],
+  "urls": [
+   "https://www.irishexaminer.com/news/arid-10102729.html",
+   "https://www.sciencefocus.com/science/eight-maths-hacks-to-master-christmas"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "수학",
+  "title": "톱니바퀴가 그리는 꽃, 꽃잎은 몇 장일까… 그리기 전에 맞히는 법",
+  "keywords": [
+   "톱니바퀴",
+   "스피로그래프",
+   "꽃잎",
+   "배수",
+   "무늬 그리기",
+   "톱니 수"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Spirograph",
+   "https://mathworld.wolfram.com/Spirograph.html",
+   "https://archive.bridgesmathart.org/2009/bridges2009-279.pdf"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "title": "40만 원을 벌었다고? 가게는 어떻게 돈을 벌까 (아빠랑 처음부터 경제 1)",
+  "keywords": [
+   "매출",
+   "이익",
+   "떡볶이",
+   "불닭볶음면",
+   "삼양식품"
+  ],
+  "urls": [
+   "https://www.mt.co.kr/article/2026110615451469302",
+   "https://news2day.co.kr/article/20261106500287"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "title": "똑같은 이모티콘인데 휴대폰에서는 3,800원, 컴퓨터에서는 3,000원? 이모티콘 값을 나눠 갖는 사람들",
+  "keywords": [
+   "이모티콘",
+   "카카오",
+   "창작자",
+   "몫 나누기",
+   "수수료",
+   "저작권"
+  ],
+  "urls": [
+   "https://www.kakaocorp.com/page/detail/12223",
+   "https://weekly.khan.co.kr/article/202009211643311",
+   "https://v.daum.net/v/20250530144051820?f=p",
+   "https://news.bizwatch.co.kr/article/mobile/2026/03/20/0049",
+   "https://v.daum.net/v/20260629170503806"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "title": "묶음 과자가 더 비싸다고? 작은 글씨 '100g당 값'의 비밀",
+  "keywords": [
+   "단위가격",
+   "묶음 상품",
+   "과자",
+   "편의점",
+   "마트",
+   "100g당"
+  ],
+  "urls": [
+   "https://www.ddaily.co.kr/page/view/2026040214162598785",
+   "https://www.newsis.com/view/NISX20260407_0003581002",
+   "https://www.etoday.co.kr/news/view/2460095"
+  ]
+ },
+ {
+  "kind": "article",
+  "section": "경제",
+  "title": "100원짜리 동전, 재료값만 109원 50전? 저금통 속 동전이 사라지는 까닭",
+  "keywords": [
+   "동전",
+   "화폐",
+   "한국은행",
+   "원자재",
+   "저금통"
+  ],
+  "urls": [
+   "https://www.heraldk.com/article/2026011518050706885",
+   "https://www.koreajoongangdaily.com/business/keep-the-change-bok-mulls-cutting-coin-production-as-rejection-at-stores-hits-circulation/12861843"
+  ]
+ },
+ {
+  "kind": "artwork",
+  "section": "예술",
+  "title": "470년쯤 전 아이들은 뭐 하고 놀았을까? 브뤼헐 「아이들의 놀이」",
+  "keywords": [
+   "놀이",
+   "광장",
+   "아이들",
+   "숨은 그림"
+  ],
+  "urls": [
+   "https://khm.at/en/object/321",
+   "https://artsandculture.google.com/asset/CQEeZWQPOI2Yjg"
+  ],
+  "artist": "피터르 브뤼헐(아버지)",
+  "artwork": "아이들의 놀이"
+ },
+ {
+  "kind": "artwork",
+  "section": "예술",
+  "title": "2,100명이 사는 상상의 도시… 조선 병풍 「태평성시도」",
+  "keywords": [
+   "병풍",
+   "도시",
+   "상점",
+   "사람들",
+   "조선"
+  ],
+  "urls": [
+   "https://artsandculture.google.com/asset/the-city-of-supreme-peace-unknown/uAGoVMSWQP2Oew?hl=ko",
+   "https://encykorea.aks.ac.kr/Article/E0069642"
+  ],
+  "artist": "작자 미상",
+  "artwork": "태평성시도"
+ },
+ {
+  "kind": "artwork",
+  "section": "예술",
+  "title": "언 강 위의 200명… 아베르캄프 「스케이트 타는 사람들이 있는 겨울 풍경」",
+  "keywords": [
+   "얼음 놀이",
+   "스케이트",
+   "강",
+   "네덜란드"
+  ],
+  "urls": [
+   "https://www.rijksmuseum.nl/en/collection/SK-A-1718"
+  ],
+  "artist": "헨드릭 아베르캄프",
+  "artwork": "스케이트 타는 사람들이 있는 겨울 풍경"
+ },
+ {
+  "kind": "article",
+  "section": "예술",
+  "title": "애니메이터의 비밀 네 가지: 그림이 살아 움직이게 하는 법",
+  "keywords": [
+   "애니메이션",
+   "플립북",
+   "12원칙",
+   "프레임"
+  ],
+  "urls": [
+   "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+   "https://en.wikipedia.org/wiki/Inbetweening",
+   "https://www.mhs.ox.ac.uk/exhibits/fancy-names-and-fun-toys/kinora/"
+  ]
+ },
+ {
+  "kind": "book",
+  "section": "추천 만화",
+  "title": "귀신 선생님과 고민 해결 1",
+  "keywords": [
+   "학교",
+   "고민",
+   "개그",
+   "우리나라 만화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=110568250"
+  ],
+  "book_title": "귀신 선생님과 고민 해결 1"
+ },
+ {
+  "kind": "book",
+  "section": "추천 만화",
+  "title": "꼬마애벌레 말캉이 1",
+  "keywords": [
+   "애벌레",
+   "숲",
+   "네 칸 만화",
+   "우리나라 만화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=8360984"
+  ],
+  "book_title": "꼬마애벌레 말캉이 1"
+ },
+ {
+  "kind": "book",
+  "section": "추천 만화",
+  "title": "짱뚱이의 시골생활 1: 나의 고향",
+  "keywords": [
+   "시골",
+   "옛날 놀이",
+   "우리나라 만화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=325762641"
+  ],
+  "book_title": "짱뚱이의 시골생활 1: 나의 고향"
+ },
+ {
+  "kind": "book",
+  "section": "추천 만화",
+  "title": "귀신 선생님과 진짜 아이들",
+  "keywords": [
+   "학교",
+   "개그",
+   "우리나라 만화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=50072909"
+  ],
+  "book_title": "귀신 선생님과 진짜 아이들"
+ },
+ {
+  "kind": "book",
+  "section": "추천 만화",
+  "title": "아이코 악동이 1",
+  "keywords": [
+   "거울 나라",
+   "옛이야기",
+   "우리나라 만화"
+  ],
+  "urls": [
+   "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=2067384"
+  ],
+  "book_title": "아이코 악동이 1"
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "풀 수 없는 문제 하나를 숨겨 뒀더니… 956명이 본 온라인 시험에서 164명이 답을 썼다",
+  "keywords": [
+   "AI 부정행위",
+   "함정 문항",
+   "온라인 시험",
+   "대학",
+   "공정",
+   "소명",
+   "억울함"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/001/0016512490",
+   "https://n.news.naver.com/article/052/0002450153"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "\"예쁘지 않다\"며 지운 글자 '축'… 일흔 넘은 엄마가 새벽부터 만든 시루떡 케이크",
+  "keywords": [
+   "생일",
+   "시루떡",
+   "케이크",
+   "정성",
+   "엄마",
+   "성심당",
+   "SNS"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/014/0005623070",
+   "https://n.news.naver.com/article/660/0000124268",
+   "https://n.news.naver.com/article/053/0000064069"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "벽지가 찢어졌어요, 제가 그랬어요… 먼저 보낸 문자 한 통에 숙소 주인이 한 답",
+  "keywords": [
+   "사과",
+   "정직",
+   "벽지",
+   "숙소",
+   "생일 포스터",
+   "용서",
+   "책임"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/422/0000939104"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사회",
+  "title": "하루 1시간과 4시간… 짧은 영상을 보는 초등학교 5학년 두 명, 이마 속을 들여다봤더니",
+  "keywords": [
+   "숏폼",
+   "짧은 영상",
+   "주의력",
+   "전두엽",
+   "초등학생",
+   "스마트폰"
+  ],
+  "urls": [
+   "https://n.news.naver.com/article/020/0003771882"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사람",
+  "title": "\"4시간 걸린 그림\"과 \"26시간 걸린 그림\"… 시간을 바꿔 말했더니 더 좋은 그림도 바뀌었다",
+  "keywords": [
+   "노력",
+   "정성",
+   "그림",
+   "시간",
+   "판단",
+   "크루거",
+   "행동경제학"
+  ],
+  "urls": [
+   "https://doi.org/10.1016/s0022-1031(03)00065-9",
+   "https://doi.org/10.1525/collabra.87489"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사람",
+  "title": "사탕 그릇 뒤에 거울을 세웠더니… 아무도 안 볼 때 나를 보는 것은 누구일까",
+  "keywords": [
+   "거울",
+   "사탕",
+   "핼러윈",
+   "자기 인식",
+   "정직",
+   "약속",
+   "양심"
+  ],
+  "urls": [
+   "https://doi.org/10.1037//0022-3514.37.10.1835",
+   "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1686213/"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사람",
+  "title": "무너진 컵 탑 앞에서… \"미안해\"보다 아이들 마음을 풀어 준 한 가지",
+  "keywords": [
+   "사과",
+   "미안해",
+   "컵 탑",
+   "용서",
+   "고쳐 주기",
+   "스티커",
+   "발달심리학"
+  ],
+  "urls": [
+   "https://doi.org/10.1111/sode.12168",
+   "https://sciencedaily.com/releases/2015/11/151111165436.htm"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사람",
+  "title": "파란 잉크로 쓴 '빨강'… 색만 말하면 되는데 왜 입이 머뭇거릴까",
+  "keywords": [
+   "스트룹",
+   "색 이름",
+   "읽기",
+   "습관",
+   "주의",
+   "인지심리학"
+  ],
+  "urls": [
+   "https://psychclassics.yorku.ca/Stroop/"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "사람",
+  "title": "삐뚤빼뚤 포장한 선물이 더 마음에 든 까닭… 포장지가 키우는 '기대'",
+  "keywords": [
+   "선물 포장",
+   "기대",
+   "실망",
+   "친구",
+   "머그컵",
+   "좋아 보이는 것"
+  ],
+  "urls": [
+   "https://theconversation.com/the-science-of-gift-wrapping-explains-why-sloppy-is-better-128506",
+   "https://www.unr.edu/nevada-today/news/2019/gift-wrapping"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "psytest",
+  "section": "심리검사",
+  "title": "나는 어떤 새해맞이꾼일까?",
+  "keywords": [
+   "새해",
+   "계획",
+   "시작",
+   "성향"
+  ],
+  "urls": [],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "좋아하는 것",
+  "title": "눈이 오면 동네가 왜 조용해질까… 소리를 삼키는 눈 이불",
+  "keywords": [
+   "눈",
+   "소리",
+   "흡수",
+   "조용함",
+   "공기 틈",
+   "겨울"
+  ],
+  "urls": [
+   "https://sciencedaily.com/releases/2016/01/160121150503.htm",
+   "https://www.foxweather.com/learn/learn-world-sound-different-after-snowstorm"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "article",
+  "section": "좋아하는 것",
+  "title": "귤을 많이 먹으면 손바닥이 왜 노래질까… 껍질 물이 아니라 몸속 색소",
+  "keywords": [
+   "귤",
+   "색소",
+   "손바닥",
+   "카로티노이드",
+   "베타크립토잔틴"
+  ],
+  "urls": [
+   "https://www.wikitree.co.kr/articles/1177739",
+   "https://www.segye.com/newsView/20261127508235"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "comic",
+  "section": "만화",
+  "title": "나이를 먹는 국",
+  "keywords": [
+   "떡국",
+   "나이",
+   "새해",
+   "세뱃돈",
+   "뾰롱"
+  ],
+  "urls": [
+   "https://mediahub.seoul.go.kr/archives/188223",
+   "https://www.wikitree.co.kr/articles/1014500"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "comic",
+  "section": "만화",
+  "title": "담장 위의 하얀 부대",
+  "keywords": [
+   "눈오리",
+   "집게",
+   "담장",
+   "기저귀",
+   "뾰롱"
+  ],
+  "urls": [
+   "https://www.wkorea.com/?p=165975",
+   "https://www.asiae.co.kr/en/article/2021010816173030324"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ },
+ {
+  "kind": "comic",
+  "section": "만화",
+  "title": "귤이 되는 병",
+  "keywords": [
+   "귤",
+   "노란 손",
+   "할머니",
+   "뾰롱"
+  ],
+  "urls": [
+   "https://www.wikitree.co.kr/articles/1177739"
+  ],
+  "book_title": "",
+  "artist": "",
+  "artwork": ""
+ }
+]
