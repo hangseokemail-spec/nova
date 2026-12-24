@@ -11,13 +11,13 @@ S1, S2 = "뾰롱_캐릭터시트.png", "뾰롱네_캐릭터시트.png"
 H, RIM = 460, 9                     # 만든 스티커의 긴 변(px)과 흰 테두리 두께(px)
 # id, 이름, 묶음, 시트, 상자(2000px 너비로 줄여 본 좌표: 왼·위·오른·아래), 발밑 그림자가 시작되는 높이(없으면 None)
 CUT = [
- ("p_smile", "방긋", "얼굴", S2, (150, 975, 400, 1280), None), ("p_shock", "깜짝", "얼굴", S2, (440, 975, 680, 1280), None),
- ("p_worry", "걱정", "얼굴", S2, (730, 990, 970, 1280), None), ("p_hot", "으앙", "얼굴", S2, (992, 980, 1285, 1280), None),
- ("p_think", "음…", "얼굴", S2, (1318, 980, 1570, 1280), None), ("p_calm", "흐뭇", "얼굴", S2, (1605, 980, 1860, 1280), None),
  ("b_stand", "수첩 들기", "몸짓", S1, (140, 110, 520, 740), 640), ("b_walk", "걷기", "몸짓", S1, (590, 110, 970, 740), 640),
  ("b_note", "궁금", "몸짓", S1, (90, 825, 335, 1215), 1155), ("b_wow", "놀람", "몸짓", S1, (345, 805, 590, 1215), 1155),
  ("b_hug", "조마조마", "몸짓", S1, (625, 825, 850, 1215), 1155), ("b_yay", "야호", "몸짓", S1, (862, 815, 1122, 1215), 1155),
  ("b_ufo", "비행접시", "몸짓", S1, (1130, 895, 1492, 1215), 1130),
+ ("p_smile", "방긋", "얼굴", S2, (150, 975, 400, 1280), None), ("p_shock", "깜짝", "얼굴", S2, (440, 975, 680, 1280), None),
+ ("p_worry", "걱정", "얼굴", S2, (730, 990, 970, 1280), None), ("p_hot", "으앙", "얼굴", S2, (992, 980, 1285, 1280), None),
+ ("p_think", "음…", "얼굴", S2, (1318, 980, 1570, 1280), None), ("p_calm", "흐뭇", "얼굴", S2, (1605, 980, 1860, 1280), None),
  ("j_jiu", "지우", "가족", S2, (480, 270, 745, 955), 875), ("j_dad", "아빠", "가족", S2, (768, 70, 1090, 955), 875),
  ("j_mom", "엄마", "가족", S2, (1118, 130, 1405, 955), 875), ("j_gma", "할머니", "가족", S2, (1440, 180, 1745, 955), 875),
 ]
@@ -44,5 +44,8 @@ if __name__ == "__main__":
         im = cut(sheets[f], box, shade)
         im.quantize(255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(os.path.join(OUT, i + ".png"), optimize=True)
         man.append({"id": i, "label": label, "group": group, "w": im.width, "h": im.height})
+    old = json.load(open(os.path.join(OUT, "manifest.json"), encoding="utf-8"))["stickers"]     # 만화 칸에서 따로 오린 스티커(j_snow: 제7호 1화 2칸의 외투 입은 지우)는 그대로 둬요
+    for s in old:
+        if s["id"] not in {m["id"] for m in man}: man.insert(next((i for i, m in enumerate(man) if m["group"] == s["group"]), len(man)), s)
     json.dump({"note": "뾰롱 웹툰 공방 스티커. 만드는 법은 편집실/studio_stickers.py", "stickers": man}, open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(len(man), "장")

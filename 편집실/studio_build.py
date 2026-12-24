@@ -32,6 +32,16 @@ def _thirds(art, SD):
         f = os.path.join(SD, f"comic_{k+1}.png"); im.crop((x0, y0, x1 + 1, y1 + 1)).save(f); out.append(f)
     return out
 
+def _inside(im):
+    """그림 속 칸 테두리(검은 줄)를 잘라 내요. 화면이 칸마다 테두리를 그려서 그대로 두면 두 줄로 보여요."""
+    import numpy as np
+    a = np.asarray(im.convert("L")) < 90; H, W = a.shape
+    def cut(frac, n):                                 # 가장자리 5% 안에서 절반 넘게 검은 마지막 줄의 다음 줄까지
+        k = [i for i in range(max(1, n // 20)) if frac[i] > .5]
+        return k[-1] + 3 if k else 0
+    r, c = a.mean(axis=1), a.mean(axis=0)
+    return im.crop((cut(c, W), cut(r, H), W - cut(c[::-1], W), H - cut(r[::-1], H)))
+
 def studio_data(ID, SRC_DIRS, ROOT, IMG_OUT, PFX):
     meta = None
     for d in SRC_DIRS:
@@ -50,7 +60,7 @@ def studio_data(ID, SRC_DIRS, ROOT, IMG_OUT, PFX):
         print("웹툰 공방: 그림이 아직 없어요 →", art or "(art 없음)"); return None
     files = []
     for i, c in enumerate(cuts[:3], 1):
-        im = Image.open(c).convert("RGB"); im.thumbnail((1400, 1400))
+        im = _inside(Image.open(c).convert("RGB")); im.thumbnail((1400, 1400))
         f = os.path.join(IMG_OUT, f"{PFX}studio_{i}.jpg"); im.save(f, quality=88); files.append(f)
     w, h = Image.open(files[2]).size
     man = json.load(open(os.path.join(ROOT, "assets", "img", "studio", "manifest.json"), encoding="utf-8"))["stickers"]

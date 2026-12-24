@@ -1018,6 +1018,7 @@ article.art{position:relative}
 .wt-q{margin:0 0 6px;font:800 18px/1.4 'Noto Sans KR';color:var(--navy);word-break:keep-all}
 .wt-story{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px}
 .wt-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.wt-stage{scroll-margin:calc(var(--tabsH,44px) + 6px) 0 12px}
 .wt-mine{position:sticky;top:calc(var(--tabsH,44px) + 6px);z-index:12;min-width:0}
 .wt-tip{display:none;margin:10px 2px 0;font:600 14px/1.55 'Noto Sans KR';color:#5B5449;word-break:keep-all}
 @media (min-width:700px){.wt-story{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
@@ -1047,6 +1048,11 @@ article.art{position:relative}
 .wt-bb.shout::after{background:#FFF6C9}
 .wt-bb.think{border-radius:50%;border-style:dashed}
 .wt-bb.think::after{border:max(1.5px,.32cqw) solid #1C1C1C;border-radius:50%;width:.6em;height:.6em;bottom:-1em;transform:none}
+/* 꼬리 방향과 모양은 완성본(wtBubble)과 같게 */
+.wt-bb:not(.shout):not(.think){border-radius:999px}
+.wt-bb:not(.think)::after{transform:skewX(-28deg) rotate(45deg)}
+.wt-bb.tr:not(.think)::after{transform:skewX(28deg) rotate(45deg)}
+.wt-story .wt-pn .no{top:auto;bottom:8px}
 .wt-bb .ph{color:#9A9286;font-weight:700}
 .wt-tools{background:var(--paper2);border:1.5px solid var(--ink);border-radius:16px;padding:12px;box-shadow:3px 4px 0 rgba(28,26,23,.12)}
 .wt-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
@@ -2090,7 +2096,9 @@ function bindStudio(){
   const showSel = () => { const it = st.items[sel]; selBox.hidden = !it; txt.hidden = !it || it.t !== "bb"; tray.hidden = tab === "bb" && !txt.hidden;   // 말풍선을 고치는 동안은 모양 고르기를 접어요(말풍선 탭을 다시 누르면 새로 붙이기)
     if (it && it.t === "bb") { inp.value = it.txt || ""; $("#wtSty").querySelectorAll("[data-s]").forEach(b => b.classList.toggle("on", b.dataset.s === (it.sty || "say"))); } };
   const SPOT = [.3, .7, .5];
-  const add = it => { it.x = it.t === "bb" ? .5 : SPOT[st.items.filter(x => x.t !== "bb").length % 3]; if (st.items.length >= 24) { toast("한 칸에 24개까지 붙일 수 있어요"); return; } st.items.push(it); sel = st.items.length - 1; setPen(false); paint(); log("studio", {act: "add", t: it.t, k: it.k || it.sty}); };
+  const add = it => { const who = st.items.filter(x => x.t === "st").pop();
+    if (it.t === "bb" && who) { const left = who.x > .5; it.x = Math.min(.82, Math.max(.18, who.x + (left ? -.32 : .32))); it.f = left ? 1 : 0; }
+    else it.x = it.t === "bb" ? .5 : SPOT[st.items.filter(x => x.t !== "bb").length % 3]; if (st.items.length >= 24) { toast("한 칸에 24개까지 붙일 수 있어요"); return; } st.items.push(it); sel = st.items.length - 1; setPen(false); paint(); stage.scrollIntoView({block: "nearest"}); log("studio", {act: "add", t: it.t, k: it.k || it.sty}); };
   const drawTray = () => {
     $(".wt-tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.wt === tab));
     if (tab === "prop") tray.innerHTML = Object.keys(WT_PROPS).map(k => `<button class="ti" data-p="${k}" aria-label="${WT_PROPS[k][0]}">${WT_SVG(k)}<small>${WT_PROPS[k][0]}</small></button>`).join("");
@@ -2098,7 +2106,8 @@ function bindStudio(){
     else if (tab === "pen") tray.innerHTML = `<div class="wt-pens" style="grid-column:1/-1">${["#2B2B2B", "#E5483A", "#2F6FD6", "#2F9A4A", "#F2A93B", "#FFFFFF"].map(c => `<button class="pc${c === penC && !erase ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="펜 색"></button>`).join("")}<button class="pz${penW === 5 ? " on" : ""}" data-w="5">가늘게</button><button class="pz${penW === 11 ? " on" : ""}" data-w="11">굵게</button><button class="pz${erase ? " on" : ""}" data-e="1">지우개</button><button class="pz" data-x="1">그림만 지우기</button></div><p style="grid-column:1/-1;margin:4px 0 0;font:600 13px/1.5 'Noto Sans KR';color:#5B5449;word-break:keep-all">손가락으로 내 칸에 그려요. 스티커를 옮길 땐 다른 탭을 눌러요.</p>`;
     else tray.innerHTML = (D.stickers || []).filter(s => s.group === tab).map(s => `<button class="ti" data-s="${s.id}" aria-label="${esc(s.label)}"><img src="${s.src}" alt=""><small>${esc(s.label)}</small></button>`).join("");
     setPen(tab === "pen");
-    tray.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = STK[b.dataset.s]; add({t: "st", k: s.id, x: .5, y: .6, s: s.group === "가족" ? .17 : .27, f: 0}); });
+    tray.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = STK[b.dataset.s]; const w = s.half ? .24 : s.group === "가족" ? .17 : .27;
+      add({t: "st", k: s.id, x: .5, y: s.half ? 1 - w * PW * s.h / s.w / PH / 2 + .02 : .6, s: w, f: 0}); });   // 다리가 잘린 스티커(half)는 칸 바닥에 붙여요
     tray.querySelectorAll("[data-p]").forEach(b => b.onclick = () => add({t: "pr", k: b.dataset.p, x: .5, y: .55, s: .14, f: 0}));
     tray.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { add({t: "bb", sty: b.dataset.b, txt: "", x: .5, y: .24, s: .34, f: 0}); setTimeout(() => inp.focus(), 50); });
     tray.querySelectorAll(".pc").forEach(b => b.onclick = () => { penC = b.dataset.c; erase = false; drawTray(); });
@@ -3826,7 +3835,7 @@ const MSC = (() => {
     if (!line || my0 !== tok) return;
     run(async my => {
       await wait(450); if (my !== tok) return;
-      const hd = reduce() || coverMobile() || bottomOnly() ? null : document.querySelector(".sec-head h2") || document.querySelector(".nameplate h1");
+      const hd = s.kind === "studio" || reduce() || coverMobile() || bottomOnly() ? null : document.querySelector(".sec-head h2") || document.querySelector(".nameplate h1");
       const r = hd && hd.getBoundingClientRect();
       if (r && r.top > 40 && r.bottom < innerHeight - 140 && r.right + W() + 16 < innerWidth) {
         await hopTo(r.right + 12, r.bottom - Hh() + 2, my); if (my !== tok) return;
