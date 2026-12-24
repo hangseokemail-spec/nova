@@ -19,11 +19,14 @@ def _thirds(art, SD):
     im = Image.open(art).convert("RGB"); a = np.asarray(im.convert("L")).astype(int); H, W = a.shape
     dark = (a < 90).mean(axis=1)                      # 칸 테두리(검은 가로줄)가 지나는 줄
     lines = [y for y in range(H) if dark[y] > .5]
+    bands = []                                        # 이어진 줄을 한 테두리로 묶기: 테두리가 여섯이면 위·아래 둘씩이 한 칸
+    for y in lines:
+        if bands and y - bands[-1][1] <= 2: bands[-1][1] = y
+        else: bands.append([y, y])
     out = []
     for k in range(3):
-        lo, hi = H * k // 3, H * (k + 1) // 3
-        ys = [y for y in lines if lo - H // 30 <= y <= hi + H // 30]
-        y0, y1 = (min(ys), max(ys)) if len(ys) >= 2 and max(ys) - min(ys) > H // 6 else (lo, hi)
+        y0, y1 = H * k // 3, H * (k + 1) // 3 - 1
+        if len(bands) == 6: y0, y1 = bands[2 * k][0], bands[2 * k + 1][1]
         col = (a[y0:y1] < 90).mean(axis=0); xs = [x for x in range(W) if col[x] > .5]
         x0, x1 = (min(xs), max(xs)) if len(xs) >= 2 else (0, W)
         f = os.path.join(SD, f"comic_{k+1}.png"); im.crop((x0, y0, x1 + 1, y1 + 1)).save(f); out.append(f)
@@ -41,7 +44,8 @@ def studio_data(ID, SRC_DIRS, ROOT, IMG_OUT, PFX):
     if len(cuts) < 3 and art and os.path.exists(art):
         r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "comic_grid_slice.py"), art, "3", "1", SD])
         cuts = sorted(glob.glob(os.path.join(SD, "comic_*.png")))
-        if r.returncode or len(cuts) < 3: cuts = _thirds(art, SD)   # 마지막 칸이 눈밭처럼 하얘서 여백으로 잘못 읽히면 셋으로 나눠 자름
+        hs = [Image.open(c).size[1] for c in cuts]                  # 마지막 칸이 눈밭처럼 하얘서 여백으로 잘못 읽히면(칸이 모자라거나 한 칸만 납작하면) 셋으로 나눠 자름
+        if r.returncode or len(cuts) != 3 or min(hs) < .8 * max(hs): cuts = _thirds(art, SD)
     if len(cuts) < 3:
         print("웹툰 공방: 그림이 아직 없어요 →", art or "(art 없음)"); return None
     files = []
