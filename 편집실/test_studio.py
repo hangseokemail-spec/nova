@@ -21,6 +21,17 @@ async def run(vp, name):
         if await pg.query_selector('.wt-tray [data-sc]'):
             want = await pg.evaluate("document.querySelectorAll('.wt-tray [data-sc]:last-of-type .wt-it').length"); got = await pg.evaluate("document.querySelectorAll('.wt-stage .wt-it').length")
             assert want == got, f"행동 예시가 겹쳐 쌓임: {got}개(기대 {want}개)"
+            # 예시로 온 지우를 고친 뒤 다른 예시를 누르면 지우는 한 명만, 되돌리기를 누르면 고친 지우가 돌아오는지
+            items = "(()=>{const s=JSON.parse(localStorage.getItem('nova-1'));return Object.values(s.studio)[0].items})()"
+            jiu = lambda L: [x for x in L if x["k"].startswith("j_")]
+            await pg.click('.wt-tray [data-sc="0"]')
+            k = await pg.evaluate(items + ".findIndex(x => x.k.startsWith('j_'))")
+            jb = await (await pg.query_selector(f'.wt-stage .wt-it[data-i="{k}"]')).bounding_box()
+            await pg.mouse.move(jb["x"]+jb["width"]/2, jb["y"]+jb["height"]*.3); await pg.mouse.down(); await pg.mouse.move(jb["x"]+jb["width"]/2+25, jb["y"]+jb["height"]*.3, steps=4); await pg.mouse.up()
+            mine = await pg.evaluate(items); assert jiu(mine)[0].get("ex") == 2, "지우를 옮긴 표시가 없음"
+            await pg.click('.wt-tray [data-sc="5"]'); assert len(jiu(await pg.evaluate(items))) == 1, "지우가 둘이 됨"
+            await pg.click('#wtUndo'); assert await pg.evaluate(items) == mine, "되돌리기가 고친 장면을 돌려주지 못함"
+            assert await pg.is_hidden('#wtUndo')
             await pg.click('#wtClr'); await pg.click('#wtClr')
         # 얼굴 스티커, 몸짓, 말풍선
         await pg.click('.wt-tabs button[data-wt="몸짓"]'); await pg.click('.wt-tray [data-s="b_yay"]')
