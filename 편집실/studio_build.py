@@ -64,7 +64,7 @@ def studio_data(ID, SRC_DIRS, ROOT, IMG_OUT, PFX):
         f = os.path.join(IMG_OUT, f"{PFX}studio_{i}.jpg"); im.save(f, quality=88); files.append(f)
     w, h = Image.open(files[2]).size
     man = json.load(open(os.path.join(ROOT, "assets", "img", "studio", "manifest.json"), encoding="utf-8"))["stickers"]
-    base = {k: meta[k] for k in ("kicker", "ep", "title", "intro", "ask", "panelAlt", "lines", "twists", "tips") if k in meta}
+    base = {k: meta[k] for k in ("kicker", "ep", "title", "intro", "ask", "panelAlt", "lines", "twists", "tips", "scenes") if k in meta}
     base["ar"] = f"{w}/{h}"
     site = dict(base, panels=["assets/img/" + os.path.basename(f) for f in files[:2]], bg="assets/img/" + os.path.basename(files[2]),
                 stickers=[dict(s, src=f"assets/img/studio/{s['id']}.png") for s in man])

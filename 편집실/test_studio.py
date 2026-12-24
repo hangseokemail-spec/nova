@@ -16,6 +16,12 @@ async def run(vp, name):
         await pg.goto(URL); await pg.wait_for_timeout(1500)
         await pg.click('.tab[data-s="studio"]'); await pg.wait_for_timeout(800)
         await pg.screenshot(path=f"{SHOTS}/{name}_0.jpg", full_page=False, quality=80, type="jpeg")
+        # 행동 예시: 모두 놓아 보고, 다른 예시를 누르면 앞 예시가 치워지는지(손댄 것만 남음) 본 뒤 비우기
+        for b in await pg.query_selector_all('.wt-tray [data-sc]'): await pg.evaluate("i => document.querySelector(`.wt-tray [data-sc='${i}']`).click()", await b.get_attribute("data-sc"))
+        if await pg.query_selector('.wt-tray [data-sc]'):
+            want = await pg.evaluate("document.querySelectorAll('.wt-tray [data-sc]:last-of-type .wt-it').length"); got = await pg.evaluate("document.querySelectorAll('.wt-stage .wt-it').length")
+            assert want == got, f"행동 예시가 겹쳐 쌓임: {got}개(기대 {want}개)"
+            await pg.click('#wtClr'); await pg.click('#wtClr')
         # 얼굴 스티커, 몸짓, 말풍선
         await pg.click('.wt-tabs button[data-wt="몸짓"]'); await pg.click('.wt-tray [data-s="b_yay"]')
         st = await pg.query_selector('#wtStage'); bx = await st.bounding_box()
@@ -44,7 +50,7 @@ async def run(vp, name):
         saved = await pg.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('nova-1'));const v=Object.values(s.studio||{})[0]||{};return [ (v.items||[]).length, !!v.pen, (v.strip||'').length ]})()")
         # 새로 열어도 남아 있나
         await pg.reload(); await pg.wait_for_timeout(1200); await pg.click('.tab[data-s="studio"]'); await pg.wait_for_timeout(600)
-        kept = await pg.evaluate("document.querySelectorAll('.wt-it').length")
+        kept = await pg.evaluate("document.querySelectorAll('.wt-stage .wt-it').length")
         print(name, "책장", n, "가로넘침", ov, "저장", saved, "다시열기 항목", kept, "오류", [e for e in errs if 'textfit' not in e and 'Failed to load' not in e])
         await br.close()
 async def main():

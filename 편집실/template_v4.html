@@ -1055,9 +1055,10 @@ article.art{position:relative}
 .wt-story .wt-pn .no{top:auto;bottom:8px}
 .wt-bb .ph{color:#9A9286;font-weight:700}
 .wt-tools{background:var(--paper2);border:1.5px solid var(--ink);border-radius:16px;padding:12px;box-shadow:3px 4px 0 rgba(28,26,23,.12)}
-.wt-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.wt-tabs{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:6px;margin-bottom:10px}
 .wt-tabs button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:44px;padding:6px 2px;border-radius:12px;font:800 13px/1.2 'Noto Sans KR';color:#665F55;background:#EFE8D9;border:1.5px dashed #CDBFA3;display:grid;place-items:center}
 .wt-tabs button.on{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink)}
+@media (max-width:479px){.wt-tabs:has(:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}}
 .wt-tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-height:254px;overflow:auto;padding:2px}
 .wt-tray .ti{all:unset;box-sizing:border-box;cursor:pointer;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:grid;justify-items:center;gap:3px;padding:6px 4px;position:relative;transition:transform .16s,border-color .16s}
 .wt-tray .ti:hover{border-color:var(--ink);transform:translateY(-1px)}
@@ -1065,6 +1066,11 @@ article.art{position:relative}
 .wt-tray .ti small{text-align:center;font:700 12px/1.2 'Noto Sans KR';color:#4A443B;white-space:nowrap}
 .wt-tray .ti.bbk{align-content:center;min-height:84px;font:800 13.5px 'Noto Sans KR';color:var(--ink)}
 .wt-tray:has(.bbk){grid-template-columns:repeat(3,minmax(0,1fr))}
+.wt-tray:has(.act){grid-template-columns:repeat(3,minmax(0,1fr))}
+.wt-tray .ti.act{padding:4px 4px 7px;gap:5px;align-content:start}
+.wt-mini{position:relative;width:100%;aspect-ratio:var(--ar,16/9);border-radius:8px;overflow:hidden;background:#EEF3F8 center/cover;pointer-events:none}
+.wt-tray .ti .wt-mini img,.wt-tray .ti .wt-mini svg{height:auto}
+.wt-more{grid-column:1/-1;margin:2px 2px 0;font:600 13px/1.5 'Noto Sans KR';color:#5B5449;word-break:keep-all}
 .wt-pens{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .wt-pens .pc{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:3px solid #fff;outline:3px solid transparent;box-shadow:0 0 0 1.5px var(--line)}
 .wt-pens .pc.on{box-shadow:0 0 0 2.5px var(--ink)}
@@ -1072,7 +1078,7 @@ article.art{position:relative}
 .wt-pens .pz.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .wt-sel{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:12px}
 .wt-sel[hidden]{display:none}
-.wt-sel .row{display:grid;grid-template-columns:repeat(2,minmax(0,.8fr)) repeat(2,minmax(0,1.25fr)) minmax(0,.8fr);gap:6px}.wt-sel .row .wt-btn{padding:0 2px;font-size:13px;white-space:nowrap}
+.wt-sel .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.wt-sel .row .wt-btn[disabled]{opacity:.35;cursor:default}.wt-sel .row .wt-btn{padding:0 2px;font-size:13px;white-space:nowrap}
 .wt-tray[hidden]+.wt-sel{margin-top:0;border-top:0;padding-top:0}.wt-tray[hidden]{display:none}
 .wt-btn{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 13px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);font:800 13.5px 'Noto Sans KR';color:var(--ink);display:inline-grid;place-items:center;transition:transform .16s}
 .wt-btn:active{transform:translateY(1px)}
@@ -2037,8 +2043,12 @@ const ckey = k => IKEY + ":" + k;
    DATA.studio = {ep, title, kicker, intro, ask, ar, panels:[src, src], bg: src, lines:[...], twists:[...], stickers:[{id,label,group,src,w,h}]}
    아이가 만든 것은 이 기기에만(S.studio[IKEY]) — 서버로 보내지 않아요. 잠금 없음. */
 const WT_PROPS = {
+  fly: ["날아가는 눈뭉치", '<g stroke="#7FA9D6" stroke-width="5" stroke-linecap="round"><path d="M4 38 H34 M0 54 H28 M8 70 H36"/></g><circle cx="66" cy="54" r="27" fill="#fff" stroke="#1C1C1C" stroke-width="3"/><path d="M49 50 q6 -11 18 -13" stroke="#C9D8EC" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+  splat: ["퍽!", '<path d="M50 6 L59 26 L80 14 L74 36 L97 42 L78 55 L92 76 L68 71 L62 95 L48 76 L28 92 L29 69 L5 68 L22 51 L6 31 L30 33 L33 11 L45 26z" fill="#fff" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round"/><g fill="#C9D8EC"><circle cx="42" cy="46" r="6"/><circle cx="60" cy="56" r="7.5"/><circle cx="46" cy="64" r="3.5"/><circle cx="61" cy="38" r="3.5"/></g>'],
+  pile: ["눈뭉치 더미", '<g fill="#fff" stroke="#1C1C1C" stroke-width="3"><circle cx="50" cy="38" r="19"/><circle cx="29" cy="69" r="20"/><circle cx="71" cy="69" r="20"/></g><g stroke="#C9D8EC" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M39 35 q3 -7 11 -8 M17 66 q3 -8 12 -9 M59 66 q3 -8 12 -9"/></g>'],
+  dizzy: ["빙글빙글", '<ellipse cx="50" cy="52" rx="42" ry="17" fill="none" stroke="#7FA9D6" stroke-width="4" stroke-dasharray="9 8" stroke-linecap="round"/><g fill="#FFD95A" stroke="#1C1C1C" stroke-width="2.5" stroke-linejoin="round"><path d="M18 32 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1z"/><path d="M78 32 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1z"/><path d="M50 50 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1z"/></g>'],
   snowball: ["눈뭉치", '<circle cx="50" cy="54" r="34" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="3"/><path d="M28 50 q8 -14 24 -16" stroke="#C9D8EC" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="64" cy="66" r="4" fill="#DDE7F3"/><circle cx="40" cy="70" r="3" fill="#DDE7F3"/>'],
-  snowman: ["눈사람", '<circle cx="50" cy="70" r="24" fill="#fff" stroke="#1C1C1C" stroke-width="3"/><circle cx="50" cy="34" r="17" fill="#fff" stroke="#1C1C1C" stroke-width="3"/><circle cx="44" cy="32" r="2.4" fill="#1C1C1C"/><circle cx="56" cy="32" r="2.4" fill="#1C1C1C"/><path d="M49 38 l9 3 l-9 2z" fill="#F08A3C" stroke="#1C1C1C" stroke-width="1.5"/><path d="M36 48 q14 7 28 0" stroke="#D9534A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="64" r="2.4" fill="#1C1C1C"/><circle cx="50" cy="74" r="2.4" fill="#1C1C1C"/>'],
+  snowman: ["눈사람", '<circle cx="50" cy="70" r="24" fill="#fff" stroke="#1C1C1C" stroke-width="2.2"/><circle cx="50" cy="34" r="17" fill="#fff" stroke="#1C1C1C" stroke-width="2.2"/><g fill="none" stroke="#C9D8EC" stroke-width="4" stroke-linecap="round"><path d="M33 78 q8 10 20 9 M39 41 q5 6 13 5"/></g><circle cx="44" cy="32" r="2.4" fill="#1C1C1C"/><circle cx="56" cy="32" r="2.4" fill="#1C1C1C"/><path d="M49 38 l9 3 l-9 2z" fill="#F08A3C" stroke="#1C1C1C" stroke-width="1.5"/><path d="M36 48 q14 7 28 0" stroke="#D9534A" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="64" r="2.4" fill="#1C1C1C"/><circle cx="50" cy="74" r="2.4" fill="#1C1C1C"/>'],
   puddle: ["물웅덩이", '<ellipse cx="50" cy="64" rx="42" ry="15" fill="#BFE0F5" stroke="#1C1C1C" stroke-width="3"/><ellipse cx="38" cy="61" rx="12" ry="3.5" fill="#fff" opacity=".8"/><path d="M66 40 q4 8 0 10 q-4 -2 0 -10z" fill="#BFE0F5" stroke="#1C1C1C" stroke-width="2"/>'],
   heart: ["하트", '<path d="M50 84 C18 62 12 44 22 30 C32 17 47 22 50 34 C53 22 68 17 78 30 C88 44 82 62 50 84z" fill="#F48A9B" stroke="#1C1C1C" stroke-width="3" stroke-linejoin="round"/><path d="M30 34 q4 -6 10 -5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'],
   sweat: ["땀방울", '<path d="M50 14 C62 36 74 50 74 64 a24 24 0 0 1 -48 0 C26 50 38 36 50 14z" fill="#9FD3F2" stroke="#1C1C1C" stroke-width="3"/><path d="M40 60 q0 -8 6 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'],
@@ -2056,17 +2066,17 @@ function wtState(){ S.studio = S.studio || {}; return S.studio[IKEY] = S.studio[
 function studioHtml(){
   const D = DATA.studio || {}; if (!D.bg) return `<p class="wt-empty">이번 호 웹툰 공방은 준비 중이에요.</p>`;
   const g = [...new Set((D.stickers || []).map(s => s.group))];
-  const tabs = [...g.map(x => [x, x]), ["prop", "소품"], ["bb", "말풍선"], ["pen", "그리기"]];
+  const tabs = [...((D.scenes || []).length ? [["act", "행동"]] : []), ...g.map(x => [x, x]), ["prop", "소품"], ["bb", "말풍선"], ["pen", "그리기"]];
   return `<div class="wt">
     <div class="wt-hd"><div><div class="k">${esc(D.kicker || "뾰롱 웹툰 공방")} · ${esc(D.ep || "1화")}</div><h3>${esc(D.title || "")}</h3></div><div>${D.ask ? `<div class="wt-q">${esc(D.ask)}</div>` : ""}<p>${esc(D.intro || "")}</p></div></div>
     <div class="wt-story">${(D.panels || []).map((p, i) => `<div class="wt-pn"><span class="no">${i+1}</span><img src="${p}" alt="${esc((D.panelAlt || [])[i] || (i+1) + "번째 칸")}"></div>`).join("")}</div>
     <div class="wt-body"><div class="wt-mine">
-      <div class="wt-pn wt-stage" id="wtStage" style="--ar:${D.ar || "16/9"};background-image:url('${D.bg}')" aria-label="내가 완성하는 마지막 칸"><span class="no">${(D.panels || []).length + 1} · 내 칸</span><div class="hint" id="wtHint"><span>이 칸의 주인공을 골라 봐요<br>스티커를 누르면 여기에 붙어요</span></div><canvas class="pen" id="wtPen"></canvas></div>
+      <div class="wt-pn wt-stage" id="wtStage" style="--ar:${D.ar || "16/9"};background-image:url('${D.bg}')" aria-label="내가 완성하는 마지막 칸"><span class="no">${(D.panels || []).length + 1} · 내 칸</span><div class="hint" id="wtHint"><span>${(D.scenes || []).length ? "눈싸움을 할까, 눈사람을 만들까?<br>행동을 누르면 여기에 장면이 놓여요" : "이 칸의 주인공을 골라 봐요<br>스티커를 누르면 여기에 붙어요"}</span></div><canvas class="pen" id="wtPen"></canvas></div>
       ${(D.tips || []).length ? `<p class="wt-tip" id="wtTip"></p>` : ""}
     </div>
-    <div class="wt-tools"><div class="wt-tabs" style="grid-template-columns:repeat(${tabs.length},minmax(0,1fr))">${tabs.map(([k, n], i) => `<button data-wt="${esc(k)}"${i ? "" : ` class="on"`}>${esc(n)}</button>`).join("")}</div>
+    <div class="wt-tools"><div class="wt-tabs" style="--n:${tabs.length}">${tabs.map(([k, n], i) => `<button data-wt="${esc(k)}"${i ? "" : ` class="on"`}>${esc(n)}</button>`).join("")}</div>
       <div class="wt-tray" id="wtTray"></div>
-      <div class="wt-sel" id="wtSel" hidden><div class="row"><button class="wt-btn" data-a="-">작게</button><button class="wt-btn" data-a="+">크게</button><button class="wt-btn" data-a="flip">뒤집기</button><button class="wt-btn" data-a="front">맨 앞으로</button><button class="wt-btn del" data-a="del">빼기</button></div>
+      <div class="wt-sel" id="wtSel" hidden><div class="row"><button class="wt-btn" data-a="-">작게</button><button class="wt-btn" data-a="+">크게</button><button class="wt-btn" data-a="flip">뒤집기</button><button class="wt-btn" data-a="turn">돌리기</button><button class="wt-btn" data-a="front">앞으로</button><button class="wt-btn del" data-a="del">빼기</button></div>
         <div class="wt-txt" id="wtTxt" hidden><input id="wtIn" maxlength="30" placeholder="말풍선에 쓸 말 (30자까지)">
           <div class="seg" id="wtSty">${Object.entries(WT_BB).map(([k, n]) => `<button data-s="${k}">${n}</button>`).join("")}<button data-t="1">꼬리 ↔</button></div>
           <div class="chips" id="wtChips"><span id="wtLines" style="display:contents"></span>${(D.lines || []).length > 4 ? `<button class="more" id="wtMore">다른 대사 보기</button>` : ""}${(D.twists || []).length ? `<button class="twist" id="wtTwist">반전 대사 뽑기</button>` : ""}</div></div></div>
@@ -2079,37 +2089,46 @@ function bindStudio(){
   const D = DATA.studio || {}, stage = $("#wtStage"); if (!stage) return;
   const st = wtState(), tray = $("#wtTray"), selBox = $("#wtSel"), txt = $("#wtTxt"), inp = $("#wtIn"), pen = $("#wtPen"), hint = $("#wtHint");
   const STK = {}; (D.stickers || []).forEach(s => STK[s.id] = s);
-  let sel = -1, tab = (D.stickers || [])[0] ? D.stickers[0].group : "prop", penC = "#2B2B2B", penW = 5, erase = false;
+  let sel = -1, tab = (D.scenes || []).length ? "act" : (D.stickers || [])[0] ? D.stickers[0].group : "prop", penC = "#2B2B2B", penW = 5, erase = false;
   const arv = String(D.ar || "16/9").split("/").map(Number), PW = 960, PH = Math.round(PW * ((arv[1] || 9) / (arv[0] || 16)));
   pen.width = PW; pen.height = PH; const pg = pen.getContext("2d");
   if (st.pen) { const im = new Image(); im.onload = () => pg.drawImage(im, 0, 0, PW, PH); im.src = st.pen; }
   const keep = () => { save(); stage.classList.toggle("filled", st.items.length > 0 || !!st.pen); hint.hidden = st.items.length > 0 || !!st.pen; const tp = $("#wtTip"); if (tp) tp.textContent = D.tips[Math.min(D.tips.length - 1, st.items.length > 1 ? 1 : 0)]; };
+  const pic = it => { const tf = `transform:rotate(${it.r || 0}deg) scaleX(${it.f ? -1 : 1})`;
+    return it.t === "pr" ? `<div style="${tf}">${WT_SVG(it.k)}</div>` : STK[it.k] ? `<img src="${STK[it.k].src}" alt="${esc(STK[it.k].label)}" style="${tf}">` : ""; };
   const itemEl = (it, i) => {
     const d = document.createElement("div"); d.className = "wt-it" + (it.t === "bb" ? " bb" : "") + (i === sel ? " sel" : ""); d.dataset.i = i;
     Object.assign(d.style, {left: it.x * 100 + "%", top: it.y * 100 + "%", width: it.s * 100 + "%", zIndex: 10 + i});
-    if (it.t === "st") d.innerHTML = STK[it.k] ? `<img src="${STK[it.k].src}" alt="${esc(STK[it.k].label)}" style="transform:scaleX(${it.f ? -1 : 1})">` : "";
-    else if (it.t === "pr") d.innerHTML = `<div style="transform:scaleX(${it.f ? -1 : 1})">${WT_SVG(it.k)}</div>`;
+    if (it.t !== "bb") d.innerHTML = pic(it);
     else d.innerHTML = `<div class="wt-bb ${it.sty || "say"}${it.f ? " tr" : ""}" style="--fs:${(3.6 * (it.s / .3)).toFixed(2)}">${it.txt ? esc(it.txt) : `<span class="ph">여기에 말을 써요</span>`}</div>`;
     return d;
   };
   // 다리가 잘린 스티커(half)는 잘린 끝이 칸 바닥 위로 올라오지 않게 붙잡아요
   const floor = it => { const s = it.t === "st" && STK[it.k]; if (s && s.half) it.y = Math.max(it.y, 1.01 - it.s * PW * s.h / s.w / PH / 2); };
   const paint = () => { st.items.forEach(floor); stage.querySelectorAll(".wt-it").forEach(e => e.remove()); st.items.forEach((it, i) => stage.insertBefore(itemEl(it, i), pen)); showSel(); keep(); };
-  const showSel = () => { const it = st.items[sel]; selBox.hidden = !it; txt.hidden = !it || it.t !== "bb"; tray.hidden = tab === "bb" && !txt.hidden;   // 말풍선을 고치는 동안은 모양 고르기를 접어요(말풍선 탭을 다시 누르면 새로 붙이기)
+  const isHalf = it => !!(it && it.t === "st" && (STK[it.k] || {}).half);
+  const showSel = () => { const it = st.items[sel]; selBox.hidden = !it; selBox.querySelector('[data-a="turn"]').disabled = !it || it.t === "bb" || isHalf(it); txt.hidden = !it || it.t !== "bb"; tray.hidden = tab === "bb" && !txt.hidden;   // 말풍선을 고치는 동안은 모양 고르기를 접어요(말풍선 탭을 다시 누르면 새로 붙이기)
     if (it && it.t === "bb") { inp.value = it.txt || ""; $("#wtSty").querySelectorAll("[data-s]").forEach(b => b.classList.toggle("on", b.dataset.s === (it.sty || "say"))); } };
   const SPOT = [.3, .7, .5];
   const add = it => { const who = st.items.filter(x => x.t === "st").pop();
     if (it.t === "bb" && who) { const left = who.x > .5; it.x = Math.min(.82, Math.max(.18, who.x + (left ? -.32 : .32))); it.f = left ? 1 : 0; }
     else it.x = it.t === "bb" ? .5 : SPOT[st.items.filter(x => x.t !== "bb").length % 3]; if (st.items.length >= 24) { toast("한 칸에 24개까지 붙일 수 있어요"); return; } st.items.push(it); sel = st.items.length - 1; setPen(false); paint(); stage.scrollIntoView({block: "nearest"}); log("studio", {act: "add", t: it.t, k: it.k || it.sty}); };
+  // 행동 예시: 원고의 scenes를 칸에 놓아요. 아이가 손댄 것(ex가 지워진 것)과 직접 붙인 것은 다른 예시를 눌러도 그대로 남아요
+  const scene = sc => sc.items.map(([t, k, x, y, s, f, r]) => { const it = {t, k, x, y, s, f: f || 0, r: r || 0}; floor(it); return it; });
+  const putScene = sc => { const mine = st.items.filter(x => !x.ex), add = scene(sc).map(x => Object.assign(x, {ex: 1}));
+    if (mine.length + add.length > 24) { toast("한 칸에 24개까지 붙일 수 있어요"); return; }
+    st.items = [...add, ...mine]; sel = -1; setPen(false); paint(); stage.scrollIntoView({block: "nearest"}); log("studio", {act: "scene", k: sc.name}); };
   const drawTray = () => {
     $(".wt-tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.wt === tab));
-    if (tab === "prop") tray.innerHTML = Object.keys(WT_PROPS).map(k => `<button class="ti" data-p="${k}" aria-label="${WT_PROPS[k][0]}">${WT_SVG(k)}<small>${WT_PROPS[k][0]}</small></button>`).join("");
+    if (tab === "act") tray.innerHTML = D.scenes.map((sc, i) => `<button class="ti act" data-sc="${i}" aria-label="${esc(sc.name)}"><div class="wt-mini" style="--ar:${D.ar || "16/9"};background-image:url('${D.bg}')">${scene(sc).map(it => `<div class="wt-it" style="left:${it.x * 100}%;top:${it.y * 100}%;width:${it.s * 100}%">${pic(it)}</div>`).join("")}</div><small>${esc(sc.name)}</small></button>`).join("") + `<p class="wt-more">옮기고 돌리고 말풍선을 붙여 내 장면으로!</p>`;
+    else if (tab === "prop") tray.innerHTML = Object.keys(WT_PROPS).map(k => `<button class="ti" data-p="${k}" aria-label="${WT_PROPS[k][0]}">${WT_SVG(k)}<small>${WT_PROPS[k][0]}</small></button>`).join("");
     else if (tab === "bb") tray.innerHTML = Object.entries(WT_BB).map(([k, n]) => `<button class="ti bbk" data-b="${k}"><div class="wt-bb ${k}" style="--fs:3.6;font-size:13px;padding:6px 10px">${n}</div></button>`).join("");
     else if (tab === "pen") tray.innerHTML = `<div class="wt-pens" style="grid-column:1/-1">${["#2B2B2B", "#E5483A", "#2F6FD6", "#2F9A4A", "#F2A93B", "#FFFFFF"].map(c => `<button class="pc${c === penC && !erase ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="펜 색"></button>`).join("")}<button class="pz${penW === 5 ? " on" : ""}" data-w="5">가늘게</button><button class="pz${penW === 11 ? " on" : ""}" data-w="11">굵게</button><button class="pz${erase ? " on" : ""}" data-e="1">지우개</button><button class="pz" data-x="1">그림만 지우기</button></div><p style="grid-column:1/-1;margin:4px 0 0;font:600 13px/1.5 'Noto Sans KR';color:#5B5449;word-break:keep-all">손가락으로 내 칸에 그려요. 스티커를 옮길 땐 다른 탭을 눌러요.</p>`;
     else tray.innerHTML = (D.stickers || []).filter(s => s.group === tab).map(s => `<button class="ti" data-s="${s.id}" aria-label="${esc(s.label)}"><img src="${s.src}" alt=""><small>${esc(s.label)}</small></button>`).join("");
     setPen(tab === "pen");
     tray.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = STK[b.dataset.s]; const w = s.half ? .24 : s.group === "가족" ? .17 : .27;
       add({t: "st", k: s.id, x: .5, y: s.half ? 1 - w * PW * s.h / s.w / PH / 2 + .02 : .6, s: w, f: 0}); const it = st.items[sel]; if (s.half && it && it.k === s.id && it.x < .5) { it.f = 1; paint(); } });   // 다리가 잘린 스티커(half)는 칸 바닥에 붙이고, 왼쪽에 서면 칸 안쪽을 보게 뒤집어요
+    tray.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => putScene(D.scenes[+b.dataset.sc]));
     tray.querySelectorAll("[data-p]").forEach(b => b.onclick = () => add({t: "pr", k: b.dataset.p, x: .5, y: .55, s: .14, f: 0}));
     tray.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { add({t: "bb", sty: b.dataset.b, txt: "", x: .5, y: .24, s: .34, f: 0}); setTimeout(() => inp.focus(), 50); });
     tray.querySelectorAll(".pc").forEach(b => b.onclick = () => { penC = b.dataset.c; erase = false; drawTray(); });
@@ -2128,7 +2147,7 @@ function bindStudio(){
     const r = stage.getBoundingClientRect(), it = st.items[sel]; drag = {el, dx: (e.clientX - r.left) / r.width - it.x, dy: (e.clientY - r.top) / r.height - it.y};
     try { stage.setPointerCapture(e.pointerId); } catch(_) {} e.preventDefault();
   });
-  stage.addEventListener("pointermove", e => { if (!drag) return; const r = stage.getBoundingClientRect(), it = st.items[sel]; if (!it) return;
+  stage.addEventListener("pointermove", e => { if (!drag) return; const r = stage.getBoundingClientRect(), it = st.items[sel]; if (!it) return; delete it.ex;
     it.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width - drag.dx)); it.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height - drag.dy));
     floor(it); drag.el.style.left = it.x * 100 + "%"; drag.el.style.top = it.y * 100 + "%"; });
   const end = () => { if (drag) { drag = null; keep(); } };
@@ -2141,9 +2160,9 @@ function bindStudio(){
   const pend = () => { if (!drawing) return; drawing = false; st.pen = pen.toDataURL("image/png"); keep(); };
   pen.addEventListener("pointerup", pend); pen.addEventListener("pointercancel", pend);
   // 고르기 막대
-  selBox.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const it = st.items[sel]; if (!it) return; const a = b.dataset.a;
+  selBox.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const it = st.items[sel]; if (!it) return; const a = b.dataset.a; delete it.ex;
     if (a === "+") it.s = Math.min(.9, it.s * 1.18); else if (a === "-") it.s = Math.max(.06, it.s / 1.18);
-    else if (a === "flip") it.f = it.f ? 0 : 1; else if (a === "front") { st.items.push(st.items.splice(sel, 1)[0]); sel = st.items.length - 1; }
+    else if (a === "flip") it.f = it.f ? 0 : 1; else if (a === "turn") it.r = ((it.r || 0) + 30) % 360; else if (a === "front") { st.items.push(st.items.splice(sel, 1)[0]); sel = st.items.length - 1; }
     else if (a === "del") { st.items.splice(sel, 1); sel = -1; }
     paint(); });
   inp.oninput = () => { const it = st.items[sel]; if (!it || it.t !== "bb") return; it.txt = inp.value.slice(0, 30); const bb = stage.querySelector(`.wt-it[data-i="${sel}"] .wt-bb`); if (bb) bb.innerHTML = it.txt ? esc(it.txt) : `<span class="ph">여기에 말을 써요</span>`; keep(); };
@@ -2184,7 +2203,7 @@ async function wtCompose(D, st, PW, PH, pen){
     const src = it.t === "st" ? (STK[it.k] || {}).src : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(WT_SVG(it.k));
     const im = await wtImg(src); if (!im) continue;
     const w = it.s * PW, h = w * (im.naturalHeight || im.height) / (im.naturalWidth || im.width);
-    g.save(); g.translate(it.x * PW, it.y * PH); if (it.f) g.scale(-1, 1); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
+    g.save(); g.translate(it.x * PW, it.y * PH); g.rotate((it.r || 0) * Math.PI / 180); if (it.f) g.scale(-1, 1); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
   }
   g.drawImage(pen, 0, 0, PW, PH); return c;
 }
@@ -3821,7 +3840,7 @@ const MSC = (() => {
   function onGo(s){
     cur = s.id; closeMenu();
     const my0 = interrupt(), h = homeXY(); place(h.x, h.y); face(1);
-    if (hidden()) return;
+    if (hidden() || s.kind === "studio") return;   // 공방에서는 말풍선이 도구 상자를 가려서 조용히 서 있어요
     let line = "";
     if (!M.intro) { M.intro = 1; save(); line = `안녕하세요, ${ch().name}${ch().ye}! 저를 누르면 가고 싶은 곳으로 데려다주고, 다른 친구로 바꿀 수도 있어요.`; }
     else if (M.hi !== ch().id && tr()) { M.hi = ch().id; save(); line = tr().hi(ch().name); }
@@ -3830,7 +3849,6 @@ const MSC = (() => {
       if (ids.length) line = r === ids.length ? `${s.name} 탭은 벌써 다 읽었어요!` : r ? `${s.name} 탭 ${ids.length}편 가운데 ${r}편 읽었어요. 조금만 더!` : `${s.name} 탭이에요. 끝까지 읽으면 제가 도장을 찍어 줄게요.`;
       else if (s.kind === "quiz") line = "틀려도 괜찮아요. 천천히 생각해 봐요.";
       else if (s.kind === "sudoku") line = "가로줄, 세로줄, 굵은 칸마다 같은 숫자는 한 번만!";
-      else if (s.kind === "studio") line = "마지막 칸은 작가님 차례예요. 뾰롱을 웃겨 주세요!";
       else if (s.kind === "stampbook") line = "모은 도장을 구경해 볼까요?";
     }
     seen.add(s.id);
