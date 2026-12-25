@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도트 그림 전화기 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .dph- 부분만 템플릿에 실림(build_v9.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.dph-sim{box-sizing:border-box;max-width:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif}
+.dph-sim *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.dph-sim button{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:15px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-height:44px;min-width:44px;padding:6px 8px;cursor:pointer;border-radius:0;touch-action:manipulation}
+.dph-sim button.dph-on{background:var(--ink);color:var(--paper)}
+.dph-row{display:flex;gap:6px;margin:0 10px 8px}
+.dph-row button{flex:1 1 0}
+.dph-now{display:flex;align-items:center;gap:6px;margin:0 10px 8px;border:1.5px solid var(--navy);background:#F3F5F8;padding:4px}
+.dph-now>div{flex:1;min-width:0;text-align:center;line-height:1.35}
+.dph-nk{font-size:13px;font-weight:700;color:var(--gray)}
+.dph-nv{font-size:20px;font-weight:900;color:var(--navy);height:28px;line-height:28px;white-space:nowrap}
+.dph-nv.dph-long{font-size:16px}
+.dph-ns{font-size:13px;color:var(--gray);height:19px;line-height:19px;white-space:nowrap}
+.dph-board{display:grid;grid-template-columns:repeat(12,1fr);width:calc(100% - 20px);max-width:384px;margin:0 auto 8px;border:2px solid var(--ink);background:var(--line);gap:1px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.dph-c{aspect-ratio:1/1;background:#fff}
+.dph-c.dph-cur{background:#EAF0F7}
+.dph-c.dph-k{background:var(--ink)}
+.dph-c.dph-k.dph-cur{background:var(--navy)}
+.dph-list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:4px 6px;margin:0 10px 8px}
+.dph-sim .dph-list button{display:flex;align-items:center;gap:5px;min-height:40px;padding:2px 5px;font-size:15px;border:1px solid var(--line);background:#fff;text-align:left}
+.dph-sim .dph-list button.dph-cur{border:1.5px solid var(--navy);background:#EAF0F7}
+.dph-sim .dph-list button.dph-bad{border:1.5px solid var(--red);background:#FFF7F5}
+.dph-list i{font-style:normal;flex:0 0 18px;font-size:12px;color:var(--gray);text-align:right}
+.dph-list b{font-weight:900;min-width:0}
+.dph-list b.dph-long{font-size:11.5px;letter-spacing:-.04em}
+.dph-sum{margin:0 10px 8px;border:1px solid var(--line);background:#fff;padding:7px 8px;text-align:center;font-size:15.5px;line-height:1.55;font-weight:700;word-break:keep-all}
+.dph-sum b{color:var(--red);font-size:20px;font-weight:900}
+.dph-msg{font-size:14.5px;line-height:1.6;margin:0 10px 8px;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:62px;word-break:keep-all}
+.dph-done{margin:0 10px 8px;border:1.5px solid var(--navy);background:#F3F5F8;color:var(--navy);padding:9px 10px;font-size:15px;font-weight:700;line-height:1.6;text-align:center;word-break:keep-all}
+.dph-sim [hidden]{display:none!important}
+@media (min-width:600px){.dph-nv.dph-long{font-size:18px}.dph-list b.dph-long{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제7호 수학 「숫자 33개로 하트 보내기」 시뮬레이터 시험판(기자2).</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 도트 그림 전화기 (dotPhoneHtml / bindDotPhone, id·클래스 접두사 dph) ---------- */
+const DPH_HEART = "............|..##....##..|.####..####.|############|############|############|.##########.|..########..|...######...|....####....|.....##.....|............";
+const DPH_Q = [
+  {name: "눈사람", g: "....####....|....####....|..########..|...######...|...#.##.#...|...######...|....####....|..########..|.####..####.|.##########.|.####..####.|..########.."},
+  {name: "별", g: ".....##.....|.....##.....|....####....|....####....|############|.##########.|..########..|...######...|..########..|..###..###..|.###....###.|.#........#."}
+];
+function dphCells(s){ return s.split("|").join("").split("").map(c => c === "#" ? 1 : 0); }
+function dphCode(row){              // 흰 칸부터 번갈아 세기. 첫 칸이 검으면 0부터
+  const out = []; let c = 0, n = 0;
+  row.forEach(v => { if (v === c) n++; else { out.push(n); c = v; n = 1; } });
+  out.push(n); return out;
+}
+function dotPhoneHtml(){
+  return `<div class="sim dph-sim" id="dphSim">
+    <div class="sim-head">직접 해 보기 · 도트 그림 전화기</div>
+    <p class="sim-goal">칸을 눌러 칠하면 그림이 숫자로 바뀌어요. 거꾸로 <b>숫자만 보고 숨은 그림</b>을 찾아낼 수도 있어요.</p>
+    <div class="dph-row"><button id="dphM0">그려서 숫자로</button><button id="dphM1">숫자만 보고 그리기</button></div>
+    <div class="dph-row" id="dphQs"><button id="dphQ0"></button><button id="dphQ1"></button></div>
+    <div class="dph-now"><button id="dphUp" aria-label="윗줄">▲</button><div><div class="dph-nk" id="dphNk"></div><div class="dph-nv" id="dphNv"></div><div class="dph-ns" id="dphNs"></div></div><button id="dphDn" aria-label="아랫줄">▼</button></div>
+    <div class="dph-board" id="dphBoard" role="img" aria-label="가로 12칸, 세로 12칸 모눈">${'<div class="dph-c"></div>'.repeat(144)}</div>
+    <div class="dph-sum" id="dphSum"></div>
+    <div class="dph-msg" id="dphMsg" aria-live="polite"></div>
+    <div class="dph-done" id="dphDone" hidden>두 그림을 모두 찾아냈어요. 숫자만 듣고도 그림을 그릴 수 있게 됐네요.</div>
+    <div class="dph-row" id="dphT0"><button id="dphHeart">하트</button><button id="dphCheck">체크무늬</button><button id="dphClear">모두 지우기</button></div>
+    <div class="dph-row" id="dphT1"><button id="dphTest">맞는지 보기</button><button id="dphWipe">다시 칠하기</button></div>
+    <div class="dph-list" id="dphList">${Array.from({length: 12}, (_, r) => `<button data-r="${r}"><i>${r + 1}</i><b></b></button>`).join("")}</div>
+  </div>`;
+}
+function bindDotPhone(){
+  const root = document.getElementById("dphSim"); if (!root || root.dataset.on) return; root.dataset.on = "1";
+  const $ = id => document.getElementById(id), KEY = "nova7-dots";
+  const board = $("dphBoard"), cells = Array.from(board.children), items = Array.from($("dphList").children);
+  const blank = () => new Array(144).fill(0), ok = a => Array.isArray(a) && a.length === 144;
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { st = {}; }
+  const pics = [0, 1, 2].map(i => st.pics && ok(st.pics[i]) ? st.pics[i].map(v => v ? 1 : 0) : blank());   // 0 내 그림, 1·2 숨은 그림
+  const sol = [0, 1].map(i => !!(st.sol && st.sol[i]));
+  let mode = 0, q = 0, cur = 0, bad = [];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({pics: pics, sol: sol})); } catch(e) {} };
+  const G = () => pics[mode ? q + 1 : 0];
+  const row = (g, r) => g.slice(r * 12, r * 12 + 12);
+  const say = t => { $("dphMsg").textContent = t; };
+  const target = () => dphCells(DPH_Q[q].g);
+  const words = code => code.map((n, i) => (i % 2 ? "검은 칸 " : "흰 칸 ") + n).join(", ");
+  function draw(){
+    const g = G(), src = mode ? target() : g;
+    cells.forEach((el, i) => { el.className = "dph-c" + (g[i] ? " dph-k" : "") + (Math.floor(i / 12) === cur ? " dph-cur" : ""); });
+    let total = 0;
+    items.forEach((el, r) => {
+      const code = dphCode(row(src, r)); total += code.length;
+      const b = el.querySelector("b"); b.textContent = code.join("·"); b.className = code.length > 7 ? "dph-long" : "";
+      el.className = (r === cur ? "dph-cur" : "") + (bad.indexOf(r) >= 0 ? " dph-bad" : "");
+    });
+    const code = dphCode(row(src, cur)), nv = $("dphNv");
+    $("dphNk").textContent = `${cur + 1}번째 줄`;
+    nv.textContent = code.join(code.length > 7 ? "·" : " · "); nv.className = "dph-nv" + (code.length > 7 ? " dph-long" : "");
+    $("dphNs").textContent = code.length > 3 ? "흰 칸부터 번갈아 세어요" : words(code);
+    $("dphSum").innerHTML = mode ? `이 그림은 숫자 <b>${total}</b>개로 되어 있어요.`
+      : `144칸 그림이 숫자 <b>${total}</b>개가 됐어요.${total > 144 ? "<br>칸 수보다 더 많아졌어요." : ""}`;
+    $("dphM0").className = mode ? "" : "dph-on"; $("dphM1").className = mode ? "dph-on" : "";
+    $("dphQs").hidden = !mode; $("dphT1").hidden = !mode; $("dphT0").hidden = !!mode;
+    [0, 1].forEach(i => { const b = $("dphQ" + i); b.className = i === q ? "dph-on" : ""; b.textContent = `그림 ${"①②"[i]}` + (sol[i] ? ` ${DPH_Q[i].name}` : ""); });
+    $("dphDone").hidden = !(mode && sol[0] && sol[1]);
+  }
+  function wrong(){ const g = G(), t = target(), w = []; for (let r = 0; r < 12; r++) if (row(g, r).join() !== row(t, r).join()) w.push(r); return w; }
+  function win(){ sol[q] = true; bad = []; save(); say(`맞아요. 숨은 그림은 ${DPH_Q[q].name}이었어요.` + (sol[1 - q] ? "" : ` 그림 ${"①②"[1 - q]}에도 하나 더 숨어 있어요.`)); }
+  function intro(){
+    if (!mode) return "칸을 누르거나 손가락으로 쭉 끌어 칠해 보세요. 칠한 칸을 다시 누르면 지워져요.";
+    return wrong().length ? "위 칸의 숫자는 흰 칸부터 번갈아 센 수예요. 한 줄씩 검은 칸을 칠하고 ▼로 내려가요." : `숨은 그림은 ${DPH_Q[q].name}이었어요.`;
+  }
+  function sw(m, k){ mode = m; q = k; cur = 0; bad = []; draw(); say(intro()); }
+  // ---- 누르기·끌기: 처음 누른 칸을 칠하면 끄는 동안 모두 칠하고, 지우면 모두 지움 ----
+  let pen = null, last = -1;
+  const at = e => {
+    const b = board.getBoundingClientRect(), x = Math.floor((e.clientX - b.left - 2) / (b.width - 4) * 12), y = Math.floor((e.clientY - b.top - 2) / (b.height - 4) * 12);
+    return x < 0 || y < 0 || x > 11 || y > 11 ? -1 : y * 12 + x;
+  };
+  function paint(i){
+    if (i < 0){ last = -1; return; }
+    const g = G();
+    if (last >= 0 && last !== i){           // 빨리 끌어도 건너뛰지 않게 사이 칸도 칠함
+      const x0 = last % 12, y0 = Math.floor(last / 12), dx = i % 12 - x0, dy = Math.floor(i / 12) - y0, n = Math.max(Math.abs(dx), Math.abs(dy));
+      for (let k = 1; k <= n; k++) g[(y0 + Math.round(dy * k / n)) * 12 + x0 + Math.round(dx * k / n)] = pen;
+    } else g[i] = pen;
+    last = i; cur = Math.floor(i / 12); bad = bad.filter(r => r !== cur); draw();
+  }
+  board.addEventListener("pointerdown", e => {
+    const i = at(e); if (i < 0 || pen !== null) return; e.preventDefault();
+    try { board.setPointerCapture(e.pointerId); } catch(_) {}
+    pen = G()[i] ? 0 : 1; last = -1; paint(i);
+  });
+  board.addEventListener("pointermove", e => { if (pen !== null){ const i = at(e); if (i !== last) paint(i); } });
+  const end = () => {
+    if (pen === null) return; pen = null; last = -1; save();
+    if (mode){ if (!wrong().length) win(); draw(); return; }
+    const c = dphCode(row(G(), cur));
+    say(`${cur + 1}번째 줄은 ${c.join("·")}${"136780".indexOf(String(c[c.length - 1]).slice(-1)) >= 0 ? "이에요" : "예요"}. 모두 더하면 ${c.reduce((a, b) => a + b, 0)}예요.` + (c[0] === 0 ? " 첫 칸이 검어서 0부터 적었어요." : ""));
+  };
+  board.addEventListener("pointerup", end); board.addEventListener("pointercancel", end);
+  $("dphM0").onclick = () => sw(0, q); $("dphM1").onclick = () => sw(1, q);
+  $("dphQ0").onclick = () => sw(1, 0); $("dphQ1").onclick = () => sw(1, 1);
+  $("dphUp").onclick = () => { cur = (cur + 11) % 12; draw(); }; $("dphDn").onclick = () => { cur = (cur + 1) % 12; draw(); };
+  items.forEach((el, r) => { el.onclick = () => { cur = r; draw(); }; });
+  const put = (g, t) => { pics[0] = g; save(); draw(); say(t); };
+  $("dphHeart").onclick = () => put(dphCells(DPH_HEART), "하트예요. 숫자 33개면 전화로 불러 줄 수 있어요. 칸을 고쳐 나만의 하트로 바꿔 보세요.");
+  $("dphCheck").onclick = () => put(blank().map((_, i) => (i % 12 + Math.floor(i / 12)) % 2), "체크무늬는 색이 한 칸마다 바뀌어요. 1만 끝없이 적느라 숫자가 150개나 돼요.");
+  $("dphClear").onclick = () => put(blank(), "흰 줄은 12 하나로 끝나요. 다시 그려 보세요.");
+  $("dphWipe").onclick = () => { pics[q + 1] = blank(); bad = []; cur = 0; save(); draw(); say(intro()); };
+  $("dphTest").onclick = () => {
+    bad = wrong();
+    if (!bad.length) win();
+    else { cur = bad[0]; say(bad.length > 6 ? `아직 ${bad.length}줄이 숫자와 달라요. 빨간 줄부터 한 줄씩 맞춰 보세요.` : `${bad.map(r => r + 1).join(", ")}번째 줄이 숫자와 달라요. 흰 칸부터 다시 세어 보세요.`); }
+    draw();
+  };
+  draw(); say(intro());
+}
+document.getElementById("simMount").innerHTML = dotPhoneHtml();
+bindDotPhone();
+</script>
+</body>
+</html>

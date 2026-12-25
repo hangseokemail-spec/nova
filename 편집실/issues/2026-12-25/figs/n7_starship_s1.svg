@@ -1,0 +1,43 @@
+<svg viewBox="0 0 720 790" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="스타십 비행 차례: 발사, 두 토막이 갈라짐, 6분 남짓 만에 부스터 귀환, 지구를 14바퀴 돈 우주선이 약 22시간 뒤 귀환">
+<rect width="720" height="790" fill="#FBF8F1"/>
+<defs><marker id="mC8372D" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#C8372D"/></marker><marker id="m1F3A5F" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1F3A5F"/></marker></defs>
+<text x="24" y="46" font-size="27" font-weight="700" fill="#1C1A17" text-anchor="start">두 토막이 돌아온 차례</text>
+<text x="24" y="76" font-size="18" font-weight="500" fill="#6B655C" text-anchor="start">같은 발사대를 두 번 그렸어요. 실제 비율과는 달라요.</text>
+<rect x="16" y="96" width="688" height="470" rx="16" fill="#fff" stroke="#E2DACB" stroke-width="2"/>
+<line x1="36" y1="500" x2="684" y2="500" stroke="#1C1A17" stroke-width="3"/>
+<path d="M89 404V366Q91 350 100 346Q109 350 111 366V404Z" fill="#1F3A5F" stroke="#1C1A17" stroke-width="2.5"/><path d="M89 388l-9 16h9zM111 388l9 16h-9z" fill="#1F3A5F" stroke="#1C1A17" stroke-width="2"/>
+<rect x="89" y="404" width="22" height="82" rx="3" fill="#C8372D" stroke="#1C1A17" stroke-width="2.5"/><path d="M91 486l-3 9h24l-3-9z" fill="#1C1A17"/>
+<text x="100" y="532" font-size="21" font-weight="700" fill="#1C1A17" text-anchor="middle">① 발사</text>
+<rect x="251" y="232" width="22" height="82" rx="3" fill="#C8372D" stroke="#1C1A17" stroke-width="2.5"/><path d="M253 314l-3 9h24l-3-9z" fill="#1C1A17"/>
+<path d="M251 208V170Q253 154 262 150Q271 154 273 170V208Z" fill="#1F3A5F" stroke="#1C1A17" stroke-width="2.5"/><path d="M251 192l-9 16h9zM273 192l9 16h-9z" fill="#1F3A5F" stroke="#1C1A17" stroke-width="2"/>
+<path d="M100 330C104 270 150 215 236 214" fill="none" stroke="#1F3A5F" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" marker-end="url(#m1F3A5F)"/>
+<text x="184" y="190" font-size="21" font-weight="700" fill="#1C1A17" text-anchor="end">② 갈라짐</text>
+<rect x="396" y="356" width="26" height="144" fill="none" stroke="#6B655C" stroke-width="3"/><path d="M396 356l26 24M422 356l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M396 380l26 24M422 380l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M396 404l26 24M422 404l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M396 428l26 24M422 428l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M396 452l26 24M422 452l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M396 382H334M396 396H334" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<rect x="351" y="370" width="22" height="82" rx="3" fill="#C8372D" stroke="#1C1A17" stroke-width="2.5"/><path d="M353 452l-3 9h24l-3-9z" fill="#1C1A17"/>
+<rect x="630" y="356" width="26" height="144" fill="none" stroke="#6B655C" stroke-width="3"/><path d="M630 356l26 24M656 356l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M630 380l26 24M656 380l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M630 404l26 24M656 404l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M630 428l26 24M656 428l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M630 452l26 24M656 452l-26 24" stroke="#6B655C" stroke-width="2"/><path d="M630 382H568M630 396H568" stroke="#1C1A17" stroke-width="6" stroke-linecap="round"/>
+<path d="M585 432V394Q587 378 596 374Q605 378 607 394V432Z" fill="#1F3A5F" stroke="#1C1A17" stroke-width="2.5"/><path d="M585 416l-9 16h9zM607 416l9 16h-9z" fill="#1F3A5F" stroke="#1C1A17" stroke-width="2"/>
+<path d="M284 290C330 296 356 314 361 356" fill="none" stroke="#C8372D" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" marker-end="url(#mC8372D)"/>
+<text x="338" y="352" font-size="21" font-weight="700" fill="#C8372D" text-anchor="end">③ 부스터 귀환</text>
+<path d="M284 176C320 150 370 140 418 150" fill="none" stroke="#1F3A5F" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" marker-end="url(#m1F3A5F)"/>
+<circle cx="500" cy="190" r="42" fill="#DCE8F2" stroke="#1F3A5F" stroke-width="2.5"/>
+<text x="500" y="197" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">지구</text>
+<ellipse cx="500" cy="190" rx="78" ry="60" fill="none" stroke="#1F3A5F" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="500" y="124" font-size="20" font-weight="700" fill="#1F3A5F" text-anchor="middle">궤도를 14바퀴</text>
+<path d="M580 200C640 220 610 300 597 358" fill="none" stroke="#1F3A5F" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" marker-end="url(#m1F3A5F)"/>
+<text x="380" y="532" font-size="19" font-weight="500" fill="#C8372D" text-anchor="middle">기계팔이 붙잡음</text>
+<text x="606" y="532" font-size="19" font-weight="500" fill="#1F3A5F" text-anchor="middle">기계팔이 붙잡음</text>
+<text x="588" y="322" font-size="21" font-weight="700" fill="#1F3A5F" text-anchor="end">④ 우주선 귀환</text>
+<rect x="16" y="584" width="688" height="186" rx="16" fill="#fff" stroke="#E2DACB" stroke-width="2"/>
+<text x="40" y="622" font-size="21" font-weight="700" fill="#1C1A17" text-anchor="start">발사한 뒤 흐른 시간</text>
+<line x1="70" y1="672" x2="650" y2="672" stroke="#6B655C" stroke-width="6" stroke-linecap="round"/>
+<path d="M392 658l-10 28M408 658l-10 28" stroke="#FBF8F1" stroke-width="10"/><path d="M390 658l-10 28M408 658l-10 28" stroke="#1C1A17" stroke-width="2.5"/>
+<circle cx="70" cy="672" r="12" fill="#1C1A17"/>
+<text x="46" y="718" font-size="23" font-weight="700" fill="#1C1A17" text-anchor="start">0분</text>
+<text x="46" y="746" font-size="19" font-weight="500" fill="#1C1A17" text-anchor="start">발사</text>
+<circle cx="230" cy="672" r="12" fill="#C8372D"/>
+<text x="230" y="718" font-size="23" font-weight="700" fill="#C8372D" text-anchor="middle">6분 남짓</text>
+<text x="230" y="746" font-size="19" font-weight="500" fill="#C8372D" text-anchor="middle">부스터 귀환</text>
+<circle cx="650" cy="672" r="12" fill="#1F3A5F"/>
+<text x="676" y="718" font-size="23" font-weight="700" fill="#1F3A5F" text-anchor="end">약 22시간 뒤</text>
+<text x="676" y="746" font-size="19" font-weight="500" fill="#1F3A5F" text-anchor="end">우주선 귀환</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 690" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="떡볶이 한 그릇 값 4,000원이 재료값 1,500원, 가게 값과 일한 값 1,500원, 남긴 돈 1,000원으로 나뉘는 그림">
+<rect width="720" height="690" fill="#FBF8F1"/>
+<text x="36" y="50" font-size="30" font-weight="900" fill="#1C1A17" text-anchor="start">떡볶이 한 그릇 값, 어디로 갔을까?</text>
+<text x="36" y="86" font-size="22" font-weight="500" fill="#6B655C" text-anchor="start">손님이 100명 온 날, 한 그릇마다 나눠 본 돈</text>
+<rect x="36" y="112" width="648" height="170" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="2.5" />
+<path d="M66,186 h112 q-6,56 -40,56 h-32 q-34,0 -40,-56 z" fill="#FBF8F1" stroke="#1C1A17" stroke-width="3"/><ellipse cx="122" cy="186" rx="56" ry="15" fill="#C8372D" stroke="#1C1A17" stroke-width="3"/><rect x="92" y="180" width="30" height="9" rx="4.5" fill="#F7C9B8" stroke="#1C1A17" stroke-width="1.5" transform="rotate(-12 92 180)"/><rect x="120" y="176" width="30" height="9" rx="4.5" fill="#F7C9B8" stroke="#1C1A17" stroke-width="1.5" transform="rotate(10 120 176)"/><rect x="136" y="184" width="30" height="9" rx="4.5" fill="#F7C9B8" stroke="#1C1A17" stroke-width="1.5" transform="rotate(-8 136 184)"/><text x="196" y="154" font-size="25" font-weight="900" fill="#1F3A5F" text-anchor="start">손님이 낸 돈 = 판 돈 4,000원</text>
+<rect x="194" y="184" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="250.0" y="220.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<rect x="314" y="184" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="370.0" y="220.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<rect x="434" y="184" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="490.0" y="220.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<rect x="554" y="184" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="610.0" y="220.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<path d="M150,284 L140,326" stroke="#1C1A17" stroke-width="4" fill="none"/><path d="M130,324 h20 l-10,14 z" fill="#1C1A17"/><path d="M360,284 L360,326" stroke="#1C1A17" stroke-width="4" fill="none"/><path d="M350,324 h20 l-10,14 z" fill="#1C1A17"/><path d="M570,284 L580,326" stroke="#C8372D" stroke-width="4" fill="none"/><path d="M570,324 h20 l-10,14 z" fill="#C8372D"/><rect x="36" y="340" width="208" height="270" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="2.5" />
+<text x="140" y="378" font-size="25" font-weight="900" fill="#1C1A17" text-anchor="middle">재료값</text>
+<text x="140" y="408" font-size="20" font-weight="500" fill="#6B655C" text-anchor="middle">떡, 어묵, 고추장</text>
+<rect x="50" y="440" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="106.0" y="476.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<path d="M174,440 h50 l6,10 l-6,10 l6,10 l-6,10 l6,10 l-6,8 h-50 z" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5"/><text x="199" y="476" font-size="16" font-weight="800" fill="#1F3A5F" text-anchor="middle">500원</text>
+<text x="140" y="560" font-size="34" font-weight="900" fill="#1C1A17" text-anchor="middle">1,500원</text>
+<rect x="256" y="340" width="208" height="270" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="2.5" />
+<text x="360" y="378" font-size="25" font-weight="900" fill="#1C1A17" text-anchor="middle">가게 값·일한 값</text>
+<text x="360" y="408" font-size="20" font-weight="500" fill="#6B655C" text-anchor="middle">빌린 값, 가스, 일손</text>
+<path d="M270,440 l6,10 l-6,10 l6,10 l-6,10 l6,10 l-6,8 h56 v-58 z" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5"/><text x="300" y="476" font-size="16" font-weight="800" fill="#1F3A5F" text-anchor="middle">500원</text>
+<rect x="338" y="440" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="394.0" y="476.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<text x="360" y="560" font-size="34" font-weight="900" fill="#1C1A17" text-anchor="middle">1,500원</text>
+<rect x="476" y="340" width="208" height="270" rx="10" fill="#fff" stroke="#C8372D" stroke-width="5" />
+<text x="580" y="378" font-size="25" font-weight="900" fill="#C8372D" text-anchor="middle">남긴 돈</text>
+<text x="580" y="408" font-size="20" font-weight="500" fill="#6B655C" text-anchor="middle">사장님 주머니</text>
+<rect x="556" y="440" width="112" height="58" rx="6" fill="#DCE5EF" stroke="#1F3A5F" stroke-width="2.5" />
+<text x="612.0" y="476.0" font-size="20" font-weight="800" fill="#1F3A5F" text-anchor="middle">천 원</text>
+<circle cx="518" cy="470" r="30" fill="#F6D9BF" stroke="#1C1A17" stroke-width="2.5"/><path d="M487,460 q31,-38 62,0 z" fill="#1C1A17"/><circle cx="508" cy="473" r="3" fill="#1C1A17"/><circle cx="528" cy="473" r="3" fill="#1C1A17"/><path d="M509,483 q9,9 18,0" fill="none" stroke="#1C1A17" stroke-width="2.5"/><text x="580" y="560" font-size="34" font-weight="900" fill="#C8372D" text-anchor="middle">1,000원</text>
+<text x="360" y="654" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">4,000원 − 1,500원 − 1,500원 = 1,000원</text>
+</svg>

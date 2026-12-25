@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>요일 마술사 시뮬레이터 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .wdm- 부분만 템플릿에 실림(build_v9.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.wdm-sim{box-sizing:border-box;max-width:100%;overflow:hidden;font-family:'Noto Sans KR',sans-serif}
+.wdm-sim *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.wdm-sim button,.wdm-sim select{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:16px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-height:46px;padding:6px 4px;border-radius:0;touch-action:manipulation}
+.wdm-sim button{cursor:pointer}
+.wdm-sim button:disabled{cursor:default;color:var(--gray);border-color:var(--line)}
+.wdm-years{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 12px 8px}
+.wdm-sim .wdm-years button.wdm-on{background:var(--ink);color:var(--paper)}
+.wdm-date{display:flex;gap:6px;margin:0 12px 8px}
+.wdm-date select{flex:1 1 0;min-width:0;background:#fff;text-align:center;text-align-last:center}
+.wdm-date button{flex:1.3 1 0;min-width:0}
+.wdm-q{margin:0 12px 8px;border:1.5px solid var(--navy);background:#F3F5F8;padding:9px 8px;text-align:center;line-height:1.5}
+.wdm-q b{display:block;font-size:21px;font-weight:900;color:var(--navy);word-break:keep-all}
+.wdm-q span{font-size:14px;color:var(--ink)}
+.wdm-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 12px 8px}
+.wdm-sim .wdm-days button{font-size:19px;font-weight:900;min-width:0}
+.wdm-sim .wdm-days button.wdm-pick{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wdm-sim .wdm-days button.wdm-ans{background:#FFF3D6;color:var(--red);border:2.5px solid var(--red)}
+.wdm-walk{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;margin:0 12px 8px;min-height:62px}
+.wdm-st{border:1px solid var(--line);background:#fff;text-align:center;padding:4px 5px;min-width:44px;font-size:13px;line-height:1.35}
+.wdm-st b{display:block;font-size:17px;font-weight:900}
+.wdm-st.wdm-base{border:2px solid var(--navy);background:#F3F5F8}
+.wdm-st.wdm-goal{border:2px solid var(--red);background:#FFF7F5}
+.wdm-st.wdm-goal b{color:var(--red)}
+.wdm-leg{display:flex;align-items:center;gap:4px}
+.wdm-ar{font-size:12.5px;color:var(--gray);text-align:center;line-height:1.2}
+.wdm-msg{font-size:14.5px;line-height:1.65;margin:0 12px 8px;background:#FFF3D6;border-left:4px solid var(--red);padding:8px 10px;min-height:64px;word-break:keep-all}
+.wdm-done{margin:0 12px 8px;border:1.5px solid var(--navy);background:#F3F5F8;color:var(--navy);padding:9px 10px;font-size:15px;font-weight:700;line-height:1.6;text-align:center;word-break:keep-all}
+.wdm-row{display:flex;gap:6px;margin:0 12px}
+.wdm-row button{flex:1 1 0}
+.wdm-cnt{font-size:13.5px;color:var(--gray);text-align:center;margin:0 12px 8px}
+.wdm-sim [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제7호 수학 「달력 없이 2027년 요일 맞히기」 시뮬레이터 시험판(기자2).</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 요일 마술사 (weekdayMagicHtml / bindWeekdayMagic, id·클래스 접두사 wdm) ---------- */
+const WDM_W = "일월화수목금토";
+function wdmLeap(y){ return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); }
+function wdmLast(y, m){ return m === 2 ? (wdmLeap(y) ? 29 : 28) : [4, 6, 9, 11].indexOf(m) >= 0 ? 30 : 31; }
+function wdmBaseDay(y, m){ return [wdmLeap(y) ? 4 : 3, wdmLeap(y) ? 29 : 28, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12][m - 1]; }   // 달마다 외울 기준 날
+function wdmBase(y){                   // 그해 기준 요일: 2027년 일요일(0)에서 한 해에 한 칸, 2월 29일이 있는 해는 두 칸
+  let w = 0;
+  for (let k = 2028; k <= y; k++) w += wdmLeap(k) ? 2 : 1;
+  for (let k = 2027; k > y; k--) w -= wdmLeap(k) ? 2 : 1;
+  return ((w % 7) + 7) % 7;
+}
+function wdmWalk(y, m, d){             // 기준 날에서 일주일씩, 그다음 하루씩
+  const b = wdmBaseDay(y, m), dir = d < b ? -1 : 1, st = [{d: b, w: wdmBase(y), by: 0}];
+  let cur = b, w = st[0].w;
+  while (Math.abs(d - cur) >= 7){ cur += 7 * dir; st.push({d: cur, w: w, by: 7 * dir}); }
+  while (cur !== d){ cur += dir; w = (w + dir + 7) % 7; st.push({d: cur, w: w, by: dir}); }
+  return st;
+}
+function weekdayMagicHtml(){
+  const op = (n, u) => Array.from({length: n}, (_, i) => `<option value="${i + 1}">${i + 1}${u}</option>`).join("");
+  return `<div class="sim wdm-sim" id="wdmSim">
+    <div class="sim-head">직접 해 보기 · 요일 마술사</div>
+    <p class="sim-goal">날짜를 고르고 <b>요일을 먼저 맞혀</b> 보세요. 그다음 기준 날에서 답까지 함께 걸어가요.</p>
+    <div class="wdm-years" id="wdmYears">${[2026, 2027, 2028, 2029, 2030].map(y => `<button data-y="${y}">${y}</button>`).join("")}</div>
+    <div class="wdm-date"><select id="wdmM" aria-label="월">${op(12, "월")}</select><select id="wdmD" aria-label="일">${op(31, "일")}</select><button id="wdmRand">아무 날이나</button></div>
+    <div class="wdm-q"><b id="wdmQ"></b><span id="wdmBase"></span></div>
+    <div class="wdm-days" id="wdmDays">${WDM_W.split("").map((c, i) => `<button data-w="${i}" aria-label="${c}요일">${c}</button>`).join("")}</div>
+    <div class="wdm-walk" id="wdmWalk"></div>
+    <div class="wdm-msg" id="wdmMsg" aria-live="polite"></div>
+    <div class="wdm-done" id="wdmDone" hidden>세 번 연속 맞혔어요. 이제 달력 없이도 요일을 찾아갈 수 있어요.</div>
+    <div class="wdm-cnt" id="wdmCnt"></div>
+    <div class="wdm-row"><button id="wdmHint">기준 날 보기</button><button id="wdmNext">다음 날짜</button></div>
+  </div>`;
+}
+function bindWeekdayMagic(){
+  const root = document.getElementById("wdmSim"); if (!root || root.dataset.on) return; root.dataset.on = "1";
+  const $ = id => document.getElementById(id), KEY = "nova7-weekday";
+  const days = Array.from($("wdmDays").children), years = Array.from($("wdmYears").children);
+  let y = 2027, m = 5, d = 5, done = false, run = [], timer = null, won = false;   // run: 이번에 연속으로 맞힌 날짜(같은 날은 한 번만)
+  try { won = localStorage.getItem(KEY) === "3"; } catch(e) {}
+  const slow = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const say = t => { $("wdmMsg").textContent = t; };
+  const cnt = () => { $("wdmCnt").textContent = `연속으로 맞힌 날짜 ${run.length}개` + (won && run.length < 3 ? " · 세 번 연속 맞힌 적 있음" : ""); $("wdmDone").hidden = run.length < 3; };
+  function fresh(){                    // 새 날짜로 물음 바꾸기
+    clearTimeout(timer); timer = null; done = false;
+    d = Math.min(d, wdmLast(y, m));
+    Array.from($("wdmD").options).forEach((o, i) => { o.hidden = o.disabled = i >= wdmLast(y, m); });
+    $("wdmM").value = m; $("wdmD").value = d;
+    years.forEach(b => { b.className = +b.dataset.y === y ? "wdm-on" : ""; });
+    days.forEach(b => { b.className = ""; b.disabled = false; });
+    $("wdmQ").textContent = `${y}년 ${m}월 ${d}일은 무슨 요일?`;
+    $("wdmBase").textContent = `${y}년의 기준 요일은 ${WDM_W[wdmBase(y)]}요일`;
+    $("wdmWalk").innerHTML = ""; $("wdmHint").disabled = false; cnt();
+    say("기준 날에서 며칠 떨어져 있는지 세어 보세요. 일곱 칸은 제자리예요. 요일을 하나 골라 보세요.");
+  }
+  function chip(s, i, last){
+    const ar = s.by ? `<div class="wdm-ar">${Math.abs(s.by) === 7 ? "7일" : "하루"}<br>${s.by > 0 ? "뒤 →" : "앞 →"}</div>` : "";
+    return `<div class="wdm-leg">${ar}<div class="wdm-st${i === 0 ? " wdm-base" : ""}${i === last ? " wdm-goal" : ""}">${s.d}일<b>${WDM_W[s.w]}</b></div></div>`;
+  }
+  function pick(w){
+    if (done) return; done = true;
+    days.forEach(b => { b.disabled = true; if (+b.dataset.w === w) b.className = "wdm-pick"; }); $("wdmHint").disabled = true;
+    const st = wdmWalk(y, m, d), last = st.length - 1, ans = st[last].w, key = y + "-" + m + "-" + d;
+    let k = 0; $("wdmWalk").innerHTML = ""; say("기준 날에서 걸어가 볼게요.");
+    const fin = () => {
+      timer = null; days[ans].className = "wdm-ans";
+      const gap = Math.abs(d - st[0].d), rest = gap % 7, way = d < st[0].d ? "앞" : "뒤";
+      const how = !gap ? `${m}월 ${d}일이 바로 기준 날이에요.` : `기준 날 ${m}월 ${st[0].d}일에서 ${gap}일 ${way}${way === "앞" ? "이에요" : "예요"}.` + (gap >= 7 ? (rest ? ` 일주일씩 묶으면 ${rest}일이 남아요.` : " 일주일씩 딱 떨어지니 요일이 같아요.") : "");
+      if (w === ans){
+        const again = run.indexOf(key) >= 0; if (!again) run.push(key);
+        if (run.length >= 3 && !won){ won = true; try { localStorage.setItem(KEY, "3"); } catch(e) {} }
+        say(`맞아요, ${WDM_W[ans]}요일이에요. ${how}` + (again ? " 이미 맞힌 날짜라 횟수는 그대로예요." : ""));
+      } else { run = []; say(`답은 ${WDM_W[ans]}요일이에요. ${how} 다음 날짜로 다시 해 보세요.`); }
+      cnt();
+    };
+    const step = () => {
+      $("wdmWalk").insertAdjacentHTML("beforeend", chip(st[k], k, last));
+      if (k++ === last) fin(); else timer = setTimeout(step, 380);
+    };
+    if (slow) step(); else { $("wdmWalk").innerHTML = st.map((s, i) => chip(s, i, last)).join(""); fin(); }
+  }
+  function rand(){
+    let a, b, n = 0;
+    do { a = 1 + Math.floor(Math.random() * 12); b = 1 + Math.floor(Math.random() * wdmLast(y, a)); } while (((a === m && b === d) || run.indexOf(y + "-" + a + "-" + b) >= 0) && n++ < 50);
+    m = a; d = b; fresh();
+  }
+  years.forEach(b => { b.onclick = () => { y = +b.dataset.y; fresh(); }; });
+  $("wdmM").onchange = e => { m = +e.target.value; fresh(); };
+  $("wdmD").onchange = e => { d = +e.target.value; fresh(); };
+  $("wdmRand").onclick = rand; $("wdmNext").onclick = rand;
+  days.forEach(b => { b.onclick = () => pick(+b.dataset.w); });
+  $("wdmHint").onclick = () => { const b = wdmBaseDay(y, m); say(`${m}월의 기준 날은 ${m}월 ${b}일, ${WDM_W[wdmBase(y)]}요일이에요. ${m}월 ${d}일까지 며칠인지 세어 보세요.`); };
+  fresh();
+}
+document.getElementById("simMount").innerHTML = weekdayMagicHtml();
+bindWeekdayMagic();
+</script>
+</body>
+</html>

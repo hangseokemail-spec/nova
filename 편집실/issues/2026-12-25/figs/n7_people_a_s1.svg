@@ -1,0 +1,34 @@
+<svg viewBox="0 0 720 620" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="같은 그림 두 점을 두 모둠에게 보여 주면서, 오래 걸렸다는 말을 서로 다른 그림에 붙여요. 두 모둠의 대답을 견주면 그림의 힘과 말의 힘을 가려볼 수 있어요."><rect width="720" height="620" fill="#FBF8F1"/>
+<text x="360" y="44" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">그림은 그대로 두고, 말만 바꿔요</text>
+<text x="360" y="78" font-size="20" font-weight="500" fill="#6B655C" text-anchor="middle">사람들을 두 모둠으로 나누는 까닭</text>
+<rect x="24" y="100" width="324" height="256" fill="#fff" stroke="#1F3A5F" stroke-width="3"/>
+<rect x="24" y="100" width="324" height="44" fill="#1F3A5F"/>
+<text x="186" y="130" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">㉮ 모둠이 듣는 말</text>
+<text x="108" y="178" font-size="21" font-weight="900" fill="#1C1A17" text-anchor="middle">그림 1</text>
+<g transform="translate(38,192)"><rect width="140" height="94" fill="#E3ECF3"/><path d="M0 46 L36 28 L74 46 L106 26 L140 44 V94 H0 Z" fill="#C4D2DF"/><path d="M0 58 H140 V94 H0 Z" fill="#9FBDD3"/><path d="M0 78 Q50 66 84 94 H0 Z" fill="#fff"/><path d="M22 84 V20 M22 44 L36 30 M22 36 L10 24" stroke="#6B655C" stroke-width="4" fill="none"/><path d="M74 66 H122 L114 80 H82 Z" fill="#A9825A" stroke="#1C1A17" stroke-width="2"/><rect width="140" height="94" fill="none" stroke="#1C1A17" stroke-width="2.5"/></g>
+<rect x="38" y="300" width="140" height="40" fill="#FFF3D6"/>
+<text x="108" y="327" font-size="19" font-weight="900" fill="#1C1A17" text-anchor="middle">오래 걸렸어요</text>
+<text x="264" y="178" font-size="21" font-weight="900" fill="#1C1A17" text-anchor="middle">그림 2</text>
+<g transform="translate(194,192)"><rect width="140" height="94" fill="#E3ECF3"/><path d="M0 46 L36 28 L74 46 L106 26 L140 44 V94 H0 Z" fill="#C4D2DF"/><path d="M0 54 H140 V94 H0 Z" fill="#fff"/><path d="M44 94 Q64 74 60 54 H72 Q84 74 78 94 Z" fill="#C4D2DF"/><path d="M112 16 L94 44 H102 L88 68 H136 L122 44 H130 Z" fill="#4F7F68" stroke="#1C1A17" stroke-width="2"/><path d="M4 64 H46 M4 74 H46 M10 58 V82 M34 58 V82" stroke="#8A6B4A" stroke-width="4"/><rect width="140" height="94" fill="none" stroke="#1C1A17" stroke-width="2.5"/></g>
+<rect x="194" y="300" width="140" height="40" fill="#EDE8DC"/>
+<text x="264" y="327" font-size="19" font-weight="700" fill="#6B655C" text-anchor="middle">금방 그렸어요</text>
+<rect x="372" y="100" width="324" height="256" fill="#fff" stroke="#C8372D" stroke-width="3"/>
+<rect x="372" y="100" width="324" height="44" fill="#C8372D"/>
+<text x="534" y="130" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">㉯ 모둠이 듣는 말</text>
+<text x="456" y="178" font-size="21" font-weight="900" fill="#1C1A17" text-anchor="middle">그림 1</text>
+<g transform="translate(386,192)"><rect width="140" height="94" fill="#E3ECF3"/><path d="M0 46 L36 28 L74 46 L106 26 L140 44 V94 H0 Z" fill="#C4D2DF"/><path d="M0 58 H140 V94 H0 Z" fill="#9FBDD3"/><path d="M0 78 Q50 66 84 94 H0 Z" fill="#fff"/><path d="M22 84 V20 M22 44 L36 30 M22 36 L10 24" stroke="#6B655C" stroke-width="4" fill="none"/><path d="M74 66 H122 L114 80 H82 Z" fill="#A9825A" stroke="#1C1A17" stroke-width="2"/><rect width="140" height="94" fill="none" stroke="#1C1A17" stroke-width="2.5"/></g>
+<rect x="386" y="300" width="140" height="40" fill="#EDE8DC"/>
+<text x="456" y="327" font-size="19" font-weight="700" fill="#6B655C" text-anchor="middle">금방 그렸어요</text>
+<text x="612" y="178" font-size="21" font-weight="900" fill="#1C1A17" text-anchor="middle">그림 2</text>
+<g transform="translate(542,192)"><rect width="140" height="94" fill="#E3ECF3"/><path d="M0 46 L36 28 L74 46 L106 26 L140 44 V94 H0 Z" fill="#C4D2DF"/><path d="M0 54 H140 V94 H0 Z" fill="#fff"/><path d="M44 94 Q64 74 60 54 H72 Q84 74 78 94 Z" fill="#C4D2DF"/><path d="M112 16 L94 44 H102 L88 68 H136 L122 44 H130 Z" fill="#4F7F68" stroke="#1C1A17" stroke-width="2"/><path d="M4 64 H46 M4 74 H46 M10 58 V82 M34 58 V82" stroke="#8A6B4A" stroke-width="4"/><rect width="140" height="94" fill="none" stroke="#1C1A17" stroke-width="2.5"/></g>
+<rect x="542" y="300" width="140" height="40" fill="#FFF3D6"/>
+<text x="612" y="327" font-size="19" font-weight="900" fill="#1C1A17" text-anchor="middle">오래 걸렸어요</text>
+<text x="360" y="398" font-size="24" font-weight="900" fill="#1C1A17" text-anchor="middle">두 모둠의 대답을 견줘요</text>
+<rect x="24" y="418" width="672" height="66" fill="#fff" stroke="#6B655C" stroke-width="2"/>
+<text x="44" y="459" font-size="21" font-weight="700" fill="#1C1A17" text-anchor="start">두 모둠 모두 그림 1을 좋아하면</text>
+<text x="676" y="459" font-size="21" font-weight="900" fill="#1F3A5F" text-anchor="end">그림 1의 힘</text>
+<rect x="24" y="496" width="672" height="66" fill="#fff" stroke="#6B655C" stroke-width="2"/>
+<text x="44" y="537" font-size="21" font-weight="700" fill="#1C1A17" text-anchor="start">'오래'를 따라 좋아하는 쪽이 바뀌면</text>
+<text x="676" y="537" font-size="21" font-weight="900" fill="#C8372D" text-anchor="end">말의 힘</text>
+<text x="360" y="596" font-size="18" font-weight="500" fill="#6B655C" text-anchor="middle">방법을 설명하려고 그린 그림이에요. 실험에 쓴 그림이 아니에요.</text>
+</svg>

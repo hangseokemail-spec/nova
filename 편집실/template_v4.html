@@ -1671,7 +1671,7 @@ function shopHtml(id, k, P){
 function bindShop(el, id, P, st){
   if (P.mode === "unit") {
     const u = P.unit || 100, un = P.unitName || "g", got = st.got = st.got || {}, score = el.querySelector(".score");
-    const per = it => it.price / it.amount * u;
+    const per = it => Math.round(it.price * u / it.amount * 100) / 100;
     const tally = () => { const n = Object.keys(got).length; if (!n) return; const r = P.rounds.filter((R, j) => got[j] != null && best(R) === got[j]).length;
       score.textContent = n === P.rounds.length ? `${n}문제 가운데 ${r}번 싼 쪽을 골랐어요.` : `${n}/${P.rounds.length} 골랐어요`; if (n === P.rounds.length) st.done = 1; };
     const best = R => { const v = R.items.map(per), lo = Math.min(...v); return v.indexOf(lo); };

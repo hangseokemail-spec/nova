@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 그림 고르기 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .twopic- 부분만 실림(build_v9.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.twopic-sim .twopic-row{display:grid;grid-template-columns:1fr;gap:14px;margin:4px 14px 0}
+.twopic-sim .twopic-card{border:2px solid var(--ink);background:#fff;font-family:'Noto Sans KR',sans-serif;min-width:0}
+.twopic-sim .twopic-card.twopic-mine{outline:4px solid var(--navy);outline-offset:0}
+.twopic-sim .twopic-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#E9E3D6}
+.twopic-sim .twopic-tag{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;padding:9px 11px;font-size:15px;line-height:1.4;border-top:2px solid var(--ink)}
+.twopic-sim .twopic-tag b{font-weight:900;font-size:17px;color:var(--red);white-space:nowrap}
+.twopic-sim .twopic-tag span{font-weight:700}
+.twopic-sim .twopic-btn{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:16px;line-height:1.35;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 14px;min-height:48px;cursor:pointer;border-radius:0;touch-action:manipulation}
+.twopic-sim .twopic-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.twopic-sim .twopic-btn[hidden]{display:none}
+.twopic-sim .twopic-card .twopic-btn{display:block;width:calc(100% - 22px);margin:0 11px 11px;background:var(--ink);color:var(--paper)}
+.twopic-sim .twopic-card .twopic-btn[hidden]{display:none}
+.twopic-sim .twopic-say{margin:12px 14px 0;font-family:'Noto Sans KR',sans-serif;font-size:15.5px;line-height:1.7;overflow-wrap:break-word}
+.twopic-sim .twopic-say[hidden]{display:none}
+.twopic-sim .twopic-say b{color:var(--navy)}
+.twopic-sim .twopic-say p{margin:0 0 8px;font-family:inherit;font-size:inherit;line-height:inherit;text-indent:0}
+.twopic-sim .twopic-secret{border-left:4px solid var(--red);background:#FFF3D6;padding:10px 12px 4px}
+.twopic-sim .twopic-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 14px 0}
+.twopic-sim .twopic-acts[hidden]{display:none}
+.twopic-sim p.twopic-note{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--gray);margin:12px 14px 0;line-height:1.55}
+@media (min-width:620px){
+.twopic-sim .twopic-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제7호 사람 ⓐ '두 그림 고르기' 시험판. 그림 주소는 조립한 화면에서 정해져요.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 두 그림 고르기 (twopicSimHtml / bindTwopicSim, id·클래스 접두사 twopic) ---------- */
+function twopicSrc(k){
+  const d = (typeof DATA !== "undefined" && DATA) || (typeof window !== "undefined" && window.__INLINE__) || null;   // 한 파일 미리보기에서는 그림이 __INLINE__에 들어 있어요
+  return (d && d.images && d.images[k]) || "assets/img/" + k + ".jpg";
+}
+function twopicSimHtml(){
+  const card = (k, name, alt) => `<div class="twopic-card" data-k="${k}">
+        <img src="${twopicSrc("n7_" + k)}" alt="${alt}">
+        <div class="twopic-tag"><span>${name}</span><b data-hour="${k}"></b></div>
+        <button type="button" class="twopic-btn" data-pick="${k}" aria-label="${name}이 더 좋아요">이 그림이 더 좋아요</button>
+      </div>`;
+  return `<div class="sim twopic-sim" id="twopicSim">
+    <div class="sim-head">직접 해 보기 · 두 그림 고르기</div>
+    <p class="sim-goal" id="twopicGoal"></p>
+    <div class="twopic-row">
+      ${card("g4", "호숫가 그림", "눈 덮인 호숫가에 자작나무와 나무배가 있는 겨울 풍경")}
+      ${card("g5", "눈길 그림", "나무 울타리 사이로 눈길이 굽어지고 전나무가 선 겨울 풍경")}
+    </div>
+    <div class="twopic-say" id="twopicSay" aria-live="polite" hidden></div>
+    <div class="twopic-acts" id="twopicActs" hidden></div>
+    <p class="twopic-note">고른 것은 이 기기에만 남고, 어디에도 보내지 않아요.</p>
+  </div>`;
+}
+function bindTwopicSim(){
+  const root = document.getElementById("twopicSim");
+  if (!root || root.dataset.twopicBound) return;
+  root.dataset.twopicBound = "1";
+  const $t = id => root.querySelector("#" + id);
+  const KEY = "nova-twopic-v1", NAME = {g4: "호숫가 그림", g5: "눈길 그림"};
+  const other = k => k === "g4" ? "g5" : "g4";
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { return {}; } }
+  function save(o){ try { localStorage.setItem(KEY, JSON.stringify(Object.assign(load(), o, {t: Date.now()}))); } catch(e) {} }
+  let first = load().long;                                  // 이 기기에서 처음 '30시간' 표가 붙은 그림
+  if (first !== "g4" && first !== "g5"){ first = Math.random() < 0.5 ? "g4" : "g5"; save({long: first}); }
+  let base = first, long = first, pick = "", guest = false;
+  function tags(){ ["g4", "g5"].forEach(k => { root.querySelector('[data-hour="' + k + '"]').textContent = "그린 시간 " + (k === long ? "30시간" : "3시간"); }); }
+  function mark(){
+    root.querySelectorAll(".twopic-card").forEach(c => c.classList.toggle("twopic-mine", c.dataset.k === pick));
+    root.querySelectorAll("[data-pick]").forEach(b => { b.hidden = !!pick; });
+  }
+  function acts(list){
+    const box = $t("twopicActs"); box.innerHTML = ""; box.hidden = !list.length;
+    list.forEach(a => { const b = document.createElement("button"); b.type = "button"; b.className = "twopic-btn"; b.dataset.act = a[0]; b.textContent = a[1]; b.onclick = a[2]; box.appendChild(b); });
+  }
+  function begin(){
+    pick = ""; long = base; tags(); mark(); acts([]);
+    $t("twopicSay").hidden = true; $t("twopicSay").className = "twopic-say";
+    $t("twopicGoal").innerHTML = (guest ? "이번에는 <b>가족이나 친구</b>가 고를 차례예요. " : "") + "겨울 풍경 두 점이에요. 그림과 아래 표를 함께 보고, 더 마음에 드는 쪽을 하나 골라 주세요. 정답은 없어요.";
+  }
+  function choose(k){
+    if (pick) return;
+    pick = k; const had = k === long;
+    if (!guest) save({pick: k, pickedLong: had});
+    long = other(long); tags(); mark();
+    $t("twopicSay").hidden = false;
+    $t("twopicSay").innerHTML = "<p><b>" + NAME[k] + "</b>을 골랐어요. 고를 때 이 그림에는 '" + (had ? "30시간" : "3시간") + "' 표가 붙어 있었어요.</p><p>이제 <b>두 표를 바꿔 붙였어요.</b> 위 그림을 다시 봐 주세요. 마음이 어떤가요?</p>";
+    acts([["same", "그대로예요", () => reveal("same")], ["moved", "조금 흔들려요", () => reveal("moved")], ["unsure", "잘 모르겠어요", () => reveal("unsure")]]);
+  }
+  function reveal(how){
+    if (!guest) save({after: how});
+    const line = {same: "표가 바뀌어도 마음은 그대로였군요.", moved: "표가 바뀌니 마음도 조금 흔들렸군요.", unsure: "잘 모르겠다는 것도 솔직한 대답이에요."}[how];
+    const s = $t("twopicSay"); s.className = "twopic-say twopic-secret";
+    s.innerHTML = "<p>" + line + "</p><p><b>비밀을 알려 줄게요.</b> 3시간과 30시간은 Nova가 놀이를 위해 지어낸 숫자예요. 두 그림은 모두 AI로 만들었어요. 어느 쪽에 30시간을 붙일지는 기기가 무작위(제비뽑기처럼 정하기)로 정했어요.</p>" +
+      "<p>한 사람이 한 번 고른 것만으로는 표가 마음을 움직였는지 알 수 없어요. 배나 전나무가 좋아서 골랐을 수도 있으니까요. 그래서 연구자들은 많은 사람에게 물어요.</p>";
+    acts([["guest", "가족에게 표를 바꿔 보여 주기", () => { guest = true; base = other(base); begin(); try { root.scrollIntoView({block: "start"}); } catch(e) {} }]]);
+  }
+  root.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => choose(b.dataset.pick)));
+  begin();
+}
+document.getElementById("simMount").innerHTML = twopicSimHtml();
+bindTwopicSim();
+</script>
+</body>
+</html>
