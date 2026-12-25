@@ -1105,7 +1105,7 @@ article.art{position:relative}
 .wt-cols button:focus-visible,.wt-pal button:focus-visible{outline:3px solid var(--ink);outline-offset:-2px}
 .wt-lab{grid-column:1/-1;margin:2px 0 -4px;font:700 12.5px/1.4 'Noto Sans KR';color:#5B5449}
 .wt-palh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font:800 14px 'Noto Sans KR'}
-.wt-pal{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)}
+.wt-pal{grid-column:1/-1;scroll-margin:70px 0 16px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)}
 .wt-pal button{all:unset;cursor:pointer;height:44px;background:var(--c);position:relative}
 .wt-pal button.on::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink)}
 .wt-tray:has(.wt-cols),.wt-tray:has(.wt-pal){max-height:none}
@@ -1165,7 +1165,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.12.25-1654";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.25-1705";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
@@ -2216,7 +2216,8 @@ function bindStudio(){
     tray.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { penC = b.dataset.c; erase = false;
       if (palOn) { palOn = false; if (!WT_COL.some(x => x[0] === penC)) { st.cols = [penC, ...(st.cols || []).filter(c => c !== penC)].slice(0, 6); keep(); } }   // 팔레트에서 고른 색은 '내가 고른 색'에 여섯 개까지
       drawTray(); });
-    tray.querySelectorAll("[data-pal]").forEach(b => b.onclick = () => { palOn = b.dataset.pal === "1"; drawTray(); });
+    // 팔레트를 열면 맨 아래 줄까지 화면에 들어오게 해요
+    tray.querySelectorAll("[data-pal]").forEach(b => b.onclick = () => { palOn = b.dataset.pal === "1"; drawTray(); const pl = tray.querySelector(".wt-pal"); if (pl) pl.scrollIntoView({block: "nearest"}); });
     tray.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { penW = +b.dataset.w; drawTray(); });
     tray.querySelectorAll("[data-e]").forEach(b => b.onclick = () => { erase = true; drawTray(); });
     tray.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { pg.clearRect(0, 0, PW, PH); st.pen = null; keep(); });
@@ -2239,6 +2240,8 @@ function bindStudio(){
   stage.addEventListener("pointerup", end); stage.addEventListener("pointercancel", end);
   // 그리기
   let drawing = false, last = null; const pp = e => { const r = pen.getBoundingClientRect(); return [(e.clientX - r.left) * PW / r.width, (e.clientY - r.top) * PH / r.height]; };
+  // 빠르게 긋고 바로 색을 눌러도 그 누름이 먹게 해요
+  pen.addEventListener("touchstart", e => e.preventDefault(), {passive: false});
   pen.addEventListener("pointerdown", e => { drawing = true; last = pp(e); try { pen.setPointerCapture(e.pointerId); } catch(_) {} e.stopPropagation(); line(last, last); });
   pen.addEventListener("pointermove", e => { if (!drawing) return; const p = pp(e); line(last, p); last = p; });
   const line = (a, b) => { pg.save(); if (erase) pg.globalCompositeOperation = "destination-out"; pg.strokeStyle = penC; pg.lineWidth = erase ? 26 : penW * 1.6; pg.lineCap = pg.lineJoin = "round"; pg.beginPath(); pg.moveTo(a[0], a[1]); pg.lineTo(b[0] + .01, b[1]); pg.stroke(); pg.restore(); };
