@@ -1,0 +1,115 @@
+  통과  세 판, 차례 하·중·상
+  통과  intro에 '하부터'와 '상' 판 도움말
+[1] 하 (seed 2026122501)
+  통과  9×9 형식
+  통과  givens 값 38 = 실제 38
+  통과  주어진 수 38개가 38~40 안
+  통과  가운데 중심 대칭
+  통과  주어진 수가 정답과 맞음
+  통과  답의 수: 풀이기 A 1개, 풀이기 B 1개
+  통과  두 풀이기의 답 = 저장한 solution
+  통과  숨은 한 칸만으로 풀림 {'hidden': 43, 'naked': 0, 'locked': 0, 'pair': 0}
+[2] 중 (seed 2026122510)
+  통과  9×9 형식
+  통과  givens 값 29 = 실제 29
+  통과  주어진 수 29개가 28~31 안
+  통과  가운데 중심 대칭
+  통과  주어진 수가 정답과 맞음
+  통과  답의 수: 풀이기 A 1개, 풀이기 B 1개
+  통과  두 풀이기의 답 = 저장한 solution
+  통과  숨은 한 칸+외로운 한 수로 풀림 {'hidden': 49, 'naked': 3, 'locked': 0, 'pair': 0}
+  통과  숨은 한 칸만으로는 안 풀림(외로운 한 수가 꼭 필요)
+[3] 상 (seed 2026122504)
+  통과  9×9 형식
+  통과  givens 값 27 = 실제 27
+  통과  주어진 수 27개가 24~27 안
+  통과  가운데 중심 대칭
+  통과  주어진 수가 정답과 맞음
+  통과  답의 수: 풀이기 A 1개, 풀이기 B 1개
+  통과  두 풀이기의 답 = 저장한 solution
+  통과  자리 묶기·짝 묶기까지로 풀림 {'hidden': 51, 'naked': 3, 'locked': 5, 'pair': 0}
+  통과  한 칸 기법만으로는 안 풀림
+  통과  자리 묶기 5번, 짝 묶기 0번
+[지난 판 대조] 27판: issues/2026-11-20/drafts/sudoku.json #1(쉬움), issues/2026-11-20/drafts/sudoku.json #2(보통), issues/2026-11-20/final/sudoku.json #1(쉬움), issues/2026-11-20/final/sudoku.json #2(보통), issues/2026-11-27/drafts/sudoku.json #1(쉬움), issues/2026-11-27/drafts/sudoku.json #2(보통), issues/2026-11-27/final/sudoku.json #1(쉬움), issues/2026-11-27/final/sudoku.json #2(보통), issues/2026-12-04/drafts/sudoku.json #1(하), issues/2026-12-04/drafts/sudoku.json #2(중), issues/2026-12-04/drafts/sudoku.json #3(상), issues/2026-12-04/final/sudoku.json #1(하), issues/2026-12-04/final/sudoku.json #2(중), issues/2026-12-04/final/sudoku.json #3(상), issues/2026-12-11/drafts/sudoku.json #1(하), issues/2026-12-11/drafts/sudoku.json #2(중), issues/2026-12-11/drafts/sudoku.json #3(상), issues/2026-12-11/final/sudoku.json #1(하), issues/2026-12-11/final/sudoku.json #2(중), issues/2026-12-11/final/sudoku.json #3(상), issues/2026-12-18/drafts/sudoku.json #1(하), issues/2026-12-18/drafts/sudoku.json #2(중), issues/2026-12-18/drafts/sudoku.json #3(상), issues/2026-12-18/final/sudoku.json #1(하), issues/2026-12-18/final/sudoku.json #2(중), issues/2026-12-18/final/sudoku.json #3(상), sudoku.json #1(-)
+  통과  제7호 하 ↔ issues/2026-11-20/drafts/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-20/drafts/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-20/final/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-20/final/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-27/drafts/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-27/drafts/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-27/final/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-11-27/final/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-04/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-04/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-04/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-04/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-04/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-04/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-11/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-11/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-11/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-11/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-11/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-11/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-18/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-18/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-18/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-18/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-18/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ issues/2026-12-18/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-20/drafts/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-20/drafts/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-20/final/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-20/final/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-27/drafts/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-27/drafts/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-27/final/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-11-27/final/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-04/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-04/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-04/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-04/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-04/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-04/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-11/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-11/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-11/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-11/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-11/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-11/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-18/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-18/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-18/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-18/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-18/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 중 ↔ issues/2026-12-18/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-20/drafts/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-20/drafts/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-20/final/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-20/final/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-27/drafts/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-27/drafts/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-27/final/sudoku.json #1(쉬움): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-11-27/final/sudoku.json #2(보통): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-04/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-04/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-04/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-04/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-04/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-04/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-11/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-11/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-11/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-11/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-11/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-11/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-18/drafts/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-18/drafts/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-18/drafts/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-18/final/sudoku.json #1(하): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-18/final/sudoku.json #2(중): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 상 ↔ issues/2026-12-18/final/sudoku.json #3(상): 정답판 같음 False, 불변량 같음 False, 바꾸어 같아짐 False
+  통과  제7호 하 ↔ 제7호 중 서로 다른 꼴
+  통과  제7호 하 ↔ 제7호 상 서로 다른 꼴
+  통과  제7호 중 ↔ 제7호 상 서로 다른 꼴
+모두 통과

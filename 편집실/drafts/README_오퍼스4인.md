@@ -20,7 +20,7 @@
 | 기자1 과학부 | 과학 뉴스 2편, 영어 출처 국문 요약(sources[].ko) | 기사 id마다 `<id>.json` |
 | 기자2 수학부 | 수학 깊이 2편(+시뮬레이터 설계 sim, 시험판 <id>_sim.html), 스도쿠 9×9 세 판({"puzzles":[...]}, 하·중·상, 각각 답 하나). 수학 퀴즈는 제4호부터 없음 | `<id>.json`, `sudoku.json` |
 | 기자3 교양부 | 경제 2편(아빠-서아 대화), 예술 2편(퍼블릭 도메인 감상, details 좌표), 추천 만화 2편(13살 미만, 재미·의미, 요약·추천 이유·읽기 전에·알라딘 지표) | `economy.json`, `art.json`, `comicrec.json`(+covers) |
-| 기자4 마음·사회부 | 사회 2편(그 주 관심 사회 이슈, society_a·society_b), 사람 2편(심리학·행동경제학·진화심리학·건축심리학 등 사람을 이해하는 글, people_a·people_b), '좋아하는 것' 1편, 심리검사, 만화(콘티·대사) | `society_a.json`, `society_b.json`, `people_a.json`, `people_b.json`, `<id>.json`, `psytest.json`, `comic.json` |
+| 기자4 마음·사회부 | 사회 2편(그 주 관심 사회 이슈, society_a·society_b), 사람 2편(심리학·행동경제학·진화심리학·건축심리학 등 사람을 이해하는 글, people_a·people_b), 만화(콘티·대사). 심리검사와 '좋아하는 것'은 제7호부터 싣지 않음(2026-12-25 편집인) | `society_a.json`, `society_b.json`, `people_a.json`, `people_b.json`, `comic.json` |
 
 - 원고 형식: `drafts/README_새형식.md`, 문체·길이: `drafts/README_잡지기준.md`, 3판 기준: `drafts/README_v3.md`. 제1호 원고 `v3/*.json`이 본보기예요.
 - 글 기준은 CLAUDE.md 3·4장이 최우선(4학년 눈높이, 기초어 풀이, 숫자 비유는 python으로 확인, 생각해 보기 2개, quote는 핵심 한 문장).

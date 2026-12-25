@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>색 이름 실험 시험판</title>
+<style>
+/* Nova template_v4.html의 색과 .sim 모양을 따름. 편찬 때 .stroop- 부분만 실림(build_v9.py load_sim) */
+:root{--paper:#F4EFE4;--paper2:#FBF8F1;--ink:#1C1A17;--red:#C8372D;--navy:#1F3A5F;--gray:#6B655C;--line:#CFC7B6}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.sim{border:2px solid var(--ink);background:var(--paper2);margin:22px 0;padding:0 0 12px}
+.sim-head{background:var(--red);color:#fff;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:14px;letter-spacing:.06em;padding:7px 12px}
+.sim-goal{font-size:16.5px;line-height:1.7;margin:12px 14px 8px}
+.stroop-sim .stroop-box{margin:0 14px;font-family:'Noto Sans KR',sans-serif}
+.stroop-sim .stroop-top{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;line-height:1.5;margin:0 0 6px}
+.stroop-sim .stroop-top span:last-child{white-space:nowrap;color:var(--gray)}
+.stroop-sim .stroop-stage{box-sizing:border-box;height:190px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px}
+.stroop-sim .stroop-stage p{margin:0;font-family:inherit;font-size:16px;line-height:1.65;text-indent:0;text-align:center}
+.stroop-sim .stroop-word{font-weight:900;font-size:76px;line-height:1.1;letter-spacing:.04em;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;user-select:none;-webkit-user-select:none}
+.stroop-sim .stroop-sq{display:block;width:96px;height:96px;border:3px solid var(--ink);box-sizing:border-box}
+.stroop-sim .stroop-msg{min-height:26px;margin:8px 0;font-size:15px;line-height:1.6;color:var(--red);font-weight:700;text-align:center}
+.stroop-sim .stroop-keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stroop-sim .stroop-keys[hidden]{display:none}
+.stroop-sim .stroop-key{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:19px;padding:6px 8px;cursor:pointer;border-radius:0;touch-action:manipulation}
+.stroop-sim .stroop-key i{display:block;width:28px;height:28px;border:2px solid var(--ink);box-sizing:border-box;flex:none}
+.stroop-sim .stroop-btn{display:block;width:100%;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:17px;line-height:1.4;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:11px 14px;min-height:50px;margin:10px 0 0;cursor:pointer;border-radius:0;touch-action:manipulation}
+.stroop-sim .stroop-btn[hidden]{display:none}
+.stroop-sim .stroop-btn.stroop-light{background:var(--paper);color:var(--ink)}
+.stroop-sim .stroop-key:focus-visible,.stroop-sim .stroop-btn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.stroop-sim .stroop-res{margin:14px 0 0}
+.stroop-sim .stroop-res[hidden]{display:none}
+.stroop-sim .stroop-bar{margin:0 0 9px;font-size:15px;line-height:1.45}
+.stroop-sim .stroop-bar div{display:flex;justify-content:space-between;gap:8px}
+.stroop-sim .stroop-bar b{white-space:nowrap}
+.stroop-sim .stroop-bar u{display:block;height:14px;background:#E2DACA;text-decoration:none;margin-top:3px}
+.stroop-sim .stroop-bar s{display:block;height:100%;background:var(--navy);text-decoration:none}
+.stroop-sim .stroop-tell{border-left:4px solid var(--red);background:#FFF3D6;padding:10px 12px;margin:10px 0 0;font-size:15.5px;line-height:1.7}
+.stroop-sim p.stroop-note{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:var(--gray);margin:12px 14px 0;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#6B655C">Nova 제7호 사람 ⓑ '색 이름 실험' 시험판.</p>
+<div id="simMount"></div>
+</div>
+<script>
+/* ---------- 색 이름 실험 (stroopSimHtml / bindStroopSim, id·클래스 접두사 stroop) ---------- */
+const STROOP_C = [["빨강", "#CC3A2B"], ["파랑", "#1F4FA5"], ["초록", "#2E9E6B"], ["노랑", "#F2C12E"]];
+function stroopSimHtml(){
+  return `<div class="sim stroop-sim" id="stroopSim">
+    <div class="sim-head">직접 해 보기 · 색 이름 실험</div>
+    <p class="sim-goal">한 판에 10문제예요. 아래 색 단추를 눌러 답하고, 판마다 걸린 시간을 견줘 봐요.</p>
+    <div class="stroop-box">
+      <div class="stroop-top"><span id="stroopTitle"></span><span id="stroopCount"></span></div>
+      <div class="stroop-stage" id="stroopStage"></div>
+      <div class="stroop-msg" id="stroopMsg" aria-live="polite"></div>
+      <div class="stroop-keys" id="stroopKeys">${STROOP_C.map((c, i) => `<button type="button" class="stroop-key" data-c="${i}"><i style="background:${c[1]}"></i>${c[0]}</button>`).join("")}</div>
+      <button type="button" class="stroop-btn" id="stroopGo"></button>
+      <button type="button" class="stroop-btn stroop-light" id="stroopAgain" hidden>1판부터 다시 하기</button>
+      <div class="stroop-res" id="stroopRes" aria-live="polite" hidden></div>
+    </div>
+    <p class="stroop-note">기록은 이 기기에만 남고, 어디에도 보내지 않아요. 똑똑함을 재는 시험이 아니에요.</p>
+  </div>`;
+}
+function bindStroopSim(){
+  const root = document.getElementById("stroopSim");
+  if (!root || root.dataset.stroopBound) return;
+  root.dataset.stroopBound = "1";
+  const $s = id => root.querySelector("#" + id), C = STROOP_C, N = 10, KEY = "nova-stroop-v1";
+  const R = {
+    1: {t: "1판 · 네모의 색", how: "색칠한 네모가 나와요. <b>네모의 색</b>을 단추로 눌러 주세요.", wrong: "네모의 색을 다시 봐요."},
+    2: {t: "2판 · 글자의 색", how: "이번에는 글자가 나와요. 무슨 글자인지는 잊고 <b>칠해진 색</b>을 눌러 주세요.", wrong: "글자의 뜻 말고, 칠해진 색을 봐요."},
+    3: {t: "덤 3판 · 글자 읽기", how: "거꾸로예요. 색은 잊고 <b>글자가 뜻하는 색</b>을 눌러 주세요.", wrong: "칠해진 색 말고, 글자를 읽어요."}
+  };
+  let round = 1, i = 0, list = [], t0 = 0, miss = 0, playing = false, rec = {};
+  const rnd = n => Math.floor(Math.random() * n);
+  const sec = ms => (ms / 1000).toFixed(1) + "초";
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify({last: rec, t: Date.now()})); } catch(e) {} }
+  function make(r){   // 답이 잇달아 같지 않게. 2·3판은 글자의 뜻과 색이 늘 달라요
+    const out = []; let prev = -1;
+    for (let k = 0; k < N; k++){
+      let ans; do { ans = rnd(4); } while (ans === prev);
+      let etc; do { etc = rnd(4); } while (etc === ans);
+      out.push(r === 1 ? {ink: ans, ans} : r === 2 ? {ink: ans, word: etc, ans} : {ink: etc, word: ans, ans});
+      prev = ans;
+    }
+    return out;
+  }
+  function ready(r, msg){
+    round = r; playing = false; i = 0;
+    $s("stroopTitle").textContent = R[r].t; $s("stroopCount").textContent = "";
+    $s("stroopStage").innerHTML = "<p>" + R[r].how + "</p>";
+    $s("stroopMsg").textContent = msg || "";
+    $s("stroopGo").hidden = false; $s("stroopGo").textContent = (r === 3 ? "덤 3판" : r + "판") + " 시작";
+  }
+  function draw(){
+    const q = list[i];
+    $s("stroopCount").textContent = (i + 1) + " / " + N;
+    $s("stroopStage").innerHTML = q.word === undefined ? '<span class="stroop-sq" role="img" aria-label="색칠한 네모" style="background:' + C[q.ink][1] + '"></span>'
+      : '<span class="stroop-word" style="color:' + C[q.ink][1] + '">' + C[q.word][0] + "</span>";
+  }
+  function start(){
+    if (round === 1) rec = {};
+    list = make(round); i = 0; miss = 0; playing = true;
+    $s("stroopGo").hidden = true; $s("stroopAgain").hidden = true; $s("stroopMsg").textContent = "";
+    if (round === 1) $s("stroopRes").hidden = true;
+    draw(); t0 = performance.now();
+  }
+  function press(c){
+    if (!playing) return;
+    if (c !== list[i].ans){ miss++; $s("stroopMsg").textContent = R[round].wrong; return; }
+    $s("stroopMsg").textContent = "";
+    if (++i < N){ draw(); return; }
+    playing = false; rec[round] = {ms: Math.round(performance.now() - t0), miss}; save(); show();
+    if (round < 3) ready(round + 1);
+    else {
+      $s("stroopTitle").textContent = "세 판을 모두 마쳤어요"; $s("stroopCount").textContent = "";
+      $s("stroopStage").innerHTML = "<p>아래에서 세 기록을 견줘 보세요.</p>";
+    }
+    $s("stroopAgain").hidden = false;
+  }
+  function show(){
+    const ks = [1, 2, 3].filter(k => rec[k]), max = Math.max.apply(null, ks.map(k => rec[k].ms));
+    let h = ks.map(k => '<div class="stroop-bar"><div><span>' + R[k].t + (rec[k].miss ? " (다시 누름 " + rec[k].miss + "번)" : "") + "</span><b>" + sec(rec[k].ms) + '</b></div><u><s style="width:' + Math.max(2, rec[k].ms / max * 100).toFixed(1) + '%"></s></u></div>').join("");
+    if (rec[2]){
+      const d = Math.round(rec[2].ms / 100) - Math.round(rec[1].ms / 100), a = (Math.abs(d) / 10).toFixed(1) + "초";   // 화면에 보이는 기록끼리 뺀 값
+      h += '<div class="stroop-tell">' + (d > 0 ? "2판이 1판보다 <b>" + a + "</b> 더 걸렸어요." : d < 0 ? "이번에는 2판이 <b>" + a + "</b> 더 빨랐어요. 하다 보니 단추 자리가 손에 익었을 수도 있어요." : "1판과 2판의 기록이 똑같아요.") +
+        (rec[3] ? " 1935년 실험에서는 글자를 읽을 때 색이 거의 방해하지 않았어요. 우리 놀이는 말하지 않고 단추를 누르니 결과가 다를 수 있어요. 기록은 할 때마다 들쭉날쭉해요. 여러 번 해서 견주면 더 좋아요." : " 덤 3판도 이어서 해 볼 수 있어요.") + "</div>";
+    }
+    $s("stroopRes").innerHTML = h; $s("stroopRes").hidden = false;
+  }
+  root.querySelectorAll(".stroop-key").forEach(b => b.addEventListener("click", () => press(+b.dataset.c)));
+  $s("stroopGo").addEventListener("click", start);
+  $s("stroopAgain").addEventListener("click", () => { $s("stroopAgain").hidden = true; $s("stroopRes").hidden = true; ready(1); });
+  document.addEventListener("visibilitychange", () => {   // 도중에 다른 화면에 다녀오면 시간이 틀어지니 그 판만 다시
+    if (document.hidden && playing) ready(round, "화면을 잠깐 떠나서 이 판을 다시 준비했어요.");
+  });
+  ready(1);
+}
+document.getElementById("simMount").innerHTML = stroopSimHtml();
+bindStroopSim();
+</script>
+</body>
+</html>

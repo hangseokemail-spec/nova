@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 760" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" role="img" aria-label="90g 한 봉지 1,200원은 30g에 400원, 30g 네 개 묶음 2,400원은 30g에 600원이라 묶음이 더 비싼 것을 보여 주는 그림">
+<rect width="720" height="760" fill="#FBF8F1"/>
+<text x="36" y="50" font-size="30" font-weight="900" fill="#1C1A17" text-anchor="start">30g씩 똑같이 잘라 보면</text>
+<text x="36" y="86" font-size="22" font-weight="500" fill="#6B655C" text-anchor="start">양이 다르면 같은 양으로 맞춰서 견줘요</text>
+<rect x="36" y="112" width="312" height="164" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="3" />
+<path d="M36,150 v-28 q0,-10 10,-10 h292 q10,0 10,10 v28 z" fill="#1C1A17"/><text x="192" y="140" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">한 봉지</text>
+<text x="192" y="192" font-size="25" font-weight="700" fill="#6B655C" text-anchor="middle">90g</text>
+<text x="192" y="250" font-size="46" font-weight="900" fill="#1C1A17" text-anchor="middle">1,200원</text>
+<text x="192" y="318" font-size="24" font-weight="800" fill="#1C1A17" text-anchor="middle">30g 조각 3개</text>
+<rect x="79.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="114.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="114.0" y="402" font-size="20" font-weight="900" fill="#1F3A5F" text-anchor="middle">400원</text>
+<rect x="157.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="192.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="192.0" y="402" font-size="20" font-weight="900" fill="#1F3A5F" text-anchor="middle">400원</text>
+<rect x="235.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="270.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="270.0" y="402" font-size="20" font-weight="900" fill="#1F3A5F" text-anchor="middle">400원</text>
+<rect x="372" y="112" width="312" height="164" rx="10" fill="#fff" stroke="#1C1A17" stroke-width="3" />
+<path d="M372,150 v-28 q0,-10 10,-10 h292 q10,0 10,10 v28 z" fill="#1C1A17"/><text x="528" y="140" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">묶음</text>
+<text x="528" y="192" font-size="25" font-weight="700" fill="#6B655C" text-anchor="middle">30g 네 개 = 120g</text>
+<text x="528" y="250" font-size="46" font-weight="900" fill="#1C1A17" text-anchor="middle">2,400원</text>
+<text x="528" y="318" font-size="24" font-weight="800" fill="#1C1A17" text-anchor="middle">30g 조각 4개</text>
+<rect x="376.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="411.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="411.0" y="402" font-size="20" font-weight="900" fill="#C8372D" text-anchor="middle">600원</text>
+<rect x="454.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="489.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="489.0" y="402" font-size="20" font-weight="900" fill="#C8372D" text-anchor="middle">600원</text>
+<rect x="532.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="567.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="567.0" y="402" font-size="20" font-weight="900" fill="#C8372D" text-anchor="middle">600원</text>
+<rect x="610.0" y="336" width="70" height="84" rx="8" fill="#F3DDB3" stroke="#1C1A17" stroke-width="2.5" />
+<text x="645.0" y="370" font-size="20" font-weight="700" fill="#1C1A17" text-anchor="middle">30g</text>
+<text x="645.0" y="402" font-size="20" font-weight="900" fill="#C8372D" text-anchor="middle">600원</text>
+<line x1="36" y1="452" x2="684" y2="452" stroke="#1C1A17" stroke-width="2"/><text x="36" y="496" font-size="26" font-weight="900" fill="#1C1A17" text-anchor="start">30g을 사는 데 드는 돈</text>
+<text x="36" y="558" font-size="25" font-weight="800" fill="#1C1A17" text-anchor="start">한 봉지</text>
+<rect x="140" y="520" width="272" height="56" rx="6" fill="#1F3A5F"/><text x="426.0" y="559" font-size="30" font-weight="900" fill="#1F3A5F" text-anchor="start">400원</text>
+<text x="36" y="634" font-size="25" font-weight="800" fill="#1C1A17" text-anchor="start">묶음</text>
+<rect x="140" y="596" width="408" height="56" rx="6" fill="#C8372D"/><text x="562.0" y="635" font-size="30" font-weight="900" fill="#C8372D" text-anchor="start">600원</text>
+<text x="360" y="722" font-size="28" font-weight="900" fill="#1C1A17" text-anchor="middle">이 과자는 묶음이 30g마다 200원 더 비싸요</text>
+</svg>

@@ -18,6 +18,7 @@
 | talk | 그림 속 사람에게 말풍선 달기(아이가 직접 씀, 이 기기에만 저장) | title, x, y(말풍선 꼬리 자리), prompt, placeholder, examples[] |
 | compare | '그냥'과 '잘하는 사람처럼'을 나란히 움직여 비교(느리게·자국 보기), 아래에 설명 점 3개 | preset(squash 납작·늘어나기 / ease 천천히 출발·멈춤 / anticip 준비 동작 / follow 따라 움직임), title, left, right, points[] — 새 원리가 필요하면 template의 cmpPose에 preset을 더해요 |
 | flip | 직접 그려 움직이는 플립북(그림 없이 씀). 앞 장이 흐리게 비침, 펜 4색·지우개, 장 고르기, 재생·빠르기, 이 기기에만 저장 | frames(장 수, 보통 6), fps, demo("ball": 공 튀기기 예시), title, desc, tips[] |
+| shop | 경제 놀이(2026-12-25, 제7호부터. 그림이 없어도 돼요) | mode "price": cost(한 개 재료값), rows[{price, n(손님 수)}], start, goalText, note, end, fixed(고정으로 드는 돈, 없으면 뺌) — 판 돈·남긴 돈은 화면이 계산해요 / mode "unit": unit(맞춰 볼 양), unitName, rounds[{q, items[{name, price, amount, tag}], why}] — 싼 쪽은 화면이 계산해요 |
 
 ### diff의 op
 - `color`: 색 바꾸기. `hue`(0~360 돌리기, 기본 120), `sat`(진하게, 기본 0). 옷·공처럼 색이 분명한 것에.
