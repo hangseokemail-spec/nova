@@ -323,6 +323,9 @@ for i, a in A.items():
         s = find_src(f["img"])
         if s: IMAGES[f["img"]] = save_img(Image.open(s), f["img"] + ".jpg", 1600)
         else: print("그림 파일 없음(그림 빼고 조립):", i, f["img"]); f.pop("img")
+for _k in ("n7_g4", "n7_g5"):   # 사람 ⓐ 체험(twopic_sim)이 쓰는 그림 두 장. figs에 없어도 실어요
+    _s = find_src(_k)
+    if "people_a" in A and _s and _k not in IMAGES: IMAGES[_k] = save_img(Image.open(_s), _k + ".jpg", 1000)
 cov_src = [p for p in sorted(glob.glob(os.path.join(IMGD, "Nova7_cover*")) + glob.glob(os.path.join(IMGD, "Nova7_g1*"))) if p.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))]
 if cov_src:
     IMAGES[PFX + "cover"] = save_img(Image.open(cov_src[0]), PFX + "cover.jpg", 1400); COVER["img"] = PFX + "cover"
@@ -433,8 +436,8 @@ SITE_URL = "https://hangseokemail-spec.github.io/nova/"
 # 데이터 업적(editions/achievements.json, 저장소 것이 원본): 조립 때 검사하고 사이트에 복사, 한 파일 미리보기에는 내장
 ACH_TYPES = {"stamps", "longReads", "issuesComplete", "termTaps", "thinkReads", "tabFirst", "tabCount", "allTabsInIssue", "pastIssueReads",
              "onTimeStreak", "onTimeTotal", "crowns", "quizPlays", "quizCorrect", "socWalks", "quizPerfect", "mathPerfect", "quizPerfectTotal", "quizPerfectLevels",
-             "simUsed", "starsGiven", "questions", "psytest", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue", "readDays", "readWeekdays"}
-ACH_ARG = {"tabFirst", "tabCount", "quizPerfect", "mathPerfect", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue"}
+             "simUsed", "starsGiven", "questions", "psytest", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue", "readDays", "readWeekdays", "playDone", "playsInIssue", "simsInIssue", "readSet"}
+ACH_ARG = {"tabFirst", "tabCount", "quizPerfect", "mathPerfect", "issueComplete", "stampsInIssue", "sudokuCrownsInIssue", "playDone", "playsInIssue", "simsInIssue", "readSet"}
 ACH_CATS = {"많이 읽기", "깊이 읽기", "다양하게 읽기", "꾸준히 읽기", "두뇌 놀이", "생각하기·참여", "숨은 업적", "특별 업적", "many", "deep", "wide", "steady", "brain", "join", "secret", "special"}
 ACH_DATA, ACH_ERR = None, []
 _ap = os.path.join(ROOT, "editions", "achievements.json")

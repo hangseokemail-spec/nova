@@ -362,6 +362,25 @@ body.inner .mast-tools{position:absolute;right:16px;bottom:11px;margin:0}   /* 2
 .play .cm-slow.on,.play .cm-trail.on{background:var(--ink);color:#fff}
 .play .cm-pts{font-size:15px;line-height:1.65;margin:10px 0 0;padding-left:20px}
 .play .cm-pts li{margin-bottom:4px}
+.shop .sh-goal{font-family:'Noto Sans KR';font-weight:900;color:var(--navy);margin:4px 0 8px}
+.shop .sh-ps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:640px}
+.shop .sh-p{font:inherit;font-family:'Noto Sans KR';font-weight:800;font-size:15px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;min-height:46px;padding:4px 2px;cursor:pointer}
+.shop .sh-p.on{background:var(--ink);color:#fff}.shop .sh-p.best{box-shadow:0 0 0 3px #7DB37A}
+.shop .sh-out{max-width:640px;margin-top:12px}.shop .sh-n{margin:0 0 6px;font-size:16px}
+.shop .sh-bar{display:grid;grid-template-columns:4.2em 1fr 7.2em;gap:8px;align-items:center;margin:8px 0;font-family:'Noto Sans KR';font-size:15px}
+.shop .sh-bar .tr{height:22px;background:#E9E2D3;border-radius:6px;overflow:hidden}.shop .sh-bar .tr i{display:block;height:100%;transition:width .35s ease}
+.shop .sh-bar.sold i{background:#8FA3BC}.shop .sh-bar.left i{background:#7DB37A}.shop .sh-bar b{text-align:right;font-weight:900}
+.shop .sh-end,.shop .sh-ans{background:#F1EBDC;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15.5px;line-height:1.65}
+.shop .sh-note{font-size:13.5px;color:#666;line-height:1.55;margin:10px 0 0}
+.shop .sh-r{margin:0 0 18px}.shop .sh-q{display:block;margin-bottom:8px;line-height:1.5}
+.shop .sh-tags{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}
+.shop .sh-tag{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-top:10px solid #E9C46A;border-radius:8px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:96px;text-align:left}
+.shop .sh-tag .nm{font-family:'Noto Sans KR';font-weight:800}.shop .sh-tag .am{font-size:14px;color:#555}.shop .sh-tag .pr{font-family:'Noto Sans KR';font-weight:900;font-size:21px;margin-top:auto}
+.shop .sh-tag.on{box-shadow:0 0 0 3px var(--ink)}.shop .sh-tag.ok{border-top-color:#7DB37A;background:#EFF7EC}.shop .sh-tag:disabled{cursor:default;opacity:1}
+.shop .sh-v{font-family:'Noto Sans KR';font-weight:900;margin:0 0 4px}.shop .sh-why{margin:8px 0 0}
+.shop .sh-ans .sh-bar{grid-template-columns:5.6em 1fr 8.6em;font-size:14px}
+@media (max-width:640px){.shop .sh-p{font-size:13.5px}.shop .sh-ans .sh-bar{grid-template-columns:1fr auto}.shop .sh-ans .sh-bar .tr{grid-column:1/-1;grid-row:2;height:14px}}
+@media (prefers-reduced-motion: reduce){.shop .sh-bar .tr i{transition:none}}
 .play .chk{list-style:none;padding:0;margin:10px 0 0}
 .play .chk li{padding:4px 0;font-size:15.5px}
 .play .chk li.got{color:#2F7A33;font-weight:800}
@@ -1620,12 +1639,13 @@ function artImgHtml(id, i){
     <div class="cap"><b>${esc(w.artist)}, 「${esc(w.title)}」</b>${w.year?" · "+esc(w.year):""}${w.medium?" · "+esc(w.medium):""}${w.size?" · "+esc(w.size):""}${w.owner?" · "+esc(w.owner)+" 소장":""}<br>이미지: 위키미디어 공용(퍼블릭 도메인)</div></div>`;
 }
 /* ---------- 2026-12-21 예술 놀이: look(30초 보고 맞히기) · find(숨은 것 찾기) · diff(틀린 그림 찾기) · talk(말풍선 달기) ---------- */
-const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기", flip: "움직이는 그림 만들기", compare: "애니메이터의 비밀"};
+const PLAY_NAME = {look: "30초 관찰", find: "숨은 것 찾기", diff: "틀린 그림 찾기", talk: "말풍선 달기", flip: "움직이는 그림 만들기", compare: "애니메이터의 비밀", shop: "경제 놀이"};
 function playImg(id, P){ return (DATA.images||{})[id + "_" + (P.art || 0)] || ""; }
 function playHtml(id, k){
   const P = ((A[id] || {}).plays || [])[k]; if (!P) return "";
   if (P.type === "flip") return flipHtml(id, k, P);
   if (P.type === "compare") return cmpHtml(id, k, P);
+  if (P.type === "shop") return shopHtml(id, k, P);
   const src = playImg(id, P); if (!src) return "";
   const w = (A[id].artworks || [])[P.art || 0] || {}, cap = k === 0 && w.title ? `<div class="pcap">${esc(w.artist || "")}, 「${esc(w.title)}」${w.year ? " · " + esc(w.year) : ""}${w.owner ? " · " + esc(w.owner) + " 소장" : ""} · 이미지: 위키미디어 공용(퍼블릭 도메인)</div>` : "";
   const pid = `${id}-p${k}`, hd = `<div class="ph"><i>${esc(PLAY_NAME[P.type] || "놀이")}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}`;
@@ -1635,6 +1655,42 @@ function playHtml(id, k){
     return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="two"><div><div class="lab">원래 그림</div><div class="stage tap"><img src="${src}" alt="원래 그림"></div></div><div><div class="lab">달라진 그림</div><div class="stage tap"><img src="${s2}" alt="달라진 그림"></div></div></div><div class="score"></div><button class="pbtn" data-act="show">모르겠어요, 알려 주세요</button></div>`; }
   if (P.type === "talk") return `<div class="play" data-play="${pid}" data-id="${id}" data-k="${k}">${hd}<div class="stage"><img src="${src}" alt="말풍선을 달 그림"><div class="bub" style="left:${P.x*100}%;top:${P.y*100}%">${esc(P.placeholder || "…")}</div></div><input class="say" maxlength="40" placeholder="${esc(P.prompt || "뭐라고 말할까요?")}"><div class="ex">${(P.examples||[]).length ? "예: " + P.examples.map(esc).join(" · ") : ""}</div></div>`;
   return "";
+}
+/* ---------- 2026-12-25 shop: 경제 놀이. mode price = 값을 바꿔 판 돈·남긴 돈 보기, mode unit = 같은 양으로 맞춰 어느 쪽이 싼지 고르기 ---------- */
+const won = n => n < 0 ? "-" + won(-n) : Math.round(n).toLocaleString("ko-KR") + "원";
+const manwon = n => { if (n < 0) return "-" + manwon(-n); if (n < 10000) return won(n); const m = Math.floor(n / 10000), r = n % 10000; return m + "만" + (r ? " " + r.toLocaleString("ko-KR") : "") + "원"; };
+function shopRow(P, j){ const r = P.rows[j], sold = r.price * r.n; return {price: r.price, n: r.n, sold, left: (r.price - P.cost) * r.n - (P.fixed || 0)}; }
+function shopHtml(id, k, P){
+  const hd = `<div class="play shop" data-play="${id}-p${k}" data-id="${id}" data-k="${k}"><div class="ph"><i>${PLAY_NAME.shop}</i>${esc(P.title || "")}</div>${P.desc ? `<p class="pd">${esc(P.desc)}</p>` : ""}`;
+  const nt = P.note ? `<p class="sh-note">${esc(P.note)}</p>` : "";
+  if (P.mode === "unit") return hd + `<div class="sh-rounds">${P.rounds.map((r, j) => `<div class="sh-r" data-j="${j}"><b class="sh-q">${j + 1}. ${esc(r.q)}</b><div class="sh-tags">${r.items.map((it, m) => `<button class="sh-tag" data-m="${m}"><span class="nm">${esc(it.name)}</span><span class="am">${esc(it.tag || it.amount + (P.unitName || "g"))}</span><span class="pr">${won(it.price)}</span></button>`).join("")}</div><div class="sh-ans" aria-live="polite" hidden></div></div>`).join("")}</div><div class="score" aria-live="polite"></div>${nt}</div>`;
+  return hd + `<div class="sh-goal">${esc(P.goalText || "")}</div><div class="sh-ps" role="group" aria-label="값 고르기">${P.rows.map((r, j) => `<button class="sh-p" data-j="${j}">${won(r.price)}</button>`).join("")}</div>
+    <div class="sh-out" aria-live="polite"><p class="sh-n"></p><div class="sh-bar sold"><span class="lb">판 돈</span><span class="tr"><i></i></span><b></b></div><div class="sh-bar left"><span class="lb">남긴 돈</span><span class="tr"><i></i></span><b></b></div></div>
+    <div class="sh-end" hidden></div>${nt}</div>`;
+}
+function bindShop(el, id, P, st){
+  if (P.mode === "unit") {
+    const u = P.unit || 100, un = P.unitName || "g", got = st.got = st.got || {}, score = el.querySelector(".score");
+    const per = it => it.price / it.amount * u;
+    const tally = () => { const n = Object.keys(got).length; if (!n) return; const r = P.rounds.filter((R, j) => got[j] != null && best(R) === got[j]).length;
+      score.textContent = n === P.rounds.length ? `${n}문제 가운데 ${r}번 싼 쪽을 골랐어요.` : `${n}/${P.rounds.length} 골랐어요`; if (n === P.rounds.length) st.done = 1; };
+    const best = R => { const v = R.items.map(per), lo = Math.min(...v); return v.indexOf(lo); };
+    const open = (rd, j, m) => { const R = P.rounds[j], b = best(R), v = R.items.map(per), hi = Math.max(...v), ans = rd.querySelector(".sh-ans"); rd.dataset.done = 1;
+      rd.querySelectorAll(".sh-tag").forEach((t, q) => { t.classList.toggle("on", q === m); t.classList.toggle("ok", q === b); t.disabled = true; });
+      ans.innerHTML = `<p class="sh-v">${m === b ? "맞아요. 이쪽이 더 싸요." : "같은 양으로 맞추면 다른 쪽이 더 싸요."}</p>` + R.items.map((it, q) => `<div class="sh-bar ${q === b ? "left" : "sold"}"><span class="lb">${esc(it.name)}</span><span class="tr"><i style="width:${v[q] / hi * 100}%"></i></span><b>${u}${esc(un)}에 ${Number.isInteger(v[q]) ? "" : "약 "}${won(v[q])}</b></div>`).join("") + (R.why ? `<p class="sh-why">${esc(R.why)}</p>` : ""); ans.hidden = false; };
+    el.querySelectorAll(".sh-r").forEach(rd => { const j = +rd.dataset.j; if (got[j] != null) open(rd, j, got[j]);
+      rd.querySelectorAll(".sh-tag").forEach(t => t.onclick = () => { if (rd.dataset.done) return; got[j] = +t.dataset.m; open(rd, j, got[j]); tally(); save(); log("play", {id, type: "shop", j, m: got[j]}); }); });
+    tally(); return;
+  }
+  const R = P.rows.map((_, j) => shopRow(P, j)), top = Math.max(...R.map(r => r.sold)), bestLeft = Math.max(...R.map(r => r.left)), seen = new Set(st.seen || []), end = el.querySelector(".sh-end");
+  const show = (j, user) => { const r = R[j]; el.querySelectorAll(".sh-p").forEach((b, q) => { b.classList.toggle("on", q === j); b.setAttribute("aria-pressed", q === j); });
+    el.querySelector(".sh-n").innerHTML = `한 그릇에 <b>${won(r.price)}</b>이면 손님 <b>${r.n}명</b>이 와요.`;
+    [["sold", r.sold], ["left", r.left]].forEach(([c, v]) => { const b = el.querySelector(".sh-bar." + c); b.querySelector("i").style.width = Math.max(0, v / top * 100) + "%"; b.querySelector("b").textContent = manwon(v); });
+    if (user) { seen.add(j); st.seen = [...seen]; if (r.left === bestLeft) st.done = 1; save(); }
+    el.querySelectorAll(".sh-p").forEach((b, q) => b.classList.toggle("best", !!st.done && R[q].left === bestLeft));
+    if (st.done) { end.innerHTML = `<b>${won(R.find(x => x.left === bestLeft).price)}일 때 가장 많이 남아요.</b>${P.end ? " " + esc(P.end) : ""}`; end.hidden = false; } };
+  el.querySelectorAll(".sh-p").forEach(b => b.onclick = () => { show(+b.dataset.j, true); log("play", {id, type: "shop", j: +b.dataset.j}); });
+  show(P.start || 0, false);
 }
 /* ---------- 2026-12-21 compare: 애니메이터가 쓰는 원리를 '그냥' vs '애니메이터처럼' 나란히 움직여 보여 줘요 ---------- */
 const CMP_W = 240, CMP_H = 200, CMP_T = 2.0;   // 한 바퀴 2초
@@ -1791,6 +1847,8 @@ function bindPlays(root){
     }
     if (P.type === "flip") bindFlip(el, id, P, st);
     if (P.type === "compare") bindCmp(el, id, P, st);
+    if (P.type === "shop") bindShop(el, id, P, st);
+    el.addEventListener("click", () => setTimeout(() => { if (st.done && !st.ach) { st.ach = 1; save(); achCheck("play"); } }, 0));   // 놀이를 끝내면 업적 확인
     if (P.type === "talk") {
       const inp = el.querySelector("input.say"), bub = el.querySelector(".bub");
       if (st.say) { inp.value = st.say; bub.textContent = st.say; }
@@ -2867,6 +2925,10 @@ const ACH_TYPES = {
   "issueComplete": (s, a) => s.completeBy[a] ? 1 : 0, "stampsInIssue": (s, a) => s.stampsBy[a] || 0,
   "sudokuCrownsInIssue": (s, a) => Object.keys(S.crown).filter(k => k.startsWith(a + ":")).length,
   readDays: s => s.readDays, readWeekdays: s => s.readWeekdays,
+  "playDone": (s, a) => ((S.play || {})[a] || {}).done ? 1 : 0,   // 놀이 하나 끝내기: playDone:<날짜>:<기사id>-p<번호>
+  "playsInIssue": (s, a) => Object.keys(S.play || {}).filter(k => k.startsWith(a + ":") && S.play[k].done).length,
+  "simsInIssue": (s, a) => Object.keys(S.simUsed || {}).filter(k => k.startsWith(a + ":")).length,
+  "readSet": (s, a) => { const [d, l] = a.split("/"); return (l || "").split("+").filter(i => S.read[d + ":" + i]).length; },   // 정한 기사들 읽기: readSet:<날짜>/<id>+<id>
   quizPerfectLevels: s => ["쉬움", "보통", "어려움"].filter(lv => s.perfect(lv)).length,
 };
 const CAT_ID = {}; ACH_CATS.forEach(([c, nm]) => { CAT_ID[c] = c; CAT_ID[nm] = c; }); CAT_ID["특별 업적"] = "special";
