@@ -1830,7 +1830,7 @@ function bindPlays(root){
     }
     if (P.type === "find") {
       const stage = el.querySelector(".stage"), score = el.querySelector(".score"), got = new Set(st.got || []);
-      const mark = j => { got.add(j); const li = el.querySelector(`.chk li[data-j="${j}"]`); li.classList.add("got"); li.firstChild.textContent = "✓ " + P.items[j].label; li.querySelector(".nt").hidden = false; playMark(stage, P.items[j]);
+      const mark = j => { got.add(j); const li = el.querySelector(`.chk li[data-j="${j}"]`); li.classList.add("got"); const nt = li.querySelector(".nt"); while (li.firstChild !== nt) li.firstChild.remove(); nt.before("✓ " + P.items[j].label); nt.hidden = false; playMark(stage, P.items[j]);
         score.textContent = got.size === P.items.length ? `모두 찾았어요! (${got.size}/${P.items.length})` : `${got.size}/${P.items.length} 찾았어요`; st.got = [...got]; if (got.size === P.items.length) st.done = 1; save(); };
       [...got].forEach(mark);
       stage.addEventListener("click", e => { const p = playPos(e, stage); const pad = 0.03;

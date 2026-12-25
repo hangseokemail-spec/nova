@@ -195,6 +195,7 @@ async def test_read(br, vp, name):
     ok(f"[{name}] 너무 빨리 훑으면 도장 안 찍힘", not on, f"필요 {need}초 중 3초")
     # 위로 올라가 읽는 시간(기사가 화면에 보이는 동안) → 끝에 닿으면 도장
     await pg.evaluate(f"window.scrollTo(0, document.querySelector('#a-{HEAD}').offsetTop)")
+    await pg.wait_for_timeout(250)   # 화면 위치(IntersectionObserver)가 전해진 뒤에 시계를 돌려요
     await pg.clock.run_for(need * 1000); await pg.wait_for_timeout(100)
     on = await pg.eval_on_selector(f"#a-{HEAD} .rstamp", "e => e.classList.contains('on')")
     geo = await pg.evaluate(f"[scrollY, innerHeight, Math.round(document.querySelector('#a-{HEAD} .endmark').getBoundingClientRect().top), document.querySelector('#a-{HEAD}').offsetTop]")
@@ -224,7 +225,7 @@ async def test_read(br, vp, name):
 async def test_quiz(br, vp, name):
     ctx, pg, errs = await new_page(br, vp)
     # 2026-12-02 편집인: 탭 이름은 '생각 산책', 기사 퀴즈·수학 문제는 빼요(제3호부터). 지난 호(제2호) 퀴즈는 그대로 열려요
-    await pg.goto(BASE + "?d=" + CUR + "#quiz"); await pg.wait_for_selector("#socStart")
+    await pg.goto(BASE + "?d=" + PREV + "#quiz"); await pg.wait_for_selector("#socStart")   # 생각 산책은 제6호까지 — 지난 호로 확인
     tab = await pg.inner_text('.tab[data-s="quiz"]'); nq = await pg.locator("#quizBox, [data-type]").count()
     ok(f"[{name}] 생각 산책 탭: 이름이 바뀌고 퀴즈가 없어요", "생각 산책" in tab and nq == 0, f"{tab!r} 퀴즈 칸 {nq}")
     D2 = json.load(open(os.path.join(SITE, "editions", "2026-11-20.json"), encoding="utf-8"))
@@ -801,8 +802,8 @@ async def test_inline(br):
     for s in [x["id"] for x in D3["sections"]]:
         await pg.click(f'.tab[data-s="{s}"]'); await pg.wait_for_timeout(150); worst = max(worst, await overflow(pg))
     await pg.click('.tab[data-s="art"]'); await pg.wait_for_timeout(300)
-    n = await pg.eval_on_selector_all(".artimg img", "es => es.filter(i => i.src.startsWith('data:')).length")
-    ok("[아티팩트 한 파일] 모든 탭·그림 내장·오류 없음", worst <= 1 and n == 2 and not errs, f"넘침 {worst}px, 작품 {n}, 오류 {errs[:2]}")
+    n = await pg.eval_on_selector_all(".play .stage img", "es => es.filter(i => i.src.startsWith('data:')).length")   # 제7호부터 작품 그림은 놀이판 안에 있어요
+    ok("[아티팩트 한 파일] 모든 탭·그림 내장·오류 없음", worst <= 1 and n >= 5 and not errs, f"넘침 {worst}px, 작품 {n}, 오류 {errs[:2]}")
     nsim = await pg.evaluate("Object.keys(window.__NOVA_SIMS__ || {}).length"); roots = []
     for sid in SIM_WANT:
         if not any(x["id"] == sid for x in D3["sections"]): continue
@@ -832,7 +833,8 @@ async def test_stampbook(br, vp, name):
     n_card = await pg.eval_on_selector_all(".sb-card:not(.soon)", "es => es.length"); n_soon = await pg.eval_on_selector_all(".sb-card.soon", "es => es.length")
     n_cell = await pg.eval_on_selector_all(".sb-cell", "es => es.length"); n_on = await pg.eval_on_selector_all(".sb-cell.on", "es => es.length")
     DEC = [x for x in IDX["issues"] if x["date"].startswith(CUR[:7])]; n_dec = sum(len(x["arts"]) for x in DEC)
-    ok(f"[{name}] 도장판: 12월 카드(12월에 나온 {len(DEC)}호 한 장씩, 나머지 금요일은 '곧 나와요')와 칸 수", n_card == len(DEC) and n_soon >= 1 and n_cell == n_dec and n_on == 2, f"카드 {n_card}, 다음 호 자리 {n_soon}, 칸 {n_cell}, 도장 {n_on}")
+    import datetime as _dd; _l = _dd.date.fromisoformat(max(x["date"] for x in DEC)); WAIT = sum(1 for k in range(1, 32) if (_l + _dd.timedelta(k)).month == _l.month and (_l + _dd.timedelta(k)).weekday() == 4)   # 이번 달에 남은 금요일
+    ok(f"[{name}] 도장판: 12월 카드(12월에 나온 {len(DEC)}호 한 장씩, 나머지 금요일은 '곧 나와요')와 칸 수", n_card == len(DEC) and n_soon == WAIT and n_cell == n_dec and n_on == 2, f"카드 {n_card}, 다음 호 자리 {n_soon}, 칸 {n_cell}, 도장 {n_on}")
     want = round(2 / max(1, n_dec) * 100)
     lab = await pg.eval_on_selector(".sb-pen", "e => e.getAttribute('aria-label')"); head = await pg.inner_text(".sb-score")
     ok(f"[{name}] 도장판: 100점 환산 점수(12월)", lab.startswith(f"{want}점") and f"{n_dec}편 가운데 2편" in head, lab + " | " + head[:60])
@@ -973,6 +975,7 @@ async def test_mascot(br, vp, name):
     await pg.click('.tab[data-s="science"]'); await pg.wait_for_selector(f"#a-{HEAD} .endmark")
     need = await pg.eval_on_selector(f"#a-{HEAD}", "e => +e.dataset.need")
     await pg.evaluate(f"window.scrollTo(0, document.querySelector('#a-{HEAD}').offsetTop)")
+    await pg.evaluate("document.querySelectorAll('#page img').forEach(i => { i.loading = 'eager'; })"); await pg.wait_for_timeout(500)   # 늦게 뜨는 그림이 기사 끝을 밀지 않게 먼저 다 불러와요
     await pg.clock.run_for(need * 1000 + 500); await pg.wait_for_timeout(100)
     await pg.evaluate(f"document.querySelector('#a-{HEAD} .endmark').scrollIntoView({{block:'center'}})")
     await pg.wait_for_timeout(150); await pg.clock.run_for(900); await pg.wait_for_timeout(100)
@@ -982,7 +985,10 @@ async def test_mascot(br, vp, name):
     await pg.clock.run_for(500); await pg.wait_for_timeout(250)
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_mascot_stamp.png"))
     shown = await pg.eval_on_selector(f"#a-{HEAD} .endmark .rstamp.press", "e => !e.classList.contains('mwait')")
-    near = await pg.evaluate("(() => { const a = document.querySelector('#mascot .msc-prop').getBoundingClientRect(), b = document.querySelector('#a-" + HEAD + " .endmark .rstamp.press').getBoundingClientRect(); return Math.hypot((a.left+a.width/2)-(b.left+b.width/2), a.bottom-(b.top+b.height/2)); })()")
+    for _ in range(12):   # 날아가는 움직임(CSS)은 실제 시간으로 움직여요. 내려앉을 때까지 최대 2.4초 기다려 재요(실제 시간으로 재면 35px)
+        near = await pg.evaluate("(() => { const a = document.querySelector('#mascot .msc-prop').getBoundingClientRect(), b = document.querySelector('#a-" + HEAD + " .endmark .rstamp.press').getBoundingClientRect(); return Math.hypot((a.left+a.width/2)-(b.left+b.width/2), a.bottom-(b.top+b.height/2)); })()")
+        if near < 60: break
+        await pg.clock.run_for(100); await pg.wait_for_timeout(200)
     ok(f"[{name}] 마스코트: 쾅 찍으면 도장이 나타나고 도장 자리 가까이", shown and near < 60, f"거리 {near:.0f}px")
     await pg.clock.run_for(2500); await pg.wait_for_timeout(700)
     back = await pg.eval_on_selector("#mascot", "e => !e.classList.contains('fly')")
@@ -1268,7 +1274,7 @@ async def test_play7(br, vp, name):
     for j, (sold, left) in enumerate(rows):
         await box.locator(".sh-p").nth(j).click()
         t = [await box.locator(f".sh-bar.{c} b").inner_text() for c in ("sold", "left")]
-        want = [await pg.evaluate("n => manwon(n)", v) for v in (sold, left)]
+        want = [f"{v // 10000}만" + (f" {v % 10000:,}" if v % 10000 else "") + "원" for v in (sold, left)]
         if t != want: bad.append(f"{j}:{t}!={want}")
     ok(f"[{name}] 경제 놀이 값 바꾸기: 다섯 값 계산이 화면과 같음", not bad, "; ".join(bad))
     end = await box.locator(".sh-end").inner_text()
@@ -1295,6 +1301,9 @@ async def main():
     try:
         async with async_playwright() as p:
             br = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+            if os.environ.get("NOVA_TEST_ONLY"):   # 몇 가지만 다시: NOVA_TEST_ONLY=test_read,test_mascot
+                for f in os.environ["NOVA_TEST_ONLY"].split(","): fn = globals()[f]; await (fn(br) if fn.__code__.co_argcount == 1 else fn(br, {"width": 1280, "height": 900} if VPN == "pc" else {"width": 390, "height": 844}, VPN or "phone"))
+                await br.close(); bad = [r for r in RESULTS if not r[1]]; print(f"결과(일부): {len(RESULTS) - len(bad)} / {len(RESULTS)} 통과", bad); return
             for name, vp in [("phone", {"width": 390, "height": 844}), ("pc", {"width": 1280, "height": 900})]:
                 if VPN and name != VPN: continue
                 await tabs_tour(br, vp, name, CUR, D3)
