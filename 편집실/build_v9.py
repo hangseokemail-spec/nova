@@ -206,6 +206,7 @@ COVER = {"kicker": "이번 호 주제", "headline": ED.get("coverTitle") or "숨
 if "society_a" in A and not any(l.get("go") == "society" for l in COVER["lines"]):   # editor.json에 사회 줄이 없으면 society_a 제목으로 한 줄(과학 줄 뒤에)
     at = max([k + 1 for k, l in enumerate(COVER["lines"]) if l.get("go") == "science"] or [0])
     COVER["lines"].insert(at, {"sec": "사회", "t": A["society_a"]["title"], "go": "society"})
+COVER["headAt"] = ED.get("coverHeadAt") or "top"   # 이번 표지는 아래쪽 눈밭에 숨은 물건이 있어 제목을 밤하늘에 얹어요
 if "n7_cover" in FIGS: COVER["fit"] = "xMidYMax slice"   # 4:5 표지 도판은 칸을 꽉 채우고 아래(땅)를 맞춤
 if not ED: print("알림: final/editor.json이 없어 표지 문구와 편집장 글은 임시 문구예요.")
 

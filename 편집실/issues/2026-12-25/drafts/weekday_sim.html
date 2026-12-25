@@ -127,6 +127,7 @@ function bindWeekdayMagic(){
       cnt();
     };
     const step = () => {
+      if (!$("wdmWalk")) return;   // 다른 탭으로 옮겨 가면 멈춰요
       $("wdmWalk").insertAdjacentHTML("beforeend", chip(st[k], k, last));
       if (k++ === last) fin(); else timer = setTimeout(step, 380);
     };

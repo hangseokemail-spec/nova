@@ -26,7 +26,7 @@ with sync_playwright() as p:
         over = lambda pg, r: pg.evaluate("r=>{const R=document.querySelector(r);const L=R.getBoundingClientRect();return document.documentElement.scrollWidth>innerWidth||[...R.querySelectorAll('*')].some(e=>{const b=e.getBoundingClientRect();return b.width&&(b.right>L.right+.5||b.left<L.left-.5||(e.scrollWidth>e.clientWidth+1&&e.clientWidth&&e.tagName!='SELECT'))})}", r)
         small = lambda pg, r: pg.evaluate("r=>[...document.querySelectorAll(r+' button,'+r+' select')].map(e=>e.getBoundingClientRect()).filter(b=>b.height&&(b.height<40||b.width<40)).length", r)
         def press(pg, s):
-            if touch: pg.wait_for_timeout(700); pg.tap(s); pg.wait_for_timeout(80)   # 끌기 직후 0.3초 안의 누름은 크롬이 두 번 누르기로 봐서 쉬었다 누름
+            if touch: pg.wait_for_timeout(120); pg.tap(s); pg.wait_for_timeout(80)   
             else: pg.click(s)
         # ---- 도트 ----
         pg = page("dots_sim.html"); T = lambda s: pg.inner_text(s)
@@ -49,7 +49,7 @@ with sync_playwright() as p:
             if touch:
                 s = cdp; P = lambda t, x, y: s.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [] if t == "touchEnd" else [{"x": x, "y": y}]})
                 P("touchStart", x, y)
-                if c0 != c1: P("touchMove", X, Y)
+                for k in range(1, 7 if c0 != c1 else 1): P("touchMove", x + (X - x) * k / 6, y)   # 진짜 손가락처럼 여러 번 나눠 끎
                 P("touchEnd", X, Y); pg.wait_for_timeout(60)
             else: pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(X, Y); pg.mouse.up()
         drag(3, 0, 11); ok(T(".dph-list button[data-r='3'] b") == "0·12" and "0부터" in T("#dphMsg"), f"[{tag}] 끌어서 한 줄 칠하기: {T('#dphMsg')}")

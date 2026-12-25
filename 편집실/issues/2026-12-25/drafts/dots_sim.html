@@ -140,6 +140,7 @@ function bindDotPhone(){
     try { board.setPointerCapture(e.pointerId); } catch(_) {}
     pen = G()[i] ? 0 : 1; last = -1; paint(i);
   });
+  board.addEventListener("touchstart", e => { if (e.cancelable) e.preventDefault(); }, {passive: false});   // 빠르게 끈 뒤 첫 단추 누름이 먹히지 않던 것 막기
   board.addEventListener("pointermove", e => { if (pen !== null){ const i = at(e); if (i !== last) paint(i); } });
   const end = () => {
     if (pen === null) return; pen = null; last = -1; save();

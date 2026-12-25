@@ -12,9 +12,11 @@ from playwright.async_api import async_playwright
 B = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(B)
 SITE = os.path.join(B, "out9", "site"); SHOT = os.path.join(B, "out9", "test_shots")
 TMP = os.environ.get("NOVA_TEST_DIR") or os.path.join(B, "out9", "_testroot")
-PORT, ASKPORT = 8813, 8799
+VPN = os.environ.get("NOVA_TEST_VP", "")   # phone 또는 pc만 돌리기(둘을 동시에 돌리면 빨라요). 포트와 폴더를 나눠 써요
+PORT, ASKPORT = (8815, 8801) if VPN == "pc" else (8813, 8799)
+if VPN: TMP += "_" + VPN
 SEOA_CODE = "별빛 서아7"   # 시험용 서아 확인 암호(진짜 암호는 서버에서 편집인이 넣어요)
-ASKDATA = os.path.join(B, "out9", "_askdata")
+ASKDATA = os.path.join(B, "out9", "_askdata" + VPN)
 BASE = f"http://127.0.0.1:{PORT}/"
 RESULTS = []
 def ok(name, cond, detail=""):
@@ -99,11 +101,15 @@ async def tabs_tour(br, vp, name, date, data):
         await pg.evaluate("Promise.all(Array.from(document.images).map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })))")
         n_art = await pg.eval_on_selector_all(".artimg img", "es => es.filter(i => i.naturalWidth > 0).length")
         n_dt = await pg.eval_on_selector_all(".dt img", "es => es.filter(i => i.naturalWidth > 0).length")
-        ok(f"[{name}] 예술 2편 작품 그림·가까이 보기", n_art == 2 and n_dt == len(data["articles"]["art"]["details"]) + len(data["articles"]["art2"]["details"]), f"작품 {n_art}, 조각 {n_dt}")
+        n_pl = await pg.eval_on_selector_all(".play .stage img", "es => es.filter(i => i.naturalWidth > 0).length"); n_blk = await pg.locator(".play[data-play]").count()   # 제7호부터 예술은 놀이판(작품 그림은 놀이 안에 있어요)
+        w_blk = sum(1 for a in ("art", "art2") for b in data["articles"][a]["body"] if b.get("t") == "play")
+        ok(f"[{name}] 예술 2편 놀이 칸이 모두 그려지고 작품 그림이 뜸", n_blk == w_blk and n_pl >= 5, f"놀이 {n_blk}/{w_blk}, 그림 {n_pl}")
+        leak = await pg.eval_on_selector_all(".play .chk .nt[hidden]", "es => es.filter(e => e.offsetHeight > 0).length")
+        ok(f"[{name}] 숨은 것 찾기: 찾기 전에는 풀이가 안 보임", leak == 0, f"보이는 풀이 {leak}")
         await pg.click('.tab[data-s="comic"]'); await pg.wait_for_timeout(300)   # 2026-11-27: 문학(책) 대신 만화 탭 아래 추천 만화 2편
         for _ in range(3): await pg.evaluate("document.querySelectorAll('.book img').forEach(i => i.scrollIntoView())"); await pg.wait_for_timeout(300)
         nb = await pg.eval_on_selector_all("#a-comicrec .book img", "es => es.filter(i => i.complete && i.naturalWidth > 0).length")
-        NBK = len(data["articles"]["comicrec"]["books"])   # 제6호: 편집장 결정으로 한 권만
+        NBK = sum(1 for b in data["articles"]["comicrec"]["books"] if b.get("img"))   # 표지를 받은 책만. 제6호: 편집장 결정으로 한 권만
         ok(f"[{name}] 추천 만화 표지 {NBK}장", nb == NBK, str(nb))
         await pg.click('.tab[data-s="people"]'); await pg.wait_for_timeout(300)
         n_pp = await pg.eval_on_selector_all("article.art", "es => es.length"); n_pf = await pg.eval_on_selector_all("article.art figure.infig svg", "es => es.length")
@@ -191,7 +197,8 @@ async def test_read(br, vp, name):
     await pg.evaluate(f"window.scrollTo(0, document.querySelector('#a-{HEAD}').offsetTop)")
     await pg.clock.run_for(need * 1000); await pg.wait_for_timeout(100)
     on = await pg.eval_on_selector(f"#a-{HEAD} .rstamp", "e => e.classList.contains('on')")
-    ok(f"[{name}] 시간이 지나도 끝에 닿기 전에는 안 찍힘", not on)
+    geo = await pg.evaluate(f"[scrollY, innerHeight, Math.round(document.querySelector('#a-{HEAD} .endmark').getBoundingClientRect().top), document.querySelector('#a-{HEAD}').offsetTop]")
+    ok(f"[{name}] 시간이 지나도 끝에 닿기 전에는 안 찍힘", not on, str(geo))
     await pg.evaluate(f"document.querySelector('#a-{HEAD} .endmark').scrollIntoView({{block:'center'}})")
     await pg.wait_for_timeout(150); await pg.clock.run_for(1000); await pg.wait_for_timeout(200)
     on = await pg.eval_on_selector(f"#a-{HEAD} .rstamp", "e => e.classList.contains('on')")
@@ -403,7 +410,7 @@ async def test_final(br, vp, name):
           for (let a = 0; a < bs.length; a++) for (let b = a + 1; b < bs.length; b++) { const r = bs[a], s = bs[b]; if (!(r.right <= s.left || s.right <= r.left || r.bottom <= s.top || s.bottom <= r.top)) bad.push(i + 1); } });
         return {h: ps.slice(0, 6).map(r => Math.round(r.height)), top: ps.slice(0, 6).map(r => Math.round(r.top)), bad, note: document.querySelector('#a-comic .note').innerText}; }""")
     same = all(abs(geo["h"][k] - geo["h"][k + 1]) <= 3 for k in range(0, 6, 2) if geo["top"][k] == geo["top"][k + 1])
-    ok(f"[{name}] 만화: 한 줄 두 칸 높이 같음·말풍선 안 겹침·출처 힉스필드", same and not geo["bad"] and "힉스필드" in geo["note"], f"{geo['h']} 겹침 {geo['bad']}")
+    ok(f"[{name}] 만화: 한 줄 두 칸 높이 같음·말풍선 안 겹침·출처 줄", same and not geo["bad"] and D3["articles"]["comic"]["credit"][-8:] in geo["note"], f"{geo['h']} 겹침 {geo['bad']}")
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_final_comic.png"))
     # 심리검사 동점
     await pg.click('.tab[data-s="mind"]'); await pg.wait_for_selector("#psyDone")
@@ -1289,6 +1296,7 @@ async def main():
         async with async_playwright() as p:
             br = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
             for name, vp in [("phone", {"width": 390, "height": 844}), ("pc", {"width": 1280, "height": 900})]:
+                if VPN and name != VPN: continue
                 await tabs_tour(br, vp, name, CUR, D3)
                 await tabs_tour(br, vp, name, PREV, DP)
                 await tabs_tour(br, vp, name, "2026-11-20", D2)
@@ -1316,8 +1324,7 @@ async def main():
                 await test_socrates(br, vp, name)
                 await test_story(br, vp, name)
                 await test_play7(br, vp, name)
-            await test_figimg(br)
-            await test_inline(br)
+            if VPN != "pc": await test_figimg(br); await test_inline(br)
             await br.close()
     finally:
         web.terminate(); ask.terminate()
