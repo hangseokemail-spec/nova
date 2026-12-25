@@ -1096,8 +1096,19 @@ article.art{position:relative}
 .wt-tray .ti .wt-mini img,.wt-tray .ti .wt-mini svg{height:auto}
 .wt-more{grid-column:1/-1;margin:2px 2px 0;font:600 13px/1.5 'Noto Sans KR';color:#5B5449;word-break:keep-all}
 .wt-pens{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.wt-pens .pc{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;border:3px solid #fff;outline:3px solid transparent;box-shadow:0 0 0 1.5px var(--line)}
-.wt-pens .pc.on{box-shadow:0 0 0 2.5px var(--ink)}
+.wt-cols{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 4px;justify-items:center}
+.wt-cols button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;box-sizing:border-box;display:grid;place-items:center;position:relative}
+.wt-cols button::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(28,26,23,.18);transition:transform .16s}
+.wt-cols button.on::before{box-shadow:0 0 0 3px #FBF8F1,0 0 0 5.5px var(--ink);transform:scale(.92)}
+.wt-cols .plt::before{background:conic-gradient(#EF5B4C,#F79A3C,#F8D24A,#5DB96B,#45AEDD,#4A6FD8,#9A6AD2,#F07CA8,#EF5B4C)}
+.wt-cols .plt::after{content:"+";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--ink);font:900 15px/18px 'Noto Sans KR';text-align:center}
+.wt-cols button:focus-visible,.wt-pal button:focus-visible{outline:3px solid var(--ink);outline-offset:-2px}
+.wt-lab{grid-column:1/-1;margin:2px 0 -4px;font:700 12.5px/1.4 'Noto Sans KR';color:#5B5449}
+.wt-palh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font:800 14px 'Noto Sans KR'}
+.wt-pal{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)}
+.wt-pal button{all:unset;cursor:pointer;height:44px;background:var(--c);position:relative}
+.wt-pal button.on::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink)}
+.wt-tray:has(.wt-cols),.wt-tray:has(.wt-pal){max-height:none}
 .wt-pens .pz{all:unset;cursor:pointer;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);font:700 13px 'Noto Sans KR';background:#fff;display:grid;place-items:center}
 .wt-pens .pz.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .wt-sel{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:12px}
@@ -1154,7 +1165,7 @@ article.art{position:relative}
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 <script src="config.js" onerror="void 0"></script>
-<script>window.NOVA_HTML_BUILD = "2026.12.25-1425";</script>
+<script>window.NOVA_HTML_BUILD = "2026.12.25-1654";</script>
 <script>
 window.boot = function(DATA){
 "use strict";
@@ -2124,6 +2135,9 @@ const WT_PROPS = {
   notebook: ["별 수첩", '<rect x="22" y="14" width="56" height="74" rx="6" fill="#FBF3DC" stroke="#1C1C1C" stroke-width="3"/><g stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"><path d="M30 10 v10 M42 10 v10 M54 10 v10 M66 10 v10"/></g><path d="M50 36 l6 12 l13 2 l-10 9 l3 13 l-12 -7 l-12 7 l3 -13 l-10 -9 l13 -2z" fill="#FFD95A" stroke="#1C1C1C" stroke-width="2.5" stroke-linejoin="round"/>'],
 };
 const WT_SVG = k => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${WT_PROPS[k][1]}</svg>`;
+// 그리기 색: 처음 보이는 기본 색 열하나와, 팔레트를 열면 나오는 마흔아홉 색(일곱 빛깔 다섯 밝기, 갈색, 회색)
+const WT_COL = [["#2B2B2B", "검정"], ["#D93A30", "빨강"], ["#FA9A45", "주황"], ["#FAD02E", "노랑"], ["#2E9A4C", "초록"], ["#4AA8E8", "하늘"], ["#1B4F9C", "남색"], ["#7447C2", "보라"], ["#F77BAE", "분홍"], ["#9C6640", "갈색"], ["#FFFFFF", "하양"]];
+const WT_PAL = [["#FFD9D4", "아주 연한 빨강"], ["#FFE1C4", "아주 연한 주황"], ["#FFF3BF", "아주 연한 노랑"], ["#D6F0D5", "아주 연한 초록"], ["#CFE9FA", "아주 연한 파랑"], ["#E4DAF7", "아주 연한 보라"], ["#FFDCE9", "아주 연한 분홍"], ["#FFA79D", "연한 빨강"], ["#FFC085", "연한 주황"], ["#FFE57A", "연한 노랑"], ["#9BD9A0", "연한 초록"], ["#8FCBF2", "연한 파랑"], ["#C0A8EC", "연한 보라"], ["#FFABCB", "연한 분홍"], ["#F4705F", "밝은 빨강"], ["#FA9A45", "밝은 주황"], ["#FAD02E", "밝은 노랑"], ["#5CBD6C", "밝은 초록"], ["#4AA8E8", "밝은 파랑"], ["#9A78DB", "밝은 보라"], ["#F77BAE", "밝은 분홍"], ["#D93A30", "빨강"], ["#EC7414", "주황"], ["#E8B008", "노랑"], ["#2E9A4C", "초록"], ["#2478D0", "파랑"], ["#7447C2", "보라"], ["#E04A8C", "분홍"], ["#A3231F", "진한 빨강"], ["#B95208", "진한 주황"], ["#B28200", "진한 노랑"], ["#1C6E38", "진한 초록"], ["#1B4F9C", "진한 파랑"], ["#502C94", "진한 보라"], ["#A82C66", "진한 분홍"], ["#FFEBDA", "아주 연한 살구"], ["#F8D3B4", "연한 살구"], ["#E8B48C", "살구"], ["#C98D63", "밝은 갈색"], ["#9C6640", "갈색"], ["#6F452A", "진한 갈색"], ["#432818", "밤색"], ["#FFFFFF", "하양"], ["#E6E6E6", "아주 연한 회색"], ["#C4C4C4", "연한 회색"], ["#969696", "회색"], ["#686868", "진한 회색"], ["#454545", "먹색"], ["#2B2B2B", "검정"]];
 const WT_BB = {say: "말", shout: "외침", think: "생각"};
 function wtState(){ S.studio = S.studio || {}; return S.studio[IKEY] = S.studio[IKEY] || {items: [], pen: null}; }
 function studioHtml(){
@@ -2152,7 +2166,8 @@ function bindStudio(){
   const D = DATA.studio || {}, stage = $("#wtStage"); if (!stage) return;
   const st = wtState(), tray = $("#wtTray"), selBox = $("#wtSel"), txt = $("#wtTxt"), inp = $("#wtIn"), pen = $("#wtPen"), hint = $("#wtHint");
   const STK = {}; (D.stickers || []).forEach(s => STK[s.id] = s);
-  let sel = -1, tab = (D.scenes || []).length ? "act" : (D.stickers || [])[0] ? D.stickers[0].group : "prop", penC = "#2B2B2B", penW = 5, erase = false;
+  let sel = -1, tab = (D.scenes || []).length ? "act" : (D.stickers || [])[0] ? D.stickers[0].group : "prop", penC = "#2B2B2B", penW = 5, erase = false, palOn = false;
+  const swatch = x => { const [c, n] = Array.isArray(x) ? x : [x, (WT_PAL.find(p => p[0] === x) || [])[1] || "고른 색"]; return `<button data-c="${c}" style="--c:${c}" class="${c === penC && !erase ? "on" : ""}" aria-label="${n}"></button>`; };
   const arv = String(D.ar || "16/9").split("/").map(Number), PW = 960, PH = Math.round(PW * ((arv[1] || 9) / (arv[0] || 16)));
   pen.width = PW; pen.height = PH; const pg = pen.getContext("2d");
   if (st.pen) { const im = new Image(); im.onload = () => pg.drawImage(im, 0, 0, PW, PH); im.src = st.pen; }
@@ -2190,7 +2205,7 @@ function bindStudio(){
     if (tab === "act") tray.innerHTML = D.scenes.map((sc, i) => `<button class="ti act" data-sc="${i}" aria-label="${esc(sc.name)}"><div class="wt-mini" style="--ar:${D.ar || "16/9"};background-image:url('${D.bg}')">${scene(sc).map(it => `<div class="wt-it" style="left:${it.x * 100}%;top:${it.y * 100}%;width:${it.s * 100}%">${pic(it)}</div>`).join("")}</div><small>${esc(sc.name)}</small></button>`).join("") + `<p class="wt-more">옮기고 돌리고 말풍선을 붙여 내 장면으로!</p>`;
     else if (tab === "prop") tray.innerHTML = Object.keys(WT_PROPS).map(k => `<button class="ti" data-p="${k}" aria-label="${WT_PROPS[k][0]}">${WT_SVG(k)}<small>${WT_PROPS[k][0]}</small></button>`).join("");
     else if (tab === "bb") tray.innerHTML = Object.entries(WT_BB).map(([k, n]) => `<button class="ti bbk" data-b="${k}"><div class="wt-bb ${k}" style="--fs:3.6;font-size:13px;padding:6px 10px">${n}</div></button>`).join("");
-    else if (tab === "pen") tray.innerHTML = `<div class="wt-pens" style="grid-column:1/-1">${["#2B2B2B", "#E5483A", "#2F6FD6", "#2F9A4A", "#F2A93B", "#FFFFFF"].map(c => `<button class="pc${c === penC && !erase ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="펜 색"></button>`).join("")}<button class="pz${penW === 5 ? " on" : ""}" data-w="5">가늘게</button><button class="pz${penW === 11 ? " on" : ""}" data-w="11">굵게</button><button class="pz${erase ? " on" : ""}" data-e="1">지우개</button><button class="pz" data-x="1">그림만 지우기</button></div><p style="grid-column:1/-1;margin:4px 0 0;font:600 13px/1.5 'Noto Sans KR';color:#5B5449;word-break:keep-all">손가락으로 내 칸에 그려요. 스티커를 옮길 땐 다른 탭을 눌러요.</p>`;
+    else if (tab === "pen") tray.innerHTML = palOn ? `<div class="wt-palh"><span>팔레트에서 색을 골라요</span><button class="wt-btn" data-pal="0">닫기</button></div><div class="wt-pal">${WT_PAL.map(swatch).join("")}</div>` : `<div class="wt-cols">${WT_COL.map(swatch).join("")}<button class="plt" data-pal="1" aria-label="팔레트 열기"></button></div>${(st.cols || []).length ? `<p class="wt-lab">내가 고른 색</p><div class="wt-cols">${st.cols.map(swatch).join("")}</div>` : ""}<div class="wt-pens" style="grid-column:1/-1"><button class="pz${penW === 5 ? " on" : ""}" data-w="5">가늘게</button><button class="pz${penW === 11 ? " on" : ""}" data-w="11">굵게</button><button class="pz${erase ? " on" : ""}" data-e="1">지우개</button><button class="pz" data-x="1">그림만 지우기</button></div><p style="grid-column:1/-1;margin:4px 0 0;font:600 13px/1.5 'Noto Sans KR';color:#5B5449;word-break:keep-all">손가락으로 내 칸에 그려요. 스티커를 옮길 땐 다른 탭을 눌러요.</p>`;
     else tray.innerHTML = (D.stickers || []).filter(s => s.group === tab).map(s => `<button class="ti" data-s="${s.id}" aria-label="${esc(s.label)}"><img src="${s.src}" alt=""><small>${esc(s.label)}</small></button>`).join("");
     setPen(tab === "pen");
     tray.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = STK[b.dataset.s]; const w = s.half ? .24 : s.group === "가족" ? .17 : .27;
@@ -2198,13 +2213,16 @@ function bindStudio(){
     tray.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => putScene(D.scenes[+b.dataset.sc]));
     tray.querySelectorAll("[data-p]").forEach(b => b.onclick = () => add({t: "pr", k: b.dataset.p, x: .5, y: .55, s: .14, f: 0}));
     tray.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { add({t: "bb", sty: b.dataset.b, txt: "", x: .5, y: .24, s: .34, f: 0}); setTimeout(() => inp.focus(), 50); });
-    tray.querySelectorAll(".pc").forEach(b => b.onclick = () => { penC = b.dataset.c; erase = false; drawTray(); });
+    tray.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { penC = b.dataset.c; erase = false;
+      if (palOn) { palOn = false; if (!WT_COL.some(x => x[0] === penC)) { st.cols = [penC, ...(st.cols || []).filter(c => c !== penC)].slice(0, 6); keep(); } }   // 팔레트에서 고른 색은 '내가 고른 색'에 여섯 개까지
+      drawTray(); });
+    tray.querySelectorAll("[data-pal]").forEach(b => b.onclick = () => { palOn = b.dataset.pal === "1"; drawTray(); });
     tray.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { penW = +b.dataset.w; drawTray(); });
     tray.querySelectorAll("[data-e]").forEach(b => b.onclick = () => { erase = true; drawTray(); });
     tray.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { pg.clearRect(0, 0, PW, PH); st.pen = null; keep(); });
   };
   const setPen = on => { stage.classList.toggle("pen-on", !!on); if (on) { sel = -1; stage.querySelectorAll(".wt-it.sel").forEach(e => e.classList.remove("sel")); showSel(); } };
-  $(".wt-tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.wt; if (tab === "bb") { sel = -1; stage.querySelectorAll(".wt-it.sel").forEach(e => e.classList.remove("sel")); } showSel(); drawTray(); });
+  $(".wt-tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.wt; palOn = false; if (tab === "bb") { sel = -1; stage.querySelectorAll(".wt-it.sel").forEach(e => e.classList.remove("sel")); } showSel(); drawTray(); });
   // 끌어 옮기기(손가락·마우스)
   let drag = null;
   stage.addEventListener("pointerdown", e => {
@@ -2886,7 +2904,7 @@ const ACH = [
   A_("deep", "th20", "질문을 품은 사람", "'생각해 보기'가 있는 기사 20편을 끝까지", "?", 20, s => s.think),
   ...TABS8.map(([sid, nm]) => A_("wide", "tab_" + sid, nm + " 첫걸음", nm + " 탭 기사 처음 끝까지 읽기", nm.slice(0, 1), 1, s => s.tab[sid] || 0)),
   A_("wide", "alltab1", "한 호 한 바퀴", "한 호에서 모든 탭의 기사를 하나 이상 읽기", "◎", 1, s => s.allTabs),
-  A_("wide", "explorer", "모든 분야 탐험가", "여러 탭(과학·사회·수학·경제·예술·심리·사람·만화·문학) 가운데 여덟 탭에서 5편씩", "★", 8, s => TABS8.filter(([sid]) => (s.tab[sid] || 0) >= 5).length, {big: 1}),
+  A_("wide", "explorer", "모든 분야 탐험가", "여러 탭(과학·사회·수학·경제·예술·심리·사람·만화·문학) 가운데 일곱 탭에서 5편씩", "★", 7, s => TABS8.filter(([sid]) => (s.tab[sid] || 0) >= 5).length, {big: 1}),
   A_("wide", "past1", "지난 호 여행자", "새 호가 나온 뒤에 지난 호를 열어 한 편 끝까지", "←", 1, s => s.past),
   A_("wide", "iss3", "세 호를 거닐다", "세 호 이상에서 도장 받기", "3", 3, s => s.issuesRead.size),
   A_("steady", "ot1", "제때 완독", "공개 뒤 7일 안에 그 호를 모두 읽기", "7", 1, s => s.onTime),

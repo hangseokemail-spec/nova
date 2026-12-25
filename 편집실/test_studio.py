@@ -47,8 +47,14 @@ async def run(vp, name):
         it = await pg.query_selector('.wt-it.sel'); ib = await it.bounding_box()
         await pg.mouse.move(ib["x"]+ib["width"]/2, ib["y"]+ib["height"]/2); await pg.mouse.down(); await pg.mouse.move(bx["x"]+bx["width"]*.75, bx["y"]+bx["height"]*.6, steps=6); await pg.mouse.up()
         await pg.click('.wt-tabs button[data-wt="pen"]')
+        # 팔레트: 열고 고르면 닫히고, 고른 색이 '내가 고른 색'에 남고 그 색으로 그려지는지
+        await pg.click('.wt-tray [data-pal="1"]'); assert await pg.locator('.wt-pal button').count() == 49
+        await pg.screenshot(path=f"{SHOTS}/{name}_pal.jpg", quality=80, type="jpeg")
+        await pg.click('.wt-pal [data-c="#9A78DB"]'); assert await pg.locator('.wt-pal').count() == 0 and await pg.locator('.wt-cols button.on[data-c="#9A78DB"]').count() == 1, "고른 색이 남지 않음"
+        await st.scroll_into_view_if_needed(); bx = await st.bounding_box()
         await pg.mouse.move(bx["x"]+bx["width"]*.1, bx["y"]+bx["height"]*.9); await pg.mouse.down(); await pg.mouse.move(bx["x"]+bx["width"]*.5, bx["y"]+bx["height"]*.85, steps=10); await pg.mouse.up()
         await pg.wait_for_timeout(300)
+        assert await pg.evaluate("(()=>{const c=document.querySelector('#wtPen'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4)if(d[i+3]>250&&d[i]===0x9A&&d[i+1]===0x78&&d[i+2]===0xDB)return true;return false})()"), "고른 색으로 그려지지 않음"
         await st.scroll_into_view_if_needed()
         await pg.screenshot(path=f"{SHOTS}/{name}_1.jpg", quality=80, type="jpeg")
         await pg.click('#wtOpen'); await pg.wait_for_timeout(3500)

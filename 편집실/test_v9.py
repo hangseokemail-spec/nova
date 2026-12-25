@@ -300,10 +300,11 @@ async def test_sims(br, vp, name):
 
 async def test_psy(br, vp, name):
     ctx, pg, errs = await new_page(br, vp)
-    P3 = D3["articles"]["psytest"]
+    P3 = D3["articles"].get("psytest") or {}   # 제7호부터 심리검사 탭이 없어요(지난 호만 시험)
     for date, D, kick, lab in [(CUR, D3, P3.get("resultKicker", ""), P3.get("partnerLabel") or P3.get("scientistLabel", "")),
                                (PREV, DP, DP["articles"]["psytest"].get("resultKicker", ""), DP["articles"]["psytest"].get("partnerLabel") or DP["articles"]["psytest"].get("scientistLabel", "")),
                                ("2026-11-20", D2, "나의 짝꿍 유형", "이런 짝과 만나면 좋아요"), ("2026-11-17", D1, "나의 탐구 유형", "닮은 과학자")]:
+        if "psytest" not in D["articles"]: continue
         await pg.goto(BASE + f"?d={date}#mind"); await pg.wait_for_selector("#psyDone")
         n = len(D["articles"]["psytest"]["questions"])
         for i in range(n): await pg.click(f'.psy[data-q="{i}"] >> nth=0')
@@ -414,14 +415,15 @@ async def test_final(br, vp, name):
     ok(f"[{name}] 만화: 한 줄 두 칸 높이 같음·말풍선 안 겹침·출처 줄", same and not geo["bad"] and D3["articles"]["comic"]["credit"][-8:] in geo["note"], f"{geo['h']} 겹침 {geo['bad']}")
     await pg.screenshot(path=os.path.join(SHOT, f"{name}_final_comic.png"))
     # 심리검사 동점
-    await pg.click('.tab[data-s="mind"]'); await pg.wait_for_selector("#psyDone")
-    Q = D3["articles"]["psytest"]["questions"]
-    for i in range(len(Q)):
-        await pg.click(f'.psy[data-q="{i}"][data-t="{"A" if i < len(Q)//2 else "B"}"]')
-    await pg.click("#psyDone"); n_res = await pg.eval_on_selector_all("#psyRes .result", "es => es.length"); t = await pg.inner_text("#psyRes")
-    ok(f"[{name}] 심리검사 동점이면 두 유형 다", n_res == 2 and "둘 다 읽어 보세요" in t, f"결과 {n_res}개")
-    await pg.evaluate("document.querySelector('#psyRes').scrollIntoView({block:'start'}); window.scrollBy(0, -60)"); await pg.wait_for_timeout(150)
-    await pg.screenshot(path=os.path.join(SHOT, f"{name}_final_psy_result.png"))
+    if "psytest" in D3["articles"]:
+        await pg.click('.tab[data-s="mind"]'); await pg.wait_for_selector("#psyDone")
+        Q = D3["articles"]["psytest"]["questions"]
+        for i in range(len(Q)):
+            await pg.click(f'.psy[data-q="{i}"][data-t="{"A" if i < len(Q)//2 else "B"}"]')
+        await pg.click("#psyDone"); n_res = await pg.eval_on_selector_all("#psyRes .result", "es => es.length"); t = await pg.inner_text("#psyRes")
+        ok(f"[{name}] 심리검사 동점이면 두 유형 다", n_res == 2 and "둘 다 읽어 보세요" in t, f"결과 {n_res}개")
+        await pg.evaluate("document.querySelector('#psyRes').scrollIntoView({block:'start'}); window.scrollBy(0, -60)"); await pg.wait_for_timeout(150)
+        await pg.screenshot(path=os.path.join(SHOT, f"{name}_final_psy_result.png"))
     # 스도쿠 규칙
     await pg.click('.tab[data-s="sudoku"]'); await pg.wait_for_selector("#sgrid-0")
     t = await pg.inner_text("article.art")
@@ -1212,7 +1214,7 @@ async def test_story(br, vp, name):
     on = await pg.evaluate("document.querySelector('.st-b.on').dataset.story")
     ok(f"[{name}] 이야기 고르기: 끝의 '앞 이야기' 단추", on == "art", on)
     bad = []
-    for t in ["science", "society", "math", "economy", "people", "mind", "comic"]:
+    for t in [x for x in ["science", "society", "math", "economy", "people", "mind", "comic"] if x in ART_IDS]:
         await pg.evaluate("t=>document.querySelector(`.tab[data-s=${t}]`).click()", t); await pg.wait_for_timeout(150)
         n = await pg.locator(".story-sw").count(); v = await pg.evaluate("[...document.querySelectorAll('#page > article.art, #page article.art')].filter(a=>getComputedStyle(a).display!='none').length")
         ov = await pg.evaluate("document.documentElement.scrollWidth > innerWidth")

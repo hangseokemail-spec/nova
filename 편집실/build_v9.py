@@ -62,7 +62,7 @@ if "cover" not in FIGS:   # 임시 표지(제4호 것 그대로, 표지 그림 N
                      f'<path d="M-18 -16 Q-16 0 -18 16 M0 -22 Q2 0 0 22 M18 -16 Q20 0 18 16" fill="none" stroke="#B9835C" stroke-width="1.8"/></g></svg>')
 
 # ---------------- 원고 ----------------
-IDS = ["starship", "mistletoe", "society_a", "society_b", "dots", "weekday", "economy", "economy2", "art", "art2", "people_a", "people_b", "snowquiet", "psytest", "comic"]   # 제7호: 좋아하는 것은 snowquiet(눈이 오면 왜 조용할까)
+IDS = ["starship", "mistletoe", "society_a", "society_b", "dots", "weekday", "economy", "economy2", "art", "art2", "people_a", "people_b", "comic"]   # 2026-12-25 편집인: 심리검사 탭(psytest·좋아하는 것)은 싣지 않아요
 A, missing, MISS, FIG_MISSING = {}, [], [], []
 _stp = os.path.join(ID, "source_titles.json")
 SRC_TITLES = json.load(open(_stp, encoding="utf-8")) if os.path.exists(_stp) else {}
@@ -164,7 +164,6 @@ SECTIONS = [
   {"id": "economy", "name": "경제", "en": "ECONOMY", "desc": "경제 깊이 읽기와 뉴스 읽기", "items": ["economy", "economy2"]},
   {"id": "art", "name": "예술", "en": "ART", "desc": "그림으로 놀고, 그림을 움직여요", "items": ["art", "art2"]},
   {"id": "people", "name": "사람", "en": "PEOPLE", "desc": "사람의 마음과 행동 읽기", "items": ["people_a", "people_b"]},   # 2026-11-27 편집인 결정: 문학 대신 사람 탭
-  {"id": "mind", "name": "심리검사", "en": "MIND", "desc": "재미로 보는 검사와 좋아하는 것", "items": ["psytest", "snowquiet"]},
   {"id": "comic", "name": "만화", "en": "COMICS", "desc": "Nova 만화와 추천 만화", "items": ["comic", "comicrec"]},
   {"id": "sudoku", "name": "스도쿠", "en": "PUZZLE", "desc": "두뇌 놀이", "kind": "sudoku"},
   {"id": "studio", "name": "웹툰 공방", "en": "WEBTOON STUDIO", "desc": "마지막 칸은 내가 그려요", "kind": "studio"},   # 2026-12-24 편집인 "a로 가자": 생각 산책 자리. 그림이 없으면 아래에서 빠져요
@@ -198,7 +197,7 @@ def cover_line(x):
         if i in A: return {"sec": x.get("sec") or SEC_OF.get(i, ("",))[0], "t": x.get("t") or A[i]["title"], "go": x.get("go") or SEC_OF.get(i, ("", "contents"))[1]}
         if x.get("t"): return {"sec": x.get("sec", ""), "t": x["t"], "go": x.get("go", "contents")}
     return None
-LINE_IDS = ["mistletoe", "society_a", "dots", "economy", "art", "people_a", "snowquiet"]   # 탭마다 한 줄씩
+LINE_IDS = ["mistletoe", "society_a", "dots", "economy", "art", "people_a"]   # 탭마다 한 줄씩
 COVER = {"kicker": "이번 호 주제", "headline": ED.get("coverTitle") or "숨은 것을 찾아라",
          "lead": [ED.get("coverLead") or head.get("deck", "")], "go": "science",
          "caption": ED.get("coverCaption") or "눈 그친 겨울밤, 담장 너머에 숨은 것을 비춰 보는 장면을 상상해 그린 그림이에요.",
