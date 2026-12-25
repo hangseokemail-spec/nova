@@ -3,4 +3,5 @@ Description=Nova 질문 서버 다시 켜기(공용 키가 바뀌었을 때)
 
 [Service]
 Type=oneshot
-ExecStart=/bin/systemctl try-restart nova-ask.service
+# 2026-12-24: 다른 작업이 파일 권한만 다시 매겨도 감시가 울려요. 켤 때 뽑아 둔 키 두 줄과 견주어 값이 달라졌을 때만 다시 켜요.
+ExecStart=/bin/sh -c 'grep -E "^ANTHROPIC_API_KEY(_B)?=" /etc/seoks/secrets.env | cmp -s - /run/nova-ask-keys/keys.env || systemctl try-restart nova-ask.service'
