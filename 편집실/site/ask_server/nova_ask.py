@@ -37,7 +37,9 @@ from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 KST = timezone(timedelta(hours=9))
-API_URL = "https://api.anthropic.com/v1/messages"
+# 서버 AI 통로(허브 core/ai_gate, 127.0.0.1:8860). 이 값이 있으면 Nova는 AI 키를 갖지 않고 통로에 부탁해요(2026-12-30)
+AI_GATE = os.environ.get("SEOKS_AI_GATE", "").rstrip("/")
+API_URL = (AI_GATE or "https://api.anthropic.com") + "/v1/messages"
 API_VERSION = "2023-06-01"
 MAX_Q = 2000           # 질문 글자 수 상한(2026-12-02 편집인: 말로 길게 물어도 되게 300 → 2000)
 MAX_HIST, HIST_Q, HIST_A = 3, 500, 900   # 앞 대화: 최근 몇 쌍까지, 질문·답을 몇 자까지 실을지(2026-12-23)
@@ -201,6 +203,8 @@ def _clip(s, n):
 def _api_keys():
     """쓸 수 있는 Anthropic 키들(앞에서부터). 서버 공용 키(ANTHROPIC_API_KEY)가 다하면 예비 키(ANTHROPIC_API_KEY_B)로.
     2026-12-17: 공용 키는 서버 /etc/seoks/secrets.env(전략실이 관리·감시)에서 systemd가 키 두 줄만 넘겨 줘요."""
+    if AI_GATE:
+        return ["gate"]
     out = []
     for n in ("ANTHROPIC_API_KEY", "ANTHROPIC_API_KEY_B"):
         k = os.environ.get(n, "").strip()
@@ -217,7 +221,7 @@ def _post_messages(payload, timeout):
     if not keys:
         raise KeyError("nokey")
     body = json.dumps(payload).encode("utf-8")
-    ws = os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
+    ws = "" if AI_GATE else os.environ.get("ANTHROPIC_WORKSPACE_ID", "").strip()
     tries = []
     for k in keys:
         if ws:
