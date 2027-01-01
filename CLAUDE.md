@@ -1,5 +1,7 @@
 # Nova 편집 지침 (매주 발행 작업용)
 
+> **발행 멈춤(2027-01-01 편집인)**: 새 호를 기획하거나 만들거나 올리지 않아요. 지난 호와 코드, 자료는 지우지 않고 그대로 둬요. 편집인의 새 말씀이 있을 때만 다시 켜요(켜는 법: 허브 `core/a/HANDOFF.json`의 `nova_stopped_why`).
+
 Nova는 초등학교 4학년 서아가 기획한 주간 과학 교양지예요. 이 저장소가 정식 사이트입니다.
 - 사이트: https://hangseokemail-spec.github.io/nova/ (main 가지 맨 위 폴더를 깃허브 페이지로 발행)
   - 2026-12-02 확인: 지금은 https://seoks.app/nova/ 에서 열리고(main에 push하면 몇 분 뒤 반영), github.io 주소는 'Site not found'예요. 발행 확인은 seoks.app/nova/ 로 해요. 질문 서버는 seoks.app Origin도 받게 고쳤어요(서버 갱신 한 줄을 넣어야 적용).
